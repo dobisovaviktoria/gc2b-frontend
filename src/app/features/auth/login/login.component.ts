@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
-import { environment } from '../../../../environments/environment';
+import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
+import {NgOptimizedImage} from '@angular/common';
+import {environment} from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -9,7 +9,10 @@ import { environment } from '../../../../environments/environment';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
+  readonly isLoading = signal(false);
+
   onLogin(): void {
+    this.isLoading.set(true);
     window.location.href = `${environment.apiUrl}/oauth2/authorization/azure`;
   }
 }
