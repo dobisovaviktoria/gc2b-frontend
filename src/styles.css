@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-bcit-navy: #1d3c6e;
+  --color-bcit-navy-dark: #162d54;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+}
