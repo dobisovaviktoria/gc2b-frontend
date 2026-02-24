@@ -1,0 +1,32 @@
+<main class="flex flex-col items-center min-h-screen bg-white px-8 py-12">
+
+  <div class="flex flex-col items-center justify-center flex-1 gap-10 w-full max-w-sm">
+    <img
+      ngSrc="/images/bcit_logo.jpg"
+      alt="BCIT – British Columbia Institute of Technology"
+      width="140"
+      height="140"
+      priority
+      class="rounded-full"
+    />
+
+    <div class="flex flex-col items-center gap-4 text-center max-w-xs">
+      <h1 class="text-4xl font-bold leading-tight text-bcit-navy">
+        Global Campus Commute Buddy
+      </h1>
+      <p class="leading-relaxed text-bcit-navy">
+        GC²B helps students find commute buddies for classes and events,
+        making travel safer, easier, and more sustainable!
+      </p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="w-full max-w-sm py-4 rounded-xl font-medium text-white bg-bcit-navy hover:bg-bcit-navy-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bcit-navy transition-colors cursor-pointer"
+    (click)="onLogin()"
+  >
+    Login
+  </button>
+
+</main>
