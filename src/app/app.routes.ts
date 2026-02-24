@@ -9,4 +9,18 @@ export const routes: Routes = [
         (m) => m.LoginComponent
       ),
   },
+  {
+    path: 'events',
+    loadComponent: () =>
+      import('./features/events/pages/events-page/events-page.component').then(
+        (m) => m.EventsPageComponent
+      ),
+  },
+  {
+    path: 'events/:id',
+    loadComponent: () =>
+      import('./features/events/pages/event-detail/event-detail.component').then(
+        (m) => m.EventDetailComponent
+      ),
+  },
 ];
