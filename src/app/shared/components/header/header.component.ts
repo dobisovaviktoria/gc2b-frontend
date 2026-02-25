@@ -65,7 +65,7 @@ import {RouterLink} from '@angular/router';
       <ul class="flex-1 px-3 py-4 space-y-1" role="list">
         <li>
           <a
-            routerLink="/events"
+            routerLink="/activity"
             class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
             (click)="isMenuOpen.set(false)"
           >
@@ -73,7 +73,7 @@ import {RouterLink} from '@angular/router';
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
-            Events
+            Activity
           </a>
         </li>
         <li>

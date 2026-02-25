@@ -1,16 +1,15 @@
 <app-header [showAddButton]="true" />
 
 <main class="content-wrapper py-5">
-  <h1 class="font-semibold text-lg mb-4">All Events</h1>
+  <h1 class="font-semibold text-lg mb-4">All Activities</h1>
 
   <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 md:gap-4">
-    @for (event of events(); track event.id) {
+    @for (activity of activities(); track activity.id) {
       <a
-        [routerLink]="['/events', event.id]"
+        [routerLink]="['/activity', activity.id]"
         class="flex flex-col items-center gap-2 hover:opacity-80 hover:scale-105 transition-all duration-200"
-        [attr.aria-label]="event.title"
+        [attr.aria-label]="activity.title"
       >
-        <!-- Image placeholder -->
         <div class="w-full aspect-square bg-bcit-navy rounded-xl flex items-center justify-center">
           <svg
             class="w-1/2 h-1/2 text-white/60"
@@ -29,7 +28,7 @@
         </div>
 
         <span class="text-xs font-medium text-center leading-tight">
-          {{ event.title }}
+          {{ activity.title }}
         </span>
       </a>
     }

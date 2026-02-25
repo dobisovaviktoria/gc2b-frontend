@@ -10,17 +10,17 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'events',
+    path: 'activity',
     loadComponent: () =>
-      import('./features/events/pages/events-page/events-page.component').then(
-        (m) => m.EventsPageComponent
+      import('./features/activity/pages/activity-page/activity-page.component').then(
+        (m) => m.ActivityPageComponent
       ),
   },
   {
-    path: 'events/:id',
+    path: 'activity/:id',
     loadComponent: () =>
-      import('./features/events/pages/event-detail/event-detail.component').then(
-        (m) => m.EventDetailComponent
+      import('./features/activity/pages/activity-detail/activity-detail.component').then(
+        (m) => m.ActivityDetailComponent
       ),
   },
 ];
