@@ -29,4 +29,11 @@ export const routes: Routes = [
       import('./features/admin/admin-page.component')
         .then((m) => m.AdminPageComponent),
   },
+
+  {
+    path: 'admin/activities',
+    loadComponent: () =>
+      import('./features/admin/admin-activities.component')
+        .then(m => m.AdminActivitiesComponent),
+  },
 ];

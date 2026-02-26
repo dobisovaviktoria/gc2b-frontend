@@ -1,0 +1,74 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+interface AdminActivity {
+  id: number;
+  title: string;
+  date: string;
+  time: string;
+  location: string;
+  status: 'PENDING' | 'APPROVED';
+  selected: boolean;
+}
+
+@Component({
+  selector: 'app-admin-activities',
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './admin-activities.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AdminActivitiesComponent {
+  readonly activities = signal<AdminActivity[]>([
+    {
+      id: 1,
+      title: 'Open House',
+      date: 'March 10, 2026',
+      time: '10:00 AM',
+      location: 'SW1 Atrium',
+      status: 'PENDING',
+      selected: false,
+    },
+    {
+      id: 2,
+      title: 'Tech Showcase',
+      date: 'April 2, 2026',
+      time: '1:00 PM',
+      location: 'NE01 Lab',
+      status: 'APPROVED',
+      selected: false,
+    },
+    {
+      id: 3,
+      title: 'Club Fair',
+      date: 'March 15, 2026',
+      time: '12:00 PM',
+      location: 'Gymnasium',
+      status: 'PENDING',
+      selected: false,
+    },
+  ]);
+
+  // Pending first
+  readonly sortedActivities = computed(() =>
+    [...this.activities()].sort((a, b) =>
+      a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1
+    )
+  );
+
+  toggleSelection(id: number) {
+    this.activities.update(list =>
+      list.map(a =>
+        a.id === id ? { ...a, selected: !a.selected } : a
+      )
+    );
+  }
+
+  approveAll() {
+    this.activities.update(list =>
+      list.map(a =>
+        a.selected ? { ...a, status: 'APPROVED', selected: false } : a
+      )
+    );
+  }
+}
