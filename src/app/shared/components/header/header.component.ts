@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, input, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {environment} from '../../../../environments/environment';
 
 @Component({
   selector: 'app-header',
@@ -108,6 +109,7 @@ import {RouterLink} from '@angular/router';
         <button
           type="button"
           class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
+          (click)="onSignOut()"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -122,4 +124,8 @@ import {RouterLink} from '@angular/router';
 export class HeaderComponent {
   readonly showAddButton = input<boolean>(false);
   readonly isMenuOpen = signal(false);
+
+  onSignOut(): void {
+    window.location.href = `${environment.apiUrl}/logout`;
+  }
 }
