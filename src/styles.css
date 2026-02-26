@@ -9,5 +9,16 @@
   html,
   body {
     height: 100%;
+    color: var(--color-bcit-navy);
+  }
+}
+
+@layer components {
+  .content-wrapper {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  .btn-primary {
+    @apply bg-bcit-navy hover:bg-bcit-navy-dark text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bcit-navy;
   }
 }
