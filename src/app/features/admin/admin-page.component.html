@@ -1,0 +1,43 @@
+<main class="min-h-screen bg-white px-6 py-10">
+
+  <!-- Header -->
+  <div class="flex items-center gap-4 mb-12">
+    <img
+      ngSrc="/images/bcit_logo.jpg"
+      alt="BCIT Logo"
+      width="60"
+      height="60"
+      class="rounded-full"
+      priority
+    />
+
+    <div>
+      <h1 class="text-3xl font-bold text-bcit-navy">
+        Admin
+      </h1>
+
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl">
+
+    <!-- Activities Card -->
+    <a
+      routerLink="/activity"
+      class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
+    >
+      Activities
+    </a>
+
+    <!-- People Card -->
+    <a
+      routerLink="/people"
+      class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
+    >
+      People
+    </a>
+
+  </div>
+
+</main>
