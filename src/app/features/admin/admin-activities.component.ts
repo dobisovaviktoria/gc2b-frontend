@@ -19,6 +19,8 @@ interface AdminActivity {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminActivitiesComponent {
+  readonly searchTerm = signal('');
+
   readonly activities = signal<AdminActivity[]>([
     {
       id: 1,
@@ -49,12 +51,20 @@ export class AdminActivitiesComponent {
     },
   ]);
 
-  // Pending first
-  readonly sortedActivities = computed(() =>
-    [...this.activities()].sort((a, b) =>
-      a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1
-    )
-  );
+
+  readonly sortedActivities = computed(() => {
+    const term = this.searchTerm().toLowerCase();
+
+    return [...this.activities()]
+      .filter(a =>
+        a.title.toLowerCase().includes(term) ||
+        a.location.toLowerCase().includes(term) ||
+        a.date.toLowerCase().includes(term)
+      )
+      .sort((a, b) =>
+        a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1
+      );
+  });
 
   toggleSelection(id: number) {
     this.activities.update(list =>
