@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { environment } from '../../../environments/environment';
 
@@ -25,7 +26,7 @@ export class ActivityService {
     { initialValue: [] as Activity[] },
   );
 
-  getById(id: number): Activity | undefined {
-    return this.activities().find((a) => a.id === id);
+  findById(id: number): Observable<Activity> {
+    return this.http.get<Activity>(`${environment.apiUrl}/api/activities/${id}`, { withCredentials: true });
   }
 }

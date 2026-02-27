@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
@@ -33,7 +35,11 @@ export class ActivityDetailComponent {
   private readonly activityService = inject(ActivityService);
 
   readonly id = input.required<string>();
-  readonly activity = computed(() => this.activityService.getById(Number(this.id())));
+  readonly activity = toSignal(
+    toObservable(this.id).pipe(
+      switchMap(id => this.activityService.findById(Number(id)))
+    )
+  );
 
   readonly selectedMode = signal<TransportMode>('walking');
 
