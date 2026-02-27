@@ -7,6 +7,7 @@ import {HeaderComponent} from '../../../../shared/components/header/header.compo
   imports: [RouterLink, HeaderComponent],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true
 })
 export class ActivityPageComponent {
   readonly activities = signal([
