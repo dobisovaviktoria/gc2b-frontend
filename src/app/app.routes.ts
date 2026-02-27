@@ -43,4 +43,11 @@ export const routes: Routes = [
       import('./features/admin/admin-people.component')
         .then(m => m.AdminPeopleComponent),
   },
+
+  {
+    path: 'user/profile/:id',
+    loadComponent: () =>
+      import('./features/user/profile/user-profile.component')
+        .then(m => m.UserProfileComponent),
+  },
 ];

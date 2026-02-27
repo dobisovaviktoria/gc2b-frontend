@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {FooterComponent} from '../../shared/components/footer/footer.component';
 import { HeaderComponent } from '../../shared/components/header/header.component'
+import {RouterLink} from '@angular/router';
 
 interface AdminUser {
   id: number;
@@ -18,7 +19,7 @@ interface AdminUser {
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    FooterComponent,HeaderComponent
+    FooterComponent, HeaderComponent, RouterLink
   ]
 })
 export class AdminPeopleComponent {

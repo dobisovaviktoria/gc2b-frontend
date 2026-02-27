@@ -38,6 +38,8 @@
         [class.bg-bcit-navy-dark]="user.status === 'APPROVED'"
         [class.text-white]="user.status === 'APPROVED'"
         [class.border-bcit-navy-dark]="user.status === 'PENDING'"
+        [routerLink]="['/user/profile', user.id]"
+
       >
 
         <div class="flex justify-between items-start">
