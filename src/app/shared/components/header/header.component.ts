@@ -18,7 +18,7 @@ import {environment} from '../../../../environments/environment';
               class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
               aria-label="Go back"
             >
-              <ng-icon name="tablerArrowLeft" size="24" />
+              <ng-icon name="tablerArrowLeft" size="24"/>
             </a>
           }
         </div>
@@ -30,7 +30,7 @@ import {environment} from '../../../../environments/environment';
             aria-label="Open menu"
             (click)="isMenuOpen.set(true)"
           >
-            <ng-icon name="tablerMenu2" size="24" />
+            <ng-icon name="tablerMenu2" size="24"/>
           </button>
         </div>
 
@@ -60,7 +60,7 @@ import {environment} from '../../../../environments/environment';
           aria-label="Close menu"
           (click)="isMenuOpen.set(false)"
         >
-          <ng-icon name="tablerX" size="24" />
+          <ng-icon name="tablerX" size="24"/>
         </button>
       </div>
 
@@ -71,7 +71,7 @@ import {environment} from '../../../../environments/environment';
             class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
             (click)="isMenuOpen.set(false)"
           >
-            <ng-icon name="tablerCalendar" size="20" />
+            <ng-icon name="tablerCalendar" size="20"/>
             Activity
           </a>
         </li>
@@ -81,7 +81,7 @@ import {environment} from '../../../../environments/environment';
             class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
             (click)="isMenuOpen.set(false)"
           >
-            <ng-icon name="tablerMessage" size="20" />
+            <ng-icon name="tablerMessage" size="20"/>
             Chats
           </button>
         </li>
@@ -91,7 +91,7 @@ import {environment} from '../../../../environments/environment';
             class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
             (click)="isMenuOpen.set(false)"
           >
-            <ng-icon name="tablerUser" size="20" />
+            <ng-icon name="tablerUser" size="20"/>
             Profile
           </button>
         </li>
@@ -103,12 +103,13 @@ import {environment} from '../../../../environments/environment';
           class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
           (click)="onSignOut()"
         >
-          <ng-icon name="tablerLogout" size="20" />
+          <ng-icon name="tablerLogout" size="20"/>
           Sign Out
         </button>
       </div>
     </nav>
   `,
+  standalone: true
 })
 export class HeaderComponent {
   readonly backRoute = input<string | null>(null);
