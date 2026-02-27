@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-bcit-navy: #1d3c6e;
@@ -13,11 +13,10 @@
     margin: 0;
   }
 }
+
 html {
   overflow-y: scroll;
 }
-
-
 
 @layer components {
   .content-wrapper {
@@ -29,5 +28,15 @@ html {
   }
 
   .navy-card {
-    @apply bg-bcit-navy rounded-xl p-4 text-white;
-  }}
+    @apply bg-bcit-navy rounded-2xl p-4 text-white;
+  }
+
+  .sidebar {
+    transform: translateX(100%);
+    transition: transform 300ms ease-in-out;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+}

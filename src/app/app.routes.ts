@@ -1,53 +1,47 @@
-import {Routes} from '@angular/router';
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  {path: '', redirectTo: 'login', pathMatch: 'full'},
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/login/login.component').then(
-        (m) => m.LoginComponent
-      ),
+      import('./features/auth/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'activity',
     loadComponent: () =>
       import('./features/activity/pages/activity-page/activity-page.component').then(
-        (m) => m.ActivityPageComponent
+        (m) => m.ActivityPageComponent,
       ),
   },
   {
     path: 'activity/:id',
     loadComponent: () =>
       import('./features/activity/pages/activity-detail/activity-detail.component').then(
-        (m) => m.ActivityDetailComponent
+        (m) => m.ActivityDetailComponent,
       ),
   },
   {
     path: 'admin',
     loadComponent: () =>
-      import('./features/admin/admin-page.component')
-        .then((m) => m.AdminPageComponent),
+      import('./features/admin/admin-page.component').then((m) => m.AdminPageComponent),
   },
 
   {
     path: 'admin/activities',
     loadComponent: () =>
-      import('./features/admin/admin-activities.component')
-        .then(m => m.AdminActivitiesComponent),
+      import('./features/admin/admin-activities.component').then((m) => m.AdminActivitiesComponent),
   },
 
   {
     path: 'admin/people',
     loadComponent: () =>
-      import('./features/admin/admin-people.component')
-        .then(m => m.AdminPeopleComponent),
+      import('./features/admin/admin-people.component').then((m) => m.AdminPeopleComponent),
   },
 
   {
     path: 'user/profile/:id',
     loadComponent: () =>
-      import('./features/user/profile/user-profile.component')
-        .then(m => m.UserProfileComponent),
+      import('./features/user/profile/user-profile.component').then((m) => m.UserProfileComponent),
   },
 ];

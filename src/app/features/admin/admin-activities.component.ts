@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import {FooterComponent} from '../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../shared/components/header/header.component'
+import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../shared/components/header/header.component';
 interface AdminActivity {
   id: number;
   title: string;
@@ -15,7 +14,7 @@ interface AdminActivity {
 @Component({
   selector: 'app-admin-activities',
   standalone: true,
-  imports: [RouterLink, FooterComponent,HeaderComponent],
+  imports: [FooterComponent, HeaderComponent],
   templateUrl: './admin-activities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,34 +51,28 @@ export class AdminActivitiesComponent {
     },
   ]);
 
-
   readonly sortedActivities = computed(() => {
     const term = this.searchTerm().toLowerCase();
 
     return [...this.activities()]
-      .filter(a =>
-        a.title.toLowerCase().includes(term) ||
-        a.location.toLowerCase().includes(term) ||
-        a.date.toLowerCase().includes(term)
+      .filter(
+        (a) =>
+          a.title.toLowerCase().includes(term) ||
+          a.location.toLowerCase().includes(term) ||
+          a.date.toLowerCase().includes(term),
       )
-      .sort((a, b) =>
-        a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1
-      );
+      .sort((a, b) => (a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1));
   });
 
   toggleSelection(id: number) {
-    this.activities.update(list =>
-      list.map(a =>
-        a.id === id ? { ...a, selected: !a.selected } : a
-      )
+    this.activities.update((list) =>
+      list.map((a) => (a.id === id ? { ...a, selected: !a.selected } : a)),
     );
   }
 
   approveAll() {
-    this.activities.update(list =>
-      list.map(a =>
-        a.selected ? { ...a, status: 'APPROVED', selected: false } : a
-      )
+    this.activities.update((list) =>
+      list.map((a) => (a.selected ? { ...a, status: 'APPROVED', selected: false } : a)),
     );
   }
 }

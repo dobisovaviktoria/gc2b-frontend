@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {FooterComponent} from '../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../shared/components/header/header.component'
-import {RouterLink} from '@angular/router';
+import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../shared/components/header/header.component';
+import { RouterLink } from '@angular/router';
 
 interface AdminUser {
   id: number;
@@ -18,12 +18,9 @@ interface AdminUser {
   standalone: true,
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    FooterComponent, HeaderComponent, RouterLink
-  ]
+  imports: [FooterComponent, HeaderComponent, RouterLink],
 })
 export class AdminPeopleComponent {
-
   readonly searchTerm = signal('');
 
   readonly users = signal<AdminUser[]>([
@@ -61,29 +58,24 @@ export class AdminPeopleComponent {
     const term = this.searchTerm().toLowerCase();
 
     return [...this.users()]
-      .filter(u =>
-        u.name.toLowerCase().includes(term) ||
-        u.email.toLowerCase().includes(term) ||
-        u.major.toLowerCase().includes(term)
+      .filter(
+        (u) =>
+          u.name.toLowerCase().includes(term) ||
+          u.email.toLowerCase().includes(term) ||
+          u.major.toLowerCase().includes(term),
       )
-      .sort((a, b) =>
-        a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1
-      );
+      .sort((a, b) => (a.status === 'PENDING' && b.status !== 'PENDING' ? -1 : 1));
   });
 
   toggleSelection(id: number) {
-    this.users.update(list =>
-      list.map(u =>
-        u.id === id ? { ...u, selected: !u.selected } : u
-      )
+    this.users.update((list) =>
+      list.map((u) => (u.id === id ? { ...u, selected: !u.selected } : u)),
     );
   }
 
   approveSelected() {
-    this.users.update(list =>
-      list.map(u =>
-        u.selected ? { ...u, status: 'APPROVED', selected: false } : u
-      )
+    this.users.update((list) =>
+      list.map((u) => (u.selected ? { ...u, status: 'APPROVED', selected: false } : u)),
     );
   }
 }

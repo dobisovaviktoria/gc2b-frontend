@@ -1,14 +1,14 @@
-import {ChangeDetectionStrategy, Component, input, signal} from '@angular/core';
-import {RouterLink} from '@angular/router';
-import {NgIcon} from '@ng-icons/core';
-import {environment} from '../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-header',
   imports: [RouterLink, NgIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
-  standalone: true
+  standalone: true,
 })
 export class HeaderComponent {
   readonly backRoute = input<string | null>(null);

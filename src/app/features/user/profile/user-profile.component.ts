@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {HeaderComponent} from '../../../shared/components/header/header.component';
-import {FooterComponent} from '../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../shared/components/footer/footer.component';
 
 interface PersonProfile {
   name: string;
@@ -20,7 +20,6 @@ interface PersonProfile {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserProfileComponent {
-
   readonly person = signal<PersonProfile>({
     name: 'Sarah Johnson',
     birthdate: 'May 12, 2003',
@@ -28,7 +27,6 @@ export class UserProfileComponent {
     year: 3,
     email: 'sarah.johnson@bcit.ca',
     phone: '(604) 123-4567',
-    avatar: 'https://i.pravatar.cc/300?img=5'
+    avatar: 'https://i.pravatar.cc/300?img=5',
   });
-
 }

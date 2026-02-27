@@ -1,17 +1,11 @@
-<app-header></app-header>
-
-<div class="flex flex-col min-h-screen bg-gray-50">
-
+<div class="flex flex-col min-h-screen">
+  <app-header [backRoute]="'/admin/people'"></app-header>
 
   <main class="flex-1 px-4 py-10 flex justify-center">
-
     <div class="w-full max-w-2xl space-y-5">
-
       <!-- Profile Card -->
       <div class="bg-bcit-navy-dark text-white rounded-3xl p-8 shadow-lg">
-
         <div class="flex items-center gap-6">
-
           <!-- Avatar -->
           <img
             [src]="person().avatar"
@@ -28,16 +22,11 @@
               {{ person().email }}
             </p>
           </div>
-
         </div>
-
       </div>
 
       <!-- Info Card -->
       <div class="bg-white rounded-3xl border border-gray-200 shadow-sm divide-y divide-gray-100">
-
-
-
         <div class="flex justify-between items-center px-6 py-4">
           <span class="text-sm text-gray-400">Phone</span>
           <span class="text-sm font-medium text-bcit-navy-dark">{{ person().phone }}</span>
@@ -52,13 +41,9 @@
           <span class="text-sm text-gray-400">Program</span>
           <span class="text-sm font-medium text-bcit-navy-dark">{{ person().major }}</span>
         </div>
-
       </div>
-
     </div>
-
   </main>
 
   <app-footer></app-footer>
-
 </div>

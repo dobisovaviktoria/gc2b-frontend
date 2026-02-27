@@ -1,48 +1,41 @@
 <div class="flex flex-col min-h-screen">
   <app-header></app-header>
 
-<main class="flex-1 bg-white px-6 py-10">
+  <main class="flex-1 px-6 py-10">
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-12">
+      <img
+        ngSrc="/images/bcit_logo.jpg"
+        alt="BCIT Logo"
+        width="60"
+        height="60"
+        class="rounded-full"
+        priority
+      />
 
-  <!-- Header -->
-  <div class="flex items-center gap-4 mb-12">
-    <img
-      ngSrc="/images/bcit_logo.jpg"
-      alt="BCIT Logo"
-      width="60"
-      height="60"
-      class="rounded-full"
-      priority
-    />
-
-    <div>
-      <h1 class="text-3xl font-bold text-bcit-navy">
-        Admin
-      </h1>
-
+      <div>
+        <h1 class="text-3xl font-bold text-bcit-navy">Admin</h1>
+      </div>
     </div>
-  </div>
 
-  <!-- Cards -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl">
+    <!-- Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl">
+      <!-- Activities Card -->
+      <a
+        routerLink="/admin/activities"
+        class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
+      >
+        Activities
+      </a>
 
-    <!-- Activities Card -->
-    <a
-      routerLink="/admin/activities"
-      class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
-    >
-      Activities
-    </a>
-
-    <!-- People Card -->
-    <a
-      routerLink="/admin/people"
-      class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
-    >
-      People
-    </a>
-
-  </div>
-
-</main>
-<app-footer></app-footer>
+      <!-- People Card -->
+      <a
+        routerLink="/admin/people"
+        class="bg-bcit-navy-dark text-white rounded-2xl p-10 flex items-center justify-center text-xl font-semibold shadow-md hover:bg-bcit-navy hover:shadow-xl hover:scale-105 transition-all duration-200"
+      >
+        People
+      </a>
+    </div>
+  </main>
+  <app-footer></app-footer>
 </div>
