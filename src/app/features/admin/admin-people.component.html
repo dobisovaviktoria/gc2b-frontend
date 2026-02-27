@@ -1,0 +1,81 @@
+<main class="min-h-screen bg-white px-6 py-10">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-bcit-navy">
+      Manage People
+    </h1>
+
+    <button
+      type="button"
+      (click)="approveSelected()"
+      class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors"
+    >
+      Approve
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="mb-8">
+    <input
+      type="text"
+      placeholder="Search by name, email, or major..."
+      class="w-full max-w-md border-2 border-bcit-navy-dark rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+  </div>
+
+  <!-- Users -->
+  <div class="space-y-6 max-w-3xl">
+
+    @for (user of filteredUsers(); track user.id) {
+
+      <div
+        class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+        [class.bg-bcit-navy-dark]="user.status === 'APPROVED'"
+        [class.text-white]="user.status === 'APPROVED'"
+        [class.border-bcit-navy-dark]="user.status === 'PENDING'"
+      >
+
+        <div class="flex justify-between items-start">
+
+          <div class="space-y-2">
+
+            <!-- Name -->
+            <h2 class="text-xl font-semibold">
+              {{ user.name }}
+            </h2>
+
+            <!-- Email -->
+            <p class="text-sm opacity-80">
+              {{ user.email }}
+            </p>
+
+            <!-- Major + Year -->
+            <p class="text-sm font-medium">
+              {{ user.major }} @ {{ user.year }}{{ user.year === 1 ? 'st' : user.year === 2 ? 'nd' : user.year === 3 ? 'rd' : 'th' }}
+            </p>
+
+
+
+          </div>
+
+          <!-- Checkbox (Pending Only) -->
+          @if (user.status === 'PENDING') {
+            <input
+              type="checkbox"
+              class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
+              [checked]="user.selected"
+              (click)="$event.stopPropagation(); toggleSelection(user.id)"
+            />
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</main>

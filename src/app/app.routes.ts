@@ -36,4 +36,11 @@ export const routes: Routes = [
       import('./features/admin/admin-activities.component')
         .then(m => m.AdminActivitiesComponent),
   },
+
+  {
+    path: 'admin/people',
+    loadComponent: () =>
+      import('./features/admin/admin-people.component')
+        .then(m => m.AdminPeopleComponent),
+  },
 ];

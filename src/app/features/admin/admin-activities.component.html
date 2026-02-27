@@ -20,23 +20,26 @@
 
     @for (activity of sortedActivities(); track activity.id) {
 
-      <div
-        class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:scale-105 duration-200 cursor-pointer"
-        [class.border-bcit-navy-dark]="activity.status === 'PENDING'"
-        [class.bg-yellow-300]="activity.status === 'APPROVED'"
-      >
+
+
+        <div
+          class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+          [class.bg-bcit-navy-dark]="activity.status === 'APPROVED'"
+          [class.text-white]="activity.status === 'APPROVED'"
+          [class.border-bcit-navy-dark]="activity.status === 'PENDING'"
+        >
 
         <div class="flex justify-between items-start">
 
-          <div class="space-y-3">
+          <div class="space-y-2">
 
             <!-- Title -->
-            <h2 class="text-xl font-semibold text-bcit-navy">
+            <h2 class="text-xl font-semibold ">
               {{ activity.title }}
             </h2>
 
             <!-- Date & Time -->
-            <div class="flex items-center gap-2 text-bcit-navy-dark text-sm">
+            <div class="flex items-center gap-2  text-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -45,7 +48,7 @@
             </div>
 
             <!-- Location -->
-            <div class="flex items-center gap-2 text-bcit-navy-dark text-sm">
+            <div class="flex items-center gap-2  text-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657A8 8 0 1117.657 16.657z"/>
