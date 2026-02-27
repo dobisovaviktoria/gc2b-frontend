@@ -1,30 +1,17 @@
-<app-header [showAddButton]="true" />
+<app-header/>
 
 <main class="content-wrapper py-5">
-  <h1 class="font-semibold text-lg mb-4">All Activities</h1>
+  <h1 class="font-semibold text-lg mb-4 text-center">All Activities</h1>
 
-  <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 md:gap-4">
+  <div class="flex flex-wrap justify-center gap-3 md:gap-4">
     @for (activity of activities(); track activity.id) {
       <a
         [routerLink]="['/activity', activity.id]"
-        class="flex flex-col items-center gap-2 hover:opacity-80 hover:scale-105 transition-all duration-200"
+        class="w-[30%] sm:w-[22%] md:w-[17%] lg:w-[14%] xl:w-[11%] flex flex-col items-center gap-2 hover:opacity-80 hover:scale-105 transition-all duration-200"
         [attr.aria-label]="activity.title"
       >
-        <div class="w-full aspect-square bg-bcit-navy rounded-xl flex items-center justify-center">
-          <svg
-            class="w-1/2 h-1/2 text-white/60"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-            />
-          </svg>
+        <div class="navy-card w-full aspect-square flex items-center justify-center">
+          <ng-icon name="tablerPhoto" size="40" class="text-white/60" />
         </div>
 
         <span class="text-xs font-medium text-center leading-tight">
@@ -33,4 +20,11 @@
       </a>
     }
   </div>
+
+  <p class="text-center text-sm mt-5">
+    No matches?
+    <button type="button" class="text-yellow-300 font-semibold underline ml-1">
+      + Create New Activity
+    </button>
+  </p>
 </main>
