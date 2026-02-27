@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 @theme {
   --color-bcit-navy: #1d3c6e;
   --color-bcit-navy-dark: #162d54;
@@ -10,8 +11,14 @@
   body {
     height: 100%;
     color: var(--color-bcit-navy);
+    margin: 0;
   }
 }
+html {
+  overflow-y: scroll;
+}
+
+
 
 @layer components {
   .content-wrapper {

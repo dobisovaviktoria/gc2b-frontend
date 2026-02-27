@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {FooterComponent} from '../../shared/components/footer/footer.component';
 
 interface AdminUser {
   id: number;
@@ -15,6 +16,9 @@ interface AdminUser {
   standalone: true,
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FooterComponent
+  ]
 })
 export class AdminPeopleComponent {
 

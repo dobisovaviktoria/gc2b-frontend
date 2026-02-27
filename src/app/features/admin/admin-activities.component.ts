@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import {FooterComponent} from '../../shared/components/footer/footer.component';
 
 interface AdminActivity {
   id: number;
@@ -14,7 +15,7 @@ interface AdminActivity {
 @Component({
   selector: 'app-admin-activities',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FooterComponent],
   templateUrl: './admin-activities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
