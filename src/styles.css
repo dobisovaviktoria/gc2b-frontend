@@ -21,4 +21,7 @@
   .btn-primary {
     @apply bg-bcit-navy hover:bg-bcit-navy-dark text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bcit-navy;
   }
-}
+
+  .navy-card {
+    @apply bg-bcit-navy rounded-xl p-4 text-white;
+  }}

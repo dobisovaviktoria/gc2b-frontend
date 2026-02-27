@@ -1,0 +1,33 @@
+import {
+  tablerArrowLeft,
+  tablerBike,
+  tablerBus,
+  tablerCalendar,
+  tablerCar,
+  tablerClock,
+  tablerLogout,
+  tablerMapPin,
+  tablerMenu2,
+  tablerMessage,
+  tablerPhoto,
+  tablerUser,
+  tablerWalk,
+  tablerX,
+} from '@ng-icons/tabler-icons';
+
+export const APP_ICONS = {
+  tablerArrowLeft,
+  tablerBike,
+  tablerBus,
+  tablerCalendar,
+  tablerCar,
+  tablerClock,
+  tablerLogout,
+  tablerMapPin,
+  tablerMenu2,
+  tablerMessage,
+  tablerPhoto,
+  tablerUser,
+  tablerWalk,
+  tablerX,
+};
