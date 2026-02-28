@@ -1,0 +1,93 @@
+<div class="flex flex-col min-h-screen w-full">
+  <app-header [backRoute]="'/admin'" />
+
+  <main class="flex-1 px-6 py-10">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-bcit-navy">Activities</h1>
+
+      <button
+        type="button"
+        (click)="approveAll()"
+        class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors"
+      >
+        Approve All
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="mb-8">
+      <input
+        type="text"
+        placeholder="Search by title, location, or date..."
+        class="w-full sm:max-w-md border-2 border-bcit-navy-dark rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+        (input)="searchTerm.set($any($event.target).value)"
+      />
+    </div>
+
+    <!-- Activities List -->
+    <div class="space-y-6 max-w-3xl">
+      @for (activity of sortedActivities(); track activity.id) {
+        <div
+          class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+          [class.bg-bcit-navy-dark]="activity.status === 'APPROVED'"
+          [class.text-white]="activity.status === 'APPROVED'"
+          [class.border-bcit-navy-dark]="activity.status === 'PENDING'"
+        >
+          <div class="flex justify-between items-start">
+            <div class="space-y-2">
+              <!-- Title -->
+              <h2 class="text-xl font-semibold">
+                {{ activity.title }}
+              </h2>
+
+              <!-- Date & Time -->
+              <div class="flex items-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                {{ activity.date }} • {{ activity.time }}
+              </div>
+
+              <!-- Location -->
+              <div class="flex items-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657A8 8 0 1117.657 16.657z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                {{ activity.location }}
+              </div>
+            </div>
+
+            <!-- Checkbox -->
+            @if (activity.status === 'PENDING') {
+              <input
+                type="checkbox"
+                class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
+                [checked]="activity.selected"
+                (click)="$event.stopPropagation(); toggleSelection(activity.id)"
+              />
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </main>
+  <!-- Footer -->
+  <app-footer></app-footer>
+</div>

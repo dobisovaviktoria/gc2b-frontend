@@ -1,8 +1,11 @@
-import {ChangeDetectionStrategy, Component, computed, inject, input, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
-import {NgIcon} from '@ng-icons/core';
-import {HeaderComponent} from '../../../../shared/components/header/header.component';
-import {ActivityService} from '../../activity.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
+import { NgIcon } from '@ng-icons/core';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { ActivityService } from '../../activity.service';
 
 type TransportMode = 'car' | 'cycling' | 'walking' | 'bus';
 
@@ -24,7 +27,7 @@ interface Note {
 
 @Component({
   selector: 'app-activity-detail',
-  imports: [NgIcon, HeaderComponent, DatePipe],
+  imports: [NgIcon, HeaderComponent, FooterComponent, DatePipe],
   templateUrl: './activity-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,15 +35,19 @@ export class ActivityDetailComponent {
   private readonly activityService = inject(ActivityService);
 
   readonly id = input.required<string>();
-  readonly activity = computed(() => this.activityService.getById(Number(this.id())));
+  readonly activity = toSignal(
+    toObservable(this.id).pipe(
+      switchMap(id => this.activityService.findById(Number(id)))
+    )
+  );
 
   readonly selectedMode = signal<TransportMode>('walking');
 
-  readonly transportModes: {mode: TransportMode; label: string; icon: string}[] = [
-    {mode: 'car', label: 'CAR', icon: 'tablerCar'},
-    {mode: 'cycling', label: 'CYCLING', icon: 'tablerBike'},
-    {mode: 'walking', label: 'WALKING', icon: 'tablerWalk'},
-    {mode: 'bus', label: 'BUS/TRAIN', icon: 'tablerBus'},
+  readonly transportModes: { mode: TransportMode; label: string; icon: string }[] = [
+    { mode: 'car', label: 'CAR', icon: 'tablerCar' },
+    { mode: 'cycling', label: 'CYCLING', icon: 'tablerBike' },
+    { mode: 'walking', label: 'WALKING', icon: 'tablerWalk' },
+    { mode: 'bus', label: 'BUS/TRAIN', icon: 'tablerBus' },
   ];
 
   readonly plans = signal<CommutePlan[]>([
@@ -51,7 +58,7 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: null,
       taken: 0,
-      mode: 'walking'
+      mode: 'walking',
     },
     {
       id: 2,
@@ -60,7 +67,7 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: 5,
       taken: 3,
-      mode: 'walking'
+      mode: 'walking',
     },
     {
       id: 3,
@@ -69,7 +76,7 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: 3,
       taken: 3,
-      mode: 'walking'
+      mode: 'walking',
     },
     {
       id: 4,
@@ -78,7 +85,7 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: 4,
       taken: 2,
-      mode: 'car'
+      mode: 'car',
     },
     {
       id: 5,
@@ -87,7 +94,7 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: null,
       taken: 0,
-      mode: 'cycling'
+      mode: 'cycling',
     },
     {
       id: 6,
@@ -96,12 +103,12 @@ export class ActivityDetailComponent {
       to: 'Main Campus',
       capacity: null,
       taken: 0,
-      mode: 'bus'
+      mode: 'bus',
     },
   ]);
 
   readonly filteredPlans = computed(() =>
-    this.plans().filter(p => p.mode === this.selectedMode())
+    this.plans().filter((p) => p.mode === this.selectedMode()),
   );
 
   readonly notes = signal<Note[]>([]);
@@ -132,7 +139,7 @@ export class ActivityDetailComponent {
   addNote(): void {
     const text = this.noteInput().trim();
     if (!text) return;
-    this.notes.update(ns => [...ns, {id: Date.now(), author: 'You', text}]);
+    this.notes.update((ns) => [...ns, { id: Date.now(), author: 'You', text }]);
     this.noteInput.set('');
   }
 }

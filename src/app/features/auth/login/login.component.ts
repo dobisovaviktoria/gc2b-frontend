@@ -1,6 +1,6 @@
-import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
-import {NgOptimizedImage} from '@angular/common';
-import {environment} from '../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',

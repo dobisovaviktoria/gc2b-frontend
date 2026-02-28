@@ -8,7 +8,9 @@ Frontend Angular application for the GC²B platform — a proof-of-concept web a
 
 - Angular 21
 - TypeScript
-- Vitest
+- Tailwind CSS v4
+- Prettier
+- ESLint (Angular ESLint)
 
 ## Prerequisites
 
@@ -31,3 +33,14 @@ npm start
 ```
 
 Open your browser at **http://localhost:4200**
+
+## Commands
+
+| Command          | Description                       |
+| ---------------- | --------------------------------- |
+| `npm start`      | Start the development server      |
+| `npm run build`  | Build for production              |
+| `npm run lint`   | Check for linting issues (ESLint) |
+| `npm run format` | Auto-format all files (Prettier)  |
+
+> Run `npm run format` and `npm run lint` before committing.
