@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { NgIcon } from '@ng-icons/core';
 import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, NgIcon],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

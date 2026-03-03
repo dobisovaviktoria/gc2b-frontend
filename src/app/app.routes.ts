@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminRoleGuard } from './core/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -30,18 +31,19 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
+    canActivate: [adminRoleGuard],
     loadComponent: () =>
       import('./features/admin/admin-page.component').then((m) => m.AdminPageComponent),
   },
-
   {
     path: 'admin/activities',
+    canActivate: [adminRoleGuard],
     loadComponent: () =>
       import('./features/admin/admin-activities.component').then((m) => m.AdminActivitiesComponent),
   },
-
   {
     path: 'admin/people',
+    canActivate: [adminRoleGuard],
     loadComponent: () =>
       import('./features/admin/admin-people.component').then((m) => m.AdminPeopleComponent),
   },
