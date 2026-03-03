@@ -15,6 +15,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'activity/new',
+    loadComponent: () =>
+      import('./features/activity/pages/activity-create/activity-create.component').then(
+        (m) => m.ActivityCreateComponent,
+      ),
+  },
+  {
     path: 'activity/:id',
     loadComponent: () =>
       import('./features/activity/pages/activity-detail/activity-detail.component').then(

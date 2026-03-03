@@ -4,6 +4,10 @@
   <main class="content-wrapper py-5 flex-1">
     <h1 class="font-semibold text-lg mb-4 text-center">All Activities</h1>
 
+    @if (error()) {
+      <p class="text-center text-sm text-red-500 mb-4">{{ error() }}</p>
+    }
+
     <div class="flex flex-wrap justify-center gap-3 md:gap-4">
       @for (activity of activities(); track activity.id) {
         <a
@@ -24,9 +28,9 @@
 
     <p class="text-center text-sm mt-5">
       No matches?
-      <button type="button" class="text-yellow-300 font-semibold underline ml-1">
+      <a routerLink="/activity/new" class="text-yellow-300 font-semibold underline ml-1">
         + Create New Activity
-      </button>
+      </a>
     </p>
   </main>
   <app-footer></app-footer>

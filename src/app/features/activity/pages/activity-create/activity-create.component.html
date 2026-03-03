@@ -1,0 +1,116 @@
+<div class="flex flex-col min-h-screen">
+  <app-header [backRoute]="'/activity'" />
+
+  <main class="content-wrapper py-6 flex-1">
+    <h1 class="font-semibold text-lg mb-6 text-center">Create Activity</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4 max-w-md mx-auto">
+      <!-- Title -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="title"
+          >Title <span class="text-red-400">*</span></label
+        >
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="e.g. Linear Algebra Lecture"
+          class="navy-card w-full text-sm placeholder:text-white/40 outline-none"
+          autocomplete="off"
+        />
+        @if (form.controls.title.invalid && form.controls.title.touched) {
+          <p class="text-red-400 text-xs">Title is required.</p>
+        }
+      </div>
+
+      <!-- Activity Type -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="activityType"
+          >Type <span class="text-red-400">*</span></label
+        >
+        <select
+          id="activityType"
+          formControlName="activityType"
+          class="navy-card w-full text-sm outline-none appearance-none"
+        >
+          @for (type of activityTypes; track type.value) {
+            <option [value]="type.value" class="bg-bcit-navy">{{ type.label }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Location -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="location">Location</label>
+        <input
+          id="location"
+          type="text"
+          formControlName="location"
+          placeholder="e.g. Building SW1, Room 204"
+          class="navy-card w-full text-sm placeholder:text-white/40 outline-none"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Start Date/Time -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="startDateTime"
+          >Start <span class="text-red-400">*</span></label
+        >
+        <input
+          id="startDateTime"
+          type="datetime-local"
+          formControlName="startDateTime"
+          class="navy-card w-full text-sm outline-none [color-scheme:dark]"
+        />
+        @if (form.controls.startDateTime.invalid && form.controls.startDateTime.touched) {
+          <p class="text-red-400 text-xs">Start date is required.</p>
+        }
+      </div>
+
+      <!-- End Date/Time -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="endDateTime"
+          >End <span class="text-red-400">*</span></label
+        >
+        <input
+          id="endDateTime"
+          type="datetime-local"
+          formControlName="endDateTime"
+          class="navy-card w-full text-sm outline-none [color-scheme:dark]"
+        />
+        @if (form.controls.endDateTime.invalid && form.controls.endDateTime.touched) {
+          <p class="text-red-400 text-xs">End date is required.</p>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="space-y-1">
+        <label class="text-sm font-medium" for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Add details about the activity..."
+          rows="3"
+          class="navy-card w-full text-sm resize-none placeholder:text-white/40 outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Error -->
+      @if (error()) {
+        <p class="text-red-400 text-sm text-center">{{ error() }}</p>
+      }
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn-primary w-full py-3 rounded-lg text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+        [disabled]="form.invalid || isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Creating...' : 'Create Activity' }}
+      </button>
+    </form>
+  </main>
+
+  <app-footer />
+</div>

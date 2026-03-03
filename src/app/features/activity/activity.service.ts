@@ -1,15 +1,18 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, catchError, of } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { environment } from '../../../environments/environment';
 
+export type ActivityType = 'CLASS' | 'EVENT' | 'SPORT' | 'STUDY_GROUP' | 'OTHER';
+
 export interface Activity {
   id: number;
-  institutionId: number;
+  institutionId: number | null;
   title: string;
   description: string | null;
   location: string | null;
+  activityType: ActivityType;
   startDateTime: string;
   endDateTime: string;
   createdByName: string;
@@ -17,16 +20,42 @@ export interface Activity {
   active: boolean;
 }
 
+export interface CreateActivityRequest {
+  title: string;
+  description: string | null;
+  location: string | null;
+  activityType: ActivityType;
+  startDateTime: string;
+  endDateTime: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ActivityService {
   private readonly http = inject(HttpClient);
 
+  readonly error = signal<string | null>(null);
+
   readonly activities = toSignal(
-    this.http.get<Activity[]>(`${environment.apiUrl}/api/activities`, { withCredentials: true }),
+    this.http
+      .get<Activity[]>(`${environment.apiUrl}/api/activities`, { withCredentials: true })
+      .pipe(
+        catchError(() => {
+          this.error.set('Failed to load activities. Please try again later.');
+          return of([] as Activity[]);
+        }),
+      ),
     { initialValue: [] as Activity[] },
   );
 
   findById(id: number): Observable<Activity> {
-    return this.http.get<Activity>(`${environment.apiUrl}/api/activities/${id}`, { withCredentials: true });
+    return this.http.get<Activity>(`${environment.apiUrl}/api/activities/${id}`, {
+      withCredentials: true,
+    });
+  }
+
+  create(request: CreateActivityRequest): Observable<Activity> {
+    return this.http.post<Activity>(`${environment.apiUrl}/api/activities`, request, {
+      withCredentials: true,
+    });
   }
 }
