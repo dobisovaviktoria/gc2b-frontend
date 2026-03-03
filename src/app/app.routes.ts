@@ -53,4 +53,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/user/profile/user-profile.component').then((m) => m.UserProfileComponent),
   },
+
+  {
+    path: 'travel-plan/:id',
+    loadComponent: () =>
+      import('./features/travel/travel-plan-detail/travel-plan-detail.component').then(
+        (m) => m.TravelPlanDetailComponent,
+      ),
+  },
 ];

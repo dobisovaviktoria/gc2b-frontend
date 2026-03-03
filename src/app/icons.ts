@@ -4,6 +4,7 @@ import {
   tablerBus,
   tablerCalendar,
   tablerCar,
+  tablerScooter,
   tablerClock,
   tablerLoader2,
   tablerLogout,
@@ -15,6 +16,8 @@ import {
   tablerUser,
   tablerWalk,
   tablerX,
+  tablerChevronRight,
+  tablerUsers,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -23,6 +26,7 @@ export const APP_ICONS = {
   tablerBus,
   tablerCalendar,
   tablerCar,
+  tablerScooter,
   tablerClock,
   tablerLoader2,
   tablerLogout,
@@ -34,4 +38,6 @@ export const APP_ICONS = {
   tablerUser,
   tablerWalk,
   tablerX,
+  tablerChevronRight,
+  tablerUsers,
 };
