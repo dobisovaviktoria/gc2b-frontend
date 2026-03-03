@@ -14,7 +14,9 @@ import { UserService } from '../../../core/user.service';
 export class HeaderComponent {
   readonly backRoute = input<string | null>(null);
   readonly isMenuOpen = signal(false);
-  readonly isAdmin = inject(UserService).isAdmin;
+  private readonly userService = inject(UserService);
+  readonly isAdmin = this.userService.isAdmin;
+  readonly currentUser = this.userService.currentUser;
 
   onSignOut(): void {
     const form = document.createElement('form');

@@ -74,14 +74,16 @@
       </button>
     </li>
     <li>
-      <button
-        type="button"
-        class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-        (click)="isMenuOpen.set(false)"
-      >
-        <ng-icon name="tablerUser" size="20" />
-        Profile
-      </button>
+      @if (currentUser(); as user) {
+        <a
+          [routerLink]="['/user/profile', user.id]"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+          (click)="isMenuOpen.set(false)"
+        >
+          <ng-icon name="tablerUser" size="20" />
+          Profile
+        </a>
+      }
     </li>
 
     @if (isAdmin()) {

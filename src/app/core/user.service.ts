@@ -8,6 +8,7 @@ import { environment } from '../../environments/environment';
 export type Role = 'STUDENT' | 'ADMIN' | 'SUPERADMIN';
 
 export interface CurrentUser {
+  id: number;
   name: string;
   email: string;
   role: Role;
