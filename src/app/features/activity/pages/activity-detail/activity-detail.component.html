@@ -1,110 +1,101 @@
 <div class="flex flex-col min-h-screen">
   <app-header [backRoute]="'/activity'" />
 
-  <div class="content-wrapper pb-10">
+  <div class="content-wrapper pb-10 flex-1">
     <!-- Activity info -->
     <div class="py-4 border-b border-gray-100">
       @if (activity(); as a) {
+        <div class="flex items-center gap-2 mb-1">
+          <span
+            class="text-xs font-semibold uppercase tracking-wide text-white/50 bg-bcit-navy px-2 py-0.5 rounded-full"
+          >
+            {{ a.activityType }}
+          </span>
+        </div>
         <h1 class="text-2xl font-bold">{{ a.title }}</h1>
 
         <div class="mt-2 space-y-1.5 text-sm">
-          <div class="flex items-center gap-2">
-            <ng-icon name="tablerMapPin" size="16" class="shrink-0" />
-            {{ a.location }}
-          </div>
+          @if (a.location) {
+            <div class="flex items-center gap-2">
+              <ng-icon name="tablerMapPin" size="16" class="shrink-0" />
+              {{ a.location }}
+            </div>
+          }
           <div class="flex items-center gap-2">
             <ng-icon name="tablerClock" size="16" class="shrink-0" />
-            {{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }} ({{
-              durationLabel(a.startDateTime, a.endDateTime)
-            }})
+            {{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }}
+            ({{ durationLabel(a.startDateTime, a.endDateTime) }})
           </div>
           <div class="flex items-center gap-2">
             <ng-icon name="tablerUser" size="16" class="shrink-0" />
             Created by {{ a.createdByName }}
           </div>
+          @if (a.description) {
+            <p class="text-white/60 text-sm mt-2">{{ a.description }}</p>
+          }
         </div>
       } @else {
-        <p class="text-sm opacity-60">Activity not found.</p>
+        <p class="text-sm opacity-60">Loading activity...</p>
       }
     </div>
 
-    <!-- Transport mode filter -->
-    <div class="flex border-b border-gray-100 mb-5">
-      @for (t of transportModes; track t.mode) {
+    <!-- Transport tabs -->
+    <div class="flex overflow-x-auto border-b border-gray-100 mb-5 scrollbar-hide">
+      @for (tab of transportTabs; track tab.mode) {
         <button
           type="button"
-          class="flex flex-col items-center gap-1 py-3 flex-1 transition-colors"
-          [class.text-yellow-300]="selectedMode() === t.mode"
-          [attr.aria-pressed]="selectedMode() === t.mode"
-          (click)="selectedMode.set(t.mode)"
+          class="flex flex-col items-center gap-1 py-3 px-4 shrink-0 transition-colors"
+          [class.text-yellow-300]="selectedMode() === tab.mode"
+          [attr.aria-pressed]="selectedMode() === tab.mode"
+          (click)="selectedMode.set(tab.mode)"
         >
-          <ng-icon [name]="t.icon" size="24" />
-          <span class="text-xs font-semibold">{{ t.label }}</span>
+          <ng-icon [name]="tab.icon" size="24" />
+          <span class="text-xs font-semibold">{{ tab.label }}</span>
         </button>
       }
     </div>
 
-    <!-- Commute plan cards -->
-    <div class="space-y-3">
-      @for (plan of filteredPlans(); track plan.id) {
-        <div class="navy-card">
-          <div class="flex items-start justify-between mb-1">
-            <span class="font-semibold text-sm">Depart {{ plan.departTime }}</span>
-            <span class="text-sm" [class.text-red-400]="isFull(plan)">{{
-              capacityLabel(plan)
-            }}</span>
-          </div>
-          <div class="mb-3">
-            <span class="text-sm text-white/90">{{ plan.from }} → {{ plan.to }}</span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-white/60">
-            <span>Hosted By</span>
-            <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-              <ng-icon name="tablerUser" size="14" class="text-white/80" />
-            </div>
-          </div>
-        </div>
-      }
-    </div>
+    <!-- Plans -->
+    @if (plansLoading()) {
+      <p class="text-center text-sm opacity-60 py-6">Loading plans...</p>
+    } @else if (plansError()) {
+      <p class="text-center text-sm text-red-400 py-4">{{ plansError() }}</p>
+    } @else {
+      <div class="space-y-3">
+        @for (plan of filteredPlans(); track plan.id) {
+          <app-travel-plan-card [plan]="plan" />
+        }
 
-    <!-- No matches -->
-    <p class="text-center text-sm mt-5 mb-6">
-      No matches?
-      <button type="button" class="text-yellow-300 font-semibold underline ml-1">
-        + Create New Plan
-      </button>
-    </p>
-
-    <!-- Notes / Comments -->
-    <section aria-label="Notes">
-      <h2 class="text-xl font-bold mb-3">Notes</h2>
-
-      @for (note of notes(); track note.id) {
-        <div class="navy-card rounded-bl-none mb-2 max-w-xs text-sm">
-          <p class="text-white/60 text-xs mb-1">{{ note.author }}</p>
-          <p>{{ note.text }}</p>
-        </div>
-      }
-
-      <div class="mt-3 space-y-2">
-        <textarea
-          class="navy-card w-full text-sm resize-none placeholder:text-white/40 outline-none"
-          placeholder="Add a note..."
-          rows="3"
-          [value]="noteInput()"
-          (input)="onNoteInput($event)"
-          aria-label="Add a note"
-        ></textarea>
-        <button
-          type="button"
-          class="btn-primary px-5 py-2 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-          [disabled]="!noteInput().trim()"
-          (click)="addNote()"
-        >
-          Post
-        </button>
+        @if (filteredPlans().length === 0) {
+          <p class="text-center text-sm opacity-60 py-4">
+            No {{ selectedMode().toLowerCase() }} plans yet.
+          </p>
+        }
       </div>
-    </section>
+    }
+
+    <!-- Create new plan -->
+    @if (!showCreateForm()) {
+      <p class="text-center text-sm mt-5 mb-6">
+        No matches?
+        <button
+          type="button"
+          class="text-yellow-300 font-semibold underline ml-1"
+          (click)="showCreateForm.set(true)"
+        >
+          + Create New Plan
+        </button>
+      </p>
+    } @else {
+      <div class="mt-4">
+        <app-travel-plan-create
+          [activityId]="activityIdNumber"
+          (created)="onPlanCreated($event)"
+          (cancelled)="showCreateForm.set(false)"
+        />
+      </div>
+    }
   </div>
-  <app-footer></app-footer>
+
+  <app-footer />
 </div>
