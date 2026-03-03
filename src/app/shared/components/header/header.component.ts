@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { environment } from '../../../../environments/environment';
+import { UserService } from '../../../core/user.service';
 
 @Component({
   selector: 'app-header',
@@ -13,6 +14,7 @@ import { environment } from '../../../../environments/environment';
 export class HeaderComponent {
   readonly backRoute = input<string | null>(null);
   readonly isMenuOpen = signal(false);
+  readonly isAdmin = inject(UserService).isAdmin;
 
   onSignOut(): void {
     const form = document.createElement('form');
