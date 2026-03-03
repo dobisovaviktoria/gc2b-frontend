@@ -36,9 +36,7 @@ export class ActivityDetailComponent {
 
   readonly id = input.required<string>();
   readonly activity = toSignal(
-    toObservable(this.id).pipe(
-      switchMap(id => this.activityService.findById(Number(id)))
-    )
+    toObservable(this.id).pipe(switchMap((id) => this.activityService.findById(Number(id)))),
   );
 
   readonly selectedMode = signal<TransportMode>('walking');

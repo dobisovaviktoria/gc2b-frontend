@@ -13,5 +13,7 @@ import { ActivityService } from '../../activity.service';
   standalone: true,
 })
 export class ActivityPageComponent {
-  readonly activities = inject(ActivityService).activities;
+  private readonly activityService = inject(ActivityService);
+  readonly activities = this.activityService.activities;
+  readonly error = this.activityService.error;
 }
