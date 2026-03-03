@@ -1,0 +1,118 @@
+<div class="flex flex-col min-h-screen">
+  <app-header [backRoute]="'/activity'" />
+
+  <main class="content-wrapper py-4 flex-1">
+    @if (loading()) {
+      <p class="text-center text-sm opacity-60 py-10">Loading...</p>
+    } @else if (error() && !plan()) {
+      <p class="text-center text-sm text-red-400 py-10">{{error()}}</p>
+    } @else if (plan(); as p) {
+
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-4">
+        <ng-icon [name]="transportIcon" size="28" class="text-bcit-navy shrink-0" />
+        <h1 class="text-2xl font-bold text-bcit-navy">{{transportLabel}}</h1>
+      </div>
+
+      <!-- Info -->
+      <div class="space-y-2 mb-5 text-sm">
+        <div class="flex items-center gap-2">
+          <ng-icon name="tablerMapPin" size="16" class="shrink-0 text-bcit-navy" />
+          <span>From: {{p.departureLocation}}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <ng-icon name="tablerClock" size="16" class="shrink-0 text-bcit-navy" />
+          <span>{{ formattedDepartureTime }}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <ng-icon name="tablerUser" size="16" class="shrink-0 text-bcit-navy" />
+          <span>Hosted by {{p.createdByName}}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <ng-icon name="tablerUsers" size="16" class="shrink-0 text-bcit-navy" />
+          <span class="font-medium">{{capacityLabel()}}</span>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="mb-5">
+        <h2 class="text-sm font-semibold text-bcit-navy mb-2">
+          People ({{activeMembers().length}})
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          @for (member of activeMembers(); track member.membershipId) {
+            <div class="flex items-center gap-1.5 bg-bcit-navy/10 rounded-full px-3 py-1">
+              <div class="w-5 h-5 rounded-full bg-bcit-navy flex items-center justify-center">
+                <ng-icon name="tablerUser" size="11" class="text-white" />
+              </div>
+              <span class="text-xs font-medium text-bcit-navy">{{member.userName}}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="w-full h-48 rounded-2xl bg-gray-100 mb-5 flex items-center justify-center">
+        <p class="text-sm text-gray-400">Map coming soon</p>
+      </div>
+
+      @if (p.notes) {
+        <div class="navy-card mb-5">
+          <p class="text-xs text-white/60 mb-1">Notes</p>
+          <p class="text-sm">{{p.notes}}</p>
+        </div>
+      }
+
+      @if (error()) {
+        <p class="text-sm text-red-400 text-center mb-3">{{error()}}</p>
+      }
+
+      <!-- Actions -->
+      <div class="space-y-3">
+        <!-- Chat — not functional yet -->
+        <button
+          type="button"
+          class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
+          disabled
+        >
+          <ng-icon name="tablerMessage" size="18" />
+          Join Chat
+        </button>
+
+        <!-- Join / Leave / Already member -->
+        @if (isCreator()) {
+          <p class="text-center text-sm text-bcit-navy/60">You created this plan</p>
+        } @else if (isMember()) {
+          <button
+            type="button"
+            class="w-full py-3 rounded-xl border-2 border-red-400 text-red-400 font-semibold text-sm transition-opacity disabled:opacity-50"
+            [disabled]="actionLoading()"
+            (click)="onLeave()"
+          >
+            {{actionLoading() ? 'Leaving...' : 'Leave Plan'}}
+          </button>
+        } @else if (p.full) {
+          <button
+            type="button"
+            class="w-full py-3 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm cursor-not-allowed"
+            disabled
+          >
+            Plan is Full
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="w-full py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-50"
+            [disabled]="actionLoading()"
+            (click)="onJoin()"
+          >
+            {{actionLoading() ? 'Joining...' : 'Join Plan'}}
+          </button>
+        }
+      </div>
+
+    }
+  </main>
+
+  <app-footer />
+</div>
