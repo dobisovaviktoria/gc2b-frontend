@@ -1,6 +1,6 @@
-import {inject, Injectable, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {environment} from '../../../environments/environment';
+import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 export interface CurrentUser {
   name: string;
@@ -8,7 +8,7 @@ export interface CurrentUser {
   id?: number;
 }
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
 
@@ -16,7 +16,7 @@ export class AuthService {
 
   loadCurrentUser(): void {
     this.http
-      .get<CurrentUser>(`${environment.apiUrl}/api/user`, {withCredentials: true})
+      .get<CurrentUser>(`${environment.apiUrl}/api/user`, { withCredentials: true })
       .subscribe({
         next: (user) => this.currentUser.set(user),
         error: () => this.currentUser.set(null),

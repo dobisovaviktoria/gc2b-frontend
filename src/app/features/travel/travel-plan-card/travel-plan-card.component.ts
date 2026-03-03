@@ -1,8 +1,8 @@
-import {ChangeDetectionStrategy, Component, inject, input} from '@angular/core';
-import {Router} from '@angular/router';
-import {NgIcon} from '@ng-icons/core';
-import {TravelPlan} from '../travel-plan.service';
-import {AuthService} from '../../../shared/services/auth.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
+import { TravelPlan } from '../travel-plan.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-travel-plan-card',
@@ -34,9 +34,7 @@ export class TravelPlanCardComponent {
   get isMember(): boolean {
     const userId = this.authService.currentUser()?.id;
     if (!userId) return false;
-    return this.plan().members.some(
-      (m) => m.userId === userId && m.status !== 'LEFT'
-    );
+    return this.plan().members.some((m) => m.userId === userId && m.status !== 'LEFT');
   }
 
   navigateToDetail(): void {

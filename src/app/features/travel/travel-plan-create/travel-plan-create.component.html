@@ -2,7 +2,6 @@
   <h3 class="font-semibold text-sm">New Travel Plan</h3>
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-3">
-
     <div class="space-y-1">
       <label class="text-xs text-white/60" for="transportMode">Transport Mode</label>
       <select
@@ -11,7 +10,7 @@
         class="w-full bg-white/10 rounded-lg px-3 py-2 text-sm outline-none appearance-none"
       >
         @for (option of transportOptions; track option.value) {
-          <option [value]="option.value" class="bg-bcit-navy">{{option.label}}</option>
+          <option [value]="option.value" class="bg-bcit-navy">{{ option.label }}</option>
         }
       </select>
     </div>
@@ -45,7 +44,7 @@
     </div>
 
     <div class="space-y-2">
-      <label class="text-xs text-white/60">Max Group Size</label>
+      <label class="text-xs text-white/60" for="maxGroupSize">Max Group Size</label>
 
       <label class="flex items-center gap-2 cursor-pointer">
         <input
@@ -84,7 +83,7 @@
     </div>
 
     @if (error()) {
-      <p class="text-red-400 text-xs">{{error()}}</p>
+      <p class="text-red-400 text-xs">{{ error() }}</p>
     }
 
     <div class="flex gap-2 pt-1">
@@ -100,9 +99,8 @@
         class="flex-1 py-2 rounded-lg text-sm font-semibold bg-yellow-300 text-bcit-navy disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
         [disabled]="form.invalid || isSubmitting()"
       >
-        {{isSubmitting() ? 'Creating...' : 'Create Plan'}}
+        {{ isSubmitting() ? 'Creating...' : 'Create Plan' }}
       </button>
     </div>
-
   </form>
 </div>

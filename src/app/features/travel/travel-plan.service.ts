@@ -1,7 +1,7 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {environment} from '../../../environments/environment';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export type TransportMode = 'CAR' | 'BIKE' | 'TRAIN' | 'WALK' | 'SCOOTER';
 export type TravelPlanStatus = 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
@@ -47,7 +47,7 @@ export interface UpdateTravelPlanRequest {
   notes: string | null;
 }
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class TravelPlanService {
   private readonly http = inject(HttpClient);
   private readonly base = `${environment.apiUrl}/api/travel-plans`;
@@ -59,26 +59,26 @@ export class TravelPlanService {
   }
 
   findById(id: number): Observable<TravelPlan> {
-    return this.http.get<TravelPlan>(`${this.base}/${id}`, {withCredentials: true});
+    return this.http.get<TravelPlan>(`${this.base}/${id}`, { withCredentials: true });
   }
 
   create(request: CreateTravelPlanRequest): Observable<TravelPlan> {
-    return this.http.post<TravelPlan>(this.base, request, {withCredentials: true});
+    return this.http.post<TravelPlan>(this.base, request, { withCredentials: true });
   }
 
   update(id: number, request: UpdateTravelPlanRequest): Observable<TravelPlan> {
-    return this.http.put<TravelPlan>(`${this.base}/${id}`, request, {withCredentials: true});
+    return this.http.put<TravelPlan>(`${this.base}/${id}`, request, { withCredentials: true });
   }
 
   join(id: number): Observable<TravelPlan> {
-    return this.http.post<TravelPlan>(`${this.base}/${id}/join`, {}, {withCredentials: true});
+    return this.http.post<TravelPlan>(`${this.base}/${id}/join`, {}, { withCredentials: true });
   }
 
   leave(id: number): Observable<TravelPlan> {
-    return this.http.post<TravelPlan>(`${this.base}/${id}/leave`, {}, {withCredentials: true});
+    return this.http.post<TravelPlan>(`${this.base}/${id}/leave`, {}, { withCredentials: true });
   }
 
   delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.base}/${id}`, {withCredentials: true});
+    return this.http.delete<void>(`${this.base}/${id}`, { withCredentials: true });
   }
 }

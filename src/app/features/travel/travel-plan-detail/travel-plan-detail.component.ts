@@ -1,11 +1,11 @@
-import {ChangeDetectionStrategy, Component, computed, inject, input, signal} from '@angular/core';
-import {toObservable} from '@angular/core/rxjs-interop';
-import {switchMap} from 'rxjs';
-import {NgIcon} from '@ng-icons/core';
-import {HeaderComponent} from '../../../shared/components/header/header.component';
-import {FooterComponent} from '../../../shared/components/footer/footer.component';
-import {TravelPlan, TravelPlanService} from '../travel-plan.service';
-import {AuthService} from '../../../shared/services/auth.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
+import { NgIcon } from '@ng-icons/core';
+import { HeaderComponent } from '../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../shared/components/footer/footer.component';
+import { TravelPlan, TravelPlanService } from '../travel-plan.service';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
@@ -39,8 +39,8 @@ export class TravelPlanDetailComponent {
     return p?.members[0]?.userId === this.currentUserId();
   });
 
-  readonly activeMembers = computed(() =>
-    this.plan()?.members.filter((m) => m.status !== 'LEFT') ?? []
+  readonly activeMembers = computed(
+    () => this.plan()?.members.filter((m) => m.status !== 'LEFT') ?? [],
   );
 
   readonly capacityLabel = computed(() => {

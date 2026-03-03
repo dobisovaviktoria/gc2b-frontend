@@ -1,6 +1,19 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, inject, input, Output, signal} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {CreateTravelPlanRequest, TravelPlan, TravelPlanService, TransportMode} from '../travel-plan.service';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  inject,
+  input,
+  Output,
+  signal,
+} from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  CreateTravelPlanRequest,
+  TravelPlan,
+  TravelPlanService,
+  TransportMode,
+} from '../travel-plan.service';
 
 interface TransportOption {
   value: TransportMode;
@@ -41,11 +54,11 @@ export class TravelPlanCreateComponent {
   }
 
   readonly transportOptions: TransportOption[] = [
-    {value: 'WALK', label: 'Walking'},
-    {value: 'BIKE', label: 'Cycling'},
-    {value: 'CAR', label: 'Car'},
-    {value: 'TRAIN', label: 'Bus / Train'},
-    {value: 'SCOOTER', label: 'Scooter'},
+    { value: 'WALK', label: 'Walking' },
+    { value: 'BIKE', label: 'Cycling' },
+    { value: 'CAR', label: 'Car' },
+    { value: 'TRAIN', label: 'Bus / Train' },
+    { value: 'SCOOTER', label: 'Scooter' },
   ];
 
   readonly form = this.fb.nonNullable.group({
@@ -59,7 +72,7 @@ export class TravelPlanCreateComponent {
   onSubmit(): void {
     if (this.form.invalid || this.isSubmitting()) return;
 
-    const {transportMode, departureLocation, departureTime, maxGroupSize, notes} =
+    const { transportMode, departureLocation, departureTime, maxGroupSize, notes } =
       this.form.getRawValue();
 
     if (new Date(departureTime) <= new Date()) {

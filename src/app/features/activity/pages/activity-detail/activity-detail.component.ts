@@ -1,14 +1,14 @@
-import {ChangeDetectionStrategy, Component, computed, inject, input, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
-import {toObservable, toSignal, takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {switchMap} from 'rxjs';
-import {NgIcon} from '@ng-icons/core';
-import {HeaderComponent} from '../../../../shared/components/header/header.component';
-import {FooterComponent} from '../../../../shared/components/footer/footer.component';
-import {ActivityService} from '../../activity.service';
-import {TravelPlan, TravelPlanService, TransportMode} from '../../../travel/travel-plan.service';
-import {TravelPlanCardComponent} from '../../../travel/travel-plan-card/travel-plan-card.component';
-import {TravelPlanCreateComponent} from '../../../travel/travel-plan-create/travel-plan-create.component';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { toObservable, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
+import { NgIcon } from '@ng-icons/core';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { ActivityService } from '../../activity.service';
+import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/travel-plan.service';
+import { TravelPlanCardComponent } from '../../../travel/travel-plan-card/travel-plan-card.component';
+import { TravelPlanCreateComponent } from '../../../travel/travel-plan-create/travel-plan-create.component';
 
 interface TransportTab {
   mode: TransportMode;
@@ -37,9 +37,7 @@ export class ActivityDetailComponent {
   readonly id = input.required<string>();
 
   readonly activity = toSignal(
-    toObservable(this.id).pipe(
-      switchMap((id) => this.activityService.findById(Number(id)))
-    )
+    toObservable(this.id).pipe(switchMap((id) => this.activityService.findById(Number(id)))),
   );
 
   readonly plans = signal<TravelPlan[]>([]);
@@ -49,17 +47,15 @@ export class ActivityDetailComponent {
   readonly showCreateForm = signal(false);
 
   readonly transportTabs: TransportTab[] = [
-    {mode: 'CAR', label: 'CAR', icon: 'tablerCar'},
-    {mode: 'BIKE', label: 'CYCLING', icon: 'tablerBike'},
-    {mode: 'WALK', label: 'WALKING', icon: 'tablerWalk'},
-    {mode: 'TRAIN', label: 'BUS/TRAIN', icon: 'tablerBus'},
-    {mode: 'SCOOTER', label: 'SCOOTER', icon: 'tablerScooter'},
+    { mode: 'CAR', label: 'CAR', icon: 'tablerCar' },
+    { mode: 'BIKE', label: 'CYCLING', icon: 'tablerBike' },
+    { mode: 'WALK', label: 'WALKING', icon: 'tablerWalk' },
+    { mode: 'TRAIN', label: 'BUS/TRAIN', icon: 'tablerBus' },
+    { mode: 'SCOOTER', label: 'SCOOTER', icon: 'tablerScooter' },
   ];
 
   readonly filteredPlans = computed(() =>
-    this.plans().filter(
-      (p) => p.transportMode === this.selectedMode() && p.status === 'OPEN'
-    )
+    this.plans().filter((p) => p.transportMode === this.selectedMode() && p.status === 'OPEN'),
   );
 
   get activityIdNumber(): number {
@@ -70,7 +66,7 @@ export class ActivityDetailComponent {
     toObservable(this.id)
       .pipe(
         takeUntilDestroyed(),
-        switchMap((id) => this.travelPlanService.findByActivity(Number(id)))
+        switchMap((id) => this.travelPlanService.findByActivity(Number(id))),
       )
       .subscribe({
         next: (plans) => {
@@ -90,9 +86,7 @@ export class ActivityDetailComponent {
   }
 
   durationLabel(start: string, end: string): string {
-    const mins = Math.round(
-      (new Date(end).getTime() - new Date(start).getTime()) / 60000
-    );
+    const mins = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000);
     if (mins < 60) return `${mins}min`;
     const h = Math.floor(mins / 60);
     const m = mins % 60;

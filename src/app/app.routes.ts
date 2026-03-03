@@ -56,7 +56,7 @@ export const routes: Routes = [
     path: 'travel-plan/:id',
     loadComponent: () =>
       import('./features/travel/travel-plan-detail/travel-plan-detail.component').then(
-        (m) => m.TravelPlanDetailComponent
+        (m) => m.TravelPlanDetailComponent,
       ),
   },
 ];

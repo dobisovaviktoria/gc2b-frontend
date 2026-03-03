@@ -2,35 +2,36 @@
   <app-header [backRoute]="'/activity'" />
 
   <div class="content-wrapper pb-10 flex-1">
-
     <!-- Activity info -->
     <div class="py-4 border-b border-gray-100">
       @if (activity(); as a) {
         <div class="flex items-center gap-2 mb-1">
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/50 bg-bcit-navy px-2 py-0.5 rounded-full">
-            {{a.activityType}}
+          <span
+            class="text-xs font-semibold uppercase tracking-wide text-white/50 bg-bcit-navy px-2 py-0.5 rounded-full"
+          >
+            {{ a.activityType }}
           </span>
         </div>
-        <h1 class="text-2xl font-bold">{{a.title}}</h1>
+        <h1 class="text-2xl font-bold">{{ a.title }}</h1>
 
         <div class="mt-2 space-y-1.5 text-sm">
           @if (a.location) {
             <div class="flex items-center gap-2">
               <ng-icon name="tablerMapPin" size="16" class="shrink-0" />
-              {{a.location}}
+              {{ a.location }}
             </div>
           }
           <div class="flex items-center gap-2">
             <ng-icon name="tablerClock" size="16" class="shrink-0" />
-            {{a.startDateTime | date: 'EEE, MMM d · HH:mm'}}
-            ({{durationLabel(a.startDateTime, a.endDateTime)}})
+            {{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }}
+            ({{ durationLabel(a.startDateTime, a.endDateTime) }})
           </div>
           <div class="flex items-center gap-2">
             <ng-icon name="tablerUser" size="16" class="shrink-0" />
-            Created by {{a.createdByName}}
+            Created by {{ a.createdByName }}
           </div>
           @if (a.description) {
-            <p class="text-white/60 text-sm mt-2">{{a.description}}</p>
+            <p class="text-white/60 text-sm mt-2">{{ a.description }}</p>
           }
         </div>
       } @else {
@@ -46,9 +47,10 @@
           class="flex flex-col items-center gap-1 py-3 px-4 shrink-0 transition-colors"
           [class.text-yellow-300]="selectedMode() === tab.mode"
           [attr.aria-pressed]="selectedMode() === tab.mode"
-          (click)="selectedMode.set(tab.mode)">
+          (click)="selectedMode.set(tab.mode)"
+        >
           <ng-icon [name]="tab.icon" size="24" />
-          <span class="text-xs font-semibold">{{tab.label}}</span>
+          <span class="text-xs font-semibold">{{ tab.label }}</span>
         </button>
       }
     </div>
@@ -57,7 +59,7 @@
     @if (plansLoading()) {
       <p class="text-center text-sm opacity-60 py-6">Loading plans...</p>
     } @else if (plansError()) {
-      <p class="text-center text-sm text-red-400 py-4">{{plansError()}}</p>
+      <p class="text-center text-sm text-red-400 py-4">{{ plansError() }}</p>
     } @else {
       <div class="space-y-3">
         @for (plan of filteredPlans(); track plan.id) {
@@ -66,7 +68,7 @@
 
         @if (filteredPlans().length === 0) {
           <p class="text-center text-sm opacity-60 py-4">
-            No {{selectedMode().toLowerCase()}} plans yet.
+            No {{ selectedMode().toLowerCase() }} plans yet.
           </p>
         }
       </div>
@@ -93,7 +95,6 @@
         />
       </div>
     }
-
   </div>
 
   <app-footer />
