@@ -1,14 +1,15 @@
 <header class="bg-white border-b border-gray-200 shadow-sm">
   <div class="content-wrapper flex items-center justify-between py-3">
     <div class="w-10">
-      @if (backRoute()) {
-        <a
-          [routerLink]="backRoute()"
+      @if (showBack()) {
+        <button
+          type="button"
           class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
           aria-label="Go back"
+          (click)="goBack()"
         >
           <ng-icon name="tablerArrowLeft" size="24" />
-        </a>
+        </button>
       }
     </div>
 
