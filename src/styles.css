@@ -11,6 +11,7 @@
     height: 100%;
     color: var(--color-bcit-navy);
     margin: 0;
+    background-color: #e5e7eb;
   }
 }
 
@@ -20,7 +21,7 @@ html {
 
 @layer components {
   .content-wrapper {
-    @apply max-w-7xl mx-auto px-4;
+    @apply w-full max-w-7xl mx-auto px-4;
   }
 
   .btn-primary {
@@ -31,9 +32,18 @@ html {
     @apply bg-bcit-navy rounded-2xl p-4 text-white;
   }
 
+  .app-container {
+    max-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100dvh;
+    background-color: white;
+  }
+
   .sidebar {
     transform: translateX(100%);
     transition: transform 300ms ease-in-out;
+    right: max(0px, calc((100vw - 430px) / 2));
   }
 
   .sidebar.is-open {

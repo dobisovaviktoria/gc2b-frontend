@@ -5,7 +5,7 @@ import { AuthService } from './shared/services/auth.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
-  template: `<router-outlet />`,
+  template: `<div class="app-container"><router-outlet /></div>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App implements OnInit {
