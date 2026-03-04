@@ -61,4 +61,18 @@ export const routes: Routes = [
         (m) => m.TravelPlanDetailComponent,
       ),
   },
+  {
+    path: 'chat',
+    loadComponent: () =>
+      import('./features/chat/pages/chat-list/chat-list.component').then(
+        (m) => m.ChatListComponent,
+      ),
+  },
+  {
+    path: 'chat/:id',
+    loadComponent: () =>
+      import('./features/chat/pages/chat-detail/chat-detail.component').then(
+        (m) => m.ChatDetailComponent,
+      ),
+  },
 ];

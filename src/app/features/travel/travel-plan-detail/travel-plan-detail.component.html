@@ -68,15 +68,26 @@
 
       <!-- Actions -->
       <div class="space-y-3">
-        <!-- Chat — not functional yet -->
-        <button
-          type="button"
-          class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
-          disabled
-        >
-          <ng-icon name="tablerMessage" size="18" />
-          Join Chat
-        </button>
+        <!-- Chat -->
+        @if (isMember() || isCreator()) {
+          <button
+            type="button"
+            class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm transition-opacity hover:bg-bcit-navy/5"
+            (click)="openChat()"
+          >
+            <ng-icon name="tablerMessage" size="18" />
+            Open Chat
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
+            disabled
+          >
+            <ng-icon name="tablerMessage" size="18" />
+            Join Plan to Chat
+          </button>
+        }
 
         <!-- Join / Leave / Already member -->
         @if (isCreator()) {

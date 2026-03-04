@@ -1,0 +1,59 @@
+<app-header [showBack]="true"></app-header>
+
+<div class="flex flex-col h-[calc(100dvh-56px)]">
+  <!-- Message list -->
+  <div #messageList class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3">
+    @if (error()) {
+      <p class="text-red-500 text-sm text-center">{{ error() }}</p>
+    }
+
+    @for (msg of messages(); track msg.id) {
+      <div
+        class="flex flex-col max-w-[75%]"
+        [ngClass]="{
+          'self-end items-end': msg.senderId === currentUserId(),
+          'self-start items-start': msg.senderId !== currentUserId(),
+        }"
+      >
+        <span class="text-xs text-gray-500 mb-0.5 px-1">{{ msg.senderName }}</span>
+        <div
+          class="rounded-2xl px-4 py-2 text-sm break-words"
+          [ngClass]="{
+            'bg-bcit-navy text-white rounded-br-sm': msg.senderId === currentUserId(),
+            'bg-gray-200 text-gray-900 rounded-bl-sm': msg.senderId !== currentUserId(),
+          }"
+        >
+          {{ msg.content }}
+        </div>
+        <span class="text-xs text-gray-400 mt-0.5 px-1">
+          {{ formatTime(msg.sentAt) }}
+        </span>
+      </div>
+    }
+
+    @if (messages().length === 0 && !error()) {
+      <p class="text-gray-400 text-sm text-center mt-8">No messages yet. Say hello!</p>
+    }
+  </div>
+
+  <!-- Input bar -->
+  <div class="border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2">
+    <textarea
+      class="flex-1 resize-none border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bcit-navy/40 max-h-28"
+      rows="1"
+      placeholder="Type a message…"
+      [value]="inputText()"
+      (input)="onInput($event)"
+      (keydown)="onKeyDown($event)"
+    ></textarea>
+    <button
+      type="button"
+      class="p-2 bg-bcit-navy text-white rounded-xl hover:bg-bcit-navy/90 transition-colors disabled:opacity-40"
+      [disabled]="!inputText().trim()"
+      (click)="send()"
+      aria-label="Send message"
+    >
+      <ng-icon name="tablerSend" size="20" />
+    </button>
+  </div>
+</div>
