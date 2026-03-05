@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
@@ -10,10 +10,13 @@ import { ActivityService } from '../../activity.service';
   imports: [RouterLink, NgIcon, HeaderComponent, FooterComponent],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
-export class ActivityPageComponent {
+export class ActivityPageComponent implements OnInit {
   private readonly activityService = inject(ActivityService);
   readonly activities = this.activityService.activities;
   readonly error = this.activityService.error;
+
+  ngOnInit(): void {
+    this.activityService.load();
+  }
 }
