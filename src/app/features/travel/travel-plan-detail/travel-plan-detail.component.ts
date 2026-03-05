@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
+import { Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../shared/components/footer/footer.component';
 import { TravelPlan, TravelPlanService } from '../travel-plan.service';
 import { AuthService } from '../../../shared/services/auth.service';
+import { ChatService } from '../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
@@ -17,6 +19,8 @@ import { AuthService } from '../../../shared/services/auth.service';
 export class TravelPlanDetailComponent {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly authService = inject(AuthService);
+  private readonly chatService = inject(ChatService);
+  private readonly router = inject(Router);
 
   readonly id = input.required<string>();
 
@@ -98,6 +102,15 @@ export class TravelPlanDetailComponent {
       SCOOTER: 'Scooter',
     };
     return labels[this.plan()?.transportMode ?? 'WALK'];
+  }
+
+  openChat(): void {
+    const p = this.plan();
+    if (!p) return;
+    this.chatService.getChatByTravelPlan(p.id).subscribe({
+      next: (chat) => this.router.navigate(['/chat', chat.id]),
+      error: () => this.error.set('Could not open chat.'),
+    });
   }
 
   onJoin(): void {

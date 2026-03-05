@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, TitleCasePipe } from '@angular/common';
 import { toObservable, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { NgIcon } from '@ng-icons/core';
@@ -24,6 +24,7 @@ interface TransportTab {
     HeaderComponent,
     FooterComponent,
     DatePipe,
+    TitleCasePipe,
     TravelPlanCardComponent,
     TravelPlanCreateComponent,
   ],
