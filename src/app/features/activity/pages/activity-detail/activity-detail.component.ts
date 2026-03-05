@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe, TitleCasePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { toObservable, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ActivityService } from '../../activity.service';
+import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/travel-plan.service';
 import { TravelPlanCardComponent } from '../../../travel/travel-plan-card/travel-plan-card.component';
 import { TravelPlanCreateComponent } from '../../../travel/travel-plan-create/travel-plan-create.component';
@@ -24,7 +25,7 @@ interface TransportTab {
     HeaderComponent,
     FooterComponent,
     DatePipe,
-    TitleCasePipe,
+    ActivityTypeLabelPipe,
     TravelPlanCardComponent,
     TravelPlanCreateComponent,
   ],
