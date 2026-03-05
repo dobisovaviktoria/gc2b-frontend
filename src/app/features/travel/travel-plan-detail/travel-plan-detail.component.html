@@ -19,6 +19,12 @@
           <ng-icon name="tablerMapPin" size="16" class="shrink-0 text-bcit-navy" />
           <span>From: {{ p.departureLocation }}</span>
         </div>
+        @if (p.activityLocation) {
+          <div class="flex items-center gap-2">
+            <ng-icon name="tablerMapPin" size="16" class="shrink-0 text-bcit-navy" />
+            <span>To: {{ p.activityLocation }}</span>
+          </div>
+        }
         <div class="flex items-center gap-2">
           <ng-icon name="tablerClock" size="16" class="shrink-0 text-bcit-navy" />
           <span>{{ formattedDepartureTime }}</span>

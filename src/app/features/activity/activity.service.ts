@@ -1,7 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, of } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export type ActivityType = 'CLASS' | 'EVENT' | 'SPORT' | 'STUDY_GROUP' | 'OTHER';
@@ -33,19 +32,18 @@ export interface CreateActivityRequest {
 export class ActivityService {
   private readonly http = inject(HttpClient);
 
+  readonly activities = signal<Activity[]>([]);
   readonly error = signal<string | null>(null);
 
-  readonly activities = toSignal(
+  load(): void {
+    this.error.set(null);
     this.http
       .get<Activity[]>(`${environment.apiUrl}/api/activities`, { withCredentials: true })
-      .pipe(
-        catchError(() => {
-          this.error.set('Failed to load activities. Please try again later.');
-          return of([] as Activity[]);
-        }),
-      ),
-    { initialValue: [] as Activity[] },
-  );
+      .subscribe({
+        next: (list) => this.activities.set(list),
+        error: () => this.error.set('Failed to load activities. Please try again later.'),
+      });
+  }
 
   findById(id: number): Observable<Activity> {
     return this.http.get<Activity>(`${environment.apiUrl}/api/activities/${id}`, {

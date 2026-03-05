@@ -21,6 +21,7 @@ export interface TravelPlan {
   createdByName: string;
   transportMode: TransportMode;
   departureLocation: string;
+  activityLocation: string | null;
   departureTime: string;
   maxGroupSize: number;
   currentMemberCount: number;
