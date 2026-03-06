@@ -1,73 +1,100 @@
+<!-- src/app/features/admin/admin-activities.component.html -->
 <div class="flex flex-col min-h-screen w-full">
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
     <!-- Header -->
     <div class="flex items-center justify-between mb-8">
-      <h1 class="text-2xl font-bold text-bcit-navy">Activities</h1>
+      <h1 class="text-2xl font-bold text-bcit-navy"> Activity Dashboard</h1>
 
-      <button
-        type="button"
-        (click)="approveAll()"
-        class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors"
-      >
-        Approve All
-      </button>
+      @if (hasSelected()) {
+        <button
+          (click)="approveSelected()"
+          class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors"
+        >
+          Approve Selected
+        </button>
+      }
     </div>
 
     <!-- Search -->
     <div class="mb-8">
       <input
         type="text"
-        placeholder="Search by title, location, or date..."
+        placeholder="Search by title or location..."
         class="w-full sm:max-w-md border-2 border-bcit-navy-dark rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bcit-navy"
         (input)="searchTerm.set($any($event.target).value)"
       />
     </div>
 
+    <!-- Loading -->
+    @if (loading()) {
+      <div class="flex justify-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-bcit-navy"></div>
+      </div>
+    }
+
     <!-- Activities List -->
-    <div class="space-y-6 max-w-3xl">
-      @for (activity of sortedActivities(); track activity.id) {
-        <div
-          class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer"
-          [class.bg-bcit-navy-dark]="activity.status === 'APPROVED'"
-          [class.text-white]="activity.status === 'APPROVED'"
-          [class.border-bcit-navy-dark]="activity.status === 'PENDING'"
-        >
-          <div class="flex justify-between items-start">
-            <div class="space-y-2">
-              <!-- Title -->
-              <h2 class="text-xl font-semibold">
-                {{ activity.title }}
-              </h2>
+    @if (!loading()) {
+      <div class="space-y-6 max-w-3xl">
+        @for (activity of sortedActivities(); track activity.id) {
+          <div class="border-2 rounded-2xl p-6 shadow-sm"
+               [class.bg-green-50]="activity.status === 'APPROVED'"
+               [class.border-bcit-navy-dark]="activity.status === 'PENDING'">
 
-              <!-- Date & Time -->
-              <div class="flex items-center gap-2 text-sm">
-                <ng-icon name="tablerCalendar" size="16" class="shrink-0" />
-                {{ activity.date }} • {{ activity.time }}
+            <div class="flex justify-between items-start">
+              <div class="space-y-2 flex-1">
+                <h2 class="text-xl font-semibold">{{ activity.title }}</h2>
+
+                @if (activity.description) {
+                  <p class="text-sm text-gray-600">{{ activity.description }}</p>
+                }
+
+                <div class="flex items-center gap-2 text-sm">
+                  <ng-icon name="tablerCalendar" size="16" />
+                  {{ activity.displayDate }} • {{ activity.displayTime }}
+                </div>
+
+                @if (activity.location) {
+                  <div class="flex items-center gap-2 text-sm">
+                    <ng-icon name="tablerMapPin" size="16" />
+                    {{ activity.location }}
+                  </div>
+                }
+
+                <div class="flex items-center gap-2 text-sm text-gray-600">
+                  <ng-icon name="tablerUser" size="16" />
+                  {{ activity.createdByName }}
+                </div>
               </div>
 
-              <!-- Location -->
-              <div class="flex items-center gap-2 text-sm">
-                <ng-icon name="tablerMapPin" size="16" class="shrink-0" />
-                {{ activity.location }}
-              </div>
+              @if (activity.status === 'PENDING') {
+                <input type="checkbox"
+                       class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
+                       [checked]="activity.selected"
+                       (click)="$event.stopPropagation(); toggleSelection(activity.id)">
+              }
             </div>
 
-            <!-- Checkbox -->
             @if (activity.status === 'PENDING') {
-              <input
-                type="checkbox"
-                class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
-                [checked]="activity.selected"
-                (click)="$event.stopPropagation(); toggleSelection(activity.id)"
-              />
+              <div class="mt-4 flex justify-end gap-2">
+                <button (click)="approveSingle(activity.id)"
+                        class="px-4 py-2 text-sm font-medium text-green-700 border border-green-700 rounded-lg hover:bg-green-50">
+                  Approve
+                </button>
+                <button (click)="rejectSingle(activity.id)"
+                        class="px-4 py-2 text-sm font-medium text-red-700 border border-red-700 rounded-lg hover:bg-red-50">
+                  Reject
+                </button>
+              </div>
             }
           </div>
-        </div>
-      }
-    </div>
+        } @empty {
+          <p class="text-center text-gray-500 py-12">No pending activities found</p>
+        }
+      </div>
+    }
   </main>
-  <!-- Footer -->
+
   <app-footer></app-footer>
 </div>

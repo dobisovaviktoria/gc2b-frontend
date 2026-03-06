@@ -17,8 +17,8 @@ export interface Activity {
   createdByName: string;
   createdAt: string;
   active: boolean;
+  status? : string
 }
-
 export interface CreateActivityRequest {
   title: string;
   description: string | null;

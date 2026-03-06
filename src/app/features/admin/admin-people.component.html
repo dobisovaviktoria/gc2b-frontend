@@ -6,13 +6,16 @@
     <div class="flex justify-between items-center mb-8">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
 
-      <button
-        type="button"
-        (click)="approveSelected()"
-        class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors"
-      >
-        Approve
-      </button>
+      @if (selectedCount() > 0) {
+        <button
+          type="button"
+          (click)="approveSelected()"
+          [disabled]="loading()"
+          class="bg-bcit-navy-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-bcit-navy transition-colors disabled:opacity-50"
+        >
+          Approve {{ selectedCount() }} {{ selectedCount() === 1 ? 'User' : 'Users' }}
+        </button>
+      }
     </div>
 
     <!-- Search -->
@@ -25,50 +28,80 @@
       />
     </div>
 
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="flex justify-center items-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-bcit-navy"></div>
+      </div>
+    }
+
     <!-- Users -->
-    <div class="space-y-6 max-w-3xl">
-      @for (user of filteredUsers(); track user.id) {
-        <div
-          class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer"
-          [class.bg-bcit-navy-dark]="user.status === 'APPROVED'"
-          [class.text-white]="user.status === 'APPROVED'"
-          [class.border-bcit-navy-dark]="user.status === 'PENDING'"
-          [routerLink]="['/user/profile', user.id]"
-        >
-          <div class="flex justify-between items-start">
-            <div class="space-y-2">
-              <!-- Name -->
-              <h2 class="text-xl font-semibold">
-                {{ user.name }}
-              </h2>
+    @if (!loading()) {
+      <div class="space-y-6 max-w-3xl">
+        @for (user of filteredUsers(); track user.id) {
+          <div
+            class="border-2 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200"
+            [class.bg-green-50]="user.status === 'APPROVED'"
+            [class.bg-white]="user.status === 'PENDING'"
+            [class.border-bcit-navy-dark]="user.status === 'PENDING'"
+            [class.border-green-500]="user.status === 'APPROVED'"
+          >
+            <div class="flex justify-between items-start">
+              <div class="space-y-2 flex-1">
+                <!-- Name -->
+                <h2 class="text-xl font-semibold">
+                  {{ user.name }}
+                </h2>
 
-              <!-- Email -->
-              <p class="text-sm opacity-80">
-                {{ user.email }}
-              </p>
+                <!-- Email -->
+                <p class="text-sm opacity-80">
+                  {{ user.email }}
+                </p>
 
-              <!-- Major + Year -->
-              <p class="text-sm font-medium">
-                {{ user.major }} &#64; {{ user.year
-                }}{{
-                  user.year === 1 ? 'st' : user.year === 2 ? 'nd' : user.year === 3 ? 'rd' : 'th'
-                }}
-              </p>
+                <!-- Major + Year -->
+                <p class="text-sm font-medium">
+                  {{ user.major }} • Year {{ user.year }}
+                </p>
+              </div>
+
+              <!-- Checkbox (Pending Only) -->
+              @if (user.status === 'PENDING') {
+                <input
+                  type="checkbox"
+                  class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
+                  [checked]="user.selected"
+                  (click)="$event.stopPropagation(); toggleSelection(user.id)"
+                />
+              }
+
+              <!-- Approved Badge -->
+              @if (user.status === 'APPROVED') {
+                <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">
+                  Approved
+                </span>
+              }
             </div>
 
-            <!-- Checkbox (Pending Only) -->
+            <!-- Single Approve Button (Pending Only) -->
             @if (user.status === 'PENDING') {
-              <input
-                type="checkbox"
-                class="w-5 h-5 accent-bcit-navy-dark cursor-pointer"
-                [checked]="user.selected"
-                (click)="$event.stopPropagation(); toggleSelection(user.id)"
-              />
+              <div class="mt-4 flex justify-end">
+                <button
+                  (click)="$event.stopPropagation(); approveSingle(user.id)"
+                  class="text-green-600 hover:text-green-800 font-medium text-sm px-3 py-1 border border-green-600 rounded-lg hover:bg-green-50"
+                >
+                  Approve
+                </button>
+              </div>
             }
           </div>
-        </div>
-      }
-    </div>
+        } @empty {
+          <div class="text-center py-12 text-gray-500">
+            No users found
+          </div>
+        }
+      </div>
+    }
   </main>
+
   <app-footer></app-footer>
 </div>
