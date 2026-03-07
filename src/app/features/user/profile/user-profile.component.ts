@@ -49,9 +49,9 @@ export class UserProfileComponent implements OnInit {
     lastName: [''],
     phoneNumber: [''],
     address: [''],
-    institutionId: [null],
+    institutionId: [''],
     major: [''],
-    year: [null],
+    year: [''],
   });
 
   private loadProfile() {
@@ -66,7 +66,7 @@ export class UserProfileComponent implements OnInit {
           lastName: data.lastName,
           phoneNumber: data.phoneNumber ?? '',
           address: data.address ?? '',
-          institutionId: data.institutionId ?? null,  // ← add
+          institutionId: data.institutionId ?? null,  ///figure out why this is not working
           major: data.major ?? '',
           year: data.year ?? null,
         });

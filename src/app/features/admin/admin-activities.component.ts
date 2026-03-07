@@ -1,9 +1,12 @@
-// src/app/features/admin/admin-activities.component.ts
 import { ChangeDetectionStrategy, Component, computed, signal, OnInit, inject } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { HeaderComponent } from '../../shared/components/header/header.component';
-import {AdminService} from '../../core/admin.service';
+import { AdminService } from '../../core/admin.service';
+import { finalize } from 'rxjs';
+
+type ActivityStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
 
 interface DisplayActivity {
   id: number;
@@ -13,7 +16,7 @@ interface DisplayActivity {
   displayDate: string;
   displayTime: string;
   createdByName: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: ActivityStatus;
   selected: boolean;
 }
 
@@ -30,17 +33,20 @@ export class AdminActivitiesComponent implements OnInit {
   readonly searchTerm = signal('');
   readonly loading = signal(false);
   readonly activities = signal<DisplayActivity[]>([]);
+  readonly activeFilter = signal<FilterType>('ALL');
+
+  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
 
   ngOnInit() {
-    this.loadPendingEvents();
+    this.loadEvents();
   }
 
-  private loadPendingEvents() {
+  private loadEvents() {
     this.loading.set(true);
-    this.adminService.getPendingEvents().subscribe({
+    this.adminService.getActivities().pipe(
+      finalize(() => this.loading.set(false))
+    ).subscribe({
       next: (activities) => {
-        console.log('Activities received:', activities); // ADD THIS
-
         const mapped = activities.map(a => ({
           id: a.id,
           title: a.title,
@@ -50,44 +56,48 @@ export class AdminActivitiesComponent implements OnInit {
           status: a.status,
           selected: false,
           displayDate: new Date(a.startDateTime).toLocaleDateString('en-US', {
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric'
+            month: 'long', day: 'numeric', year: 'numeric'
           }),
           displayTime: this.formatTime(a.startDateTime, a.endDateTime)
         }));
         this.activities.set(mapped);
-        this.loading.set(false);
       },
-      error: (err) => {
-        console.error('Failed to load activities:', err); // ADD THIS
-        this.loading.set(false);
-      }
+      error: (err) => console.error('Failed to load activities:', err)
     });
   }
 
   private formatTime(start: string, end: string): string {
-    const startDate = new Date(start);
-    const endDate = new Date(end);
-    return `${startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} - ${endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+    const fmt = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return `${fmt(new Date(start))} – ${fmt(new Date(end))}`;
   }
 
   readonly sortedActivities = computed(() => {
     const term = this.searchTerm().toLowerCase();
+    const filter = this.activeFilter();
 
     return [...this.activities()]
-      .filter(a =>
-        a.title.toLowerCase().includes(term) ||
-        a.location?.toLowerCase().includes(term) ||
-        a.displayDate.toLowerCase().includes(term)
-      )
+      .filter(a => {
+        const matchesSearch = a.title.toLowerCase().includes(term) ||
+          a.location?.toLowerCase().includes(term) ||
+          a.createdByName.toLowerCase().includes(term);
+        const matchesFilter = filter === 'ALL' || a.status === filter;
+        return matchesSearch && matchesFilter;
+      })
       .sort((a, b) => {
-        if (a.status === 'PENDING' && b.status !== 'PENDING') return -1;
-        if (a.status !== 'PENDING' && b.status === 'PENDING') return 1;
-        return 0;
-      });  });
+        const order: Record<ActivityStatus, number> = { PENDING: 0, APPROVED: 1, REJECTED: 2 };
+        return order[a.status] - order[b.status];
+      });
+  });
 
-  readonly hasSelected = computed(() => this.activities().some(a => a.selected));
+  readonly selectedCount = computed(() => this.activities().filter(a => a.selected).length);
+  readonly hasSelected = computed(() => this.selectedCount() > 0);
+
+  readonly counts = computed(() => ({
+    ALL: this.activities().length,
+    PENDING: this.activities().filter(a => a.status === 'PENDING').length,
+    APPROVED: this.activities().filter(a => a.status === 'APPROVED').length,
+    REJECTED: this.activities().filter(a => a.status === 'REJECTED').length,
+  }));
 
   toggleSelection(id: number) {
     this.activities.update(list =>
@@ -96,37 +106,30 @@ export class AdminActivitiesComponent implements OnInit {
   }
 
   approveSelected() {
-    const selected = this.activities().filter(a => a.selected);
-
-    selected.forEach(activity => {
-      this.adminService.approveEvent(activity.id).subscribe({
-        next: () => {
-          this.activities.update(list =>
-            list.map(a => a.id === activity.id ? { ...a, status: 'APPROVED', selected: false } : a)
-          );
-        }
+    this.activities().filter(a => a.selected).forEach(a => {
+      this.adminService.approveActivity(a.id).subscribe({
+        next: () => this.activities.update(list =>
+          list.map(x => x.id === a.id ? { ...x, status: 'APPROVED', selected: false } : x)
+        )
       });
     });
   }
 
   approveSingle(id: number) {
-    this.adminService.approveEvent(id).subscribe({
-      next: () => {
-        this.activities.update(list =>
-          list.map(a => a.id === id ? { ...a, status: 'APPROVED', selected: false } : a)
-        );
-      }
+    this.adminService.approveActivity(id).subscribe({
+      next: () => this.activities.update(list =>
+        list.map(a => a.id === id ? { ...a, status: 'APPROVED', selected: false } : a)
+      )
     });
   }
 
   rejectSingle(id: number) {
     const reason = prompt('Reason for rejection:');
     if (!reason) return;
-
-    this.adminService.rejectEvent(id, reason).subscribe({
-      next: () => {
-        this.activities.update(list => list.filter(a => a.id !== id));
-      }
+    this.adminService.rejectActivity(id, reason).subscribe({
+      next: () => this.activities.update(list =>
+        list.map(a => a.id === id ? { ...a, status: 'REJECTED', selected: false } : a)
+      )
     });
   }
 }

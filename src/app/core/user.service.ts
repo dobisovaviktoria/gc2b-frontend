@@ -20,7 +20,6 @@ export interface CurrentUser {
 export class UserService {
   private readonly http = inject(HttpClient);
 
-  // Share the single HTTP call between both signals
   private readonly user$ = this.http
     .get<CurrentUser>(`${environment.apiUrl}/api/user`, { withCredentials: true })
     .pipe(
@@ -29,12 +28,11 @@ export class UserService {
         console.error('UserService - Error fetching user:', err);
         return of(null);
       }),
-      shareReplay(1)  // ← key: one request, shared by both signals below
+      shareReplay(1)  //  one request, shared by both signals below
     );
 
   readonly currentUser = toSignal(this.user$, { initialValue: null });
 
-  // Derived from the same stream — no second HTTP call
   readonly initialized = toSignal(
     this.user$.pipe(map(() => true)),
     { initialValue: false }
