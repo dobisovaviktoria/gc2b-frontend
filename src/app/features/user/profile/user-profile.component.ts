@@ -1,32 +1,115 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, OnInit, inject } from '@angular/core';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../shared/components/footer/footer.component';
+import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
+import { finalize } from 'rxjs';
 
-interface PersonProfile {
-  name: string;
-  birthdate: string;
+export interface UserProfile {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  institutionId: number;
   major: string;
   year: number;
-  email: string;
-  phone: string;
-  avatar: string;
+  role: string;
+  status: string;
 }
 
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [HeaderComponent, FooterComponent],
+  imports: [HeaderComponent, FooterComponent, ReactiveFormsModule],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserProfileComponent {
-  readonly person = signal<PersonProfile>({
-    name: 'Sarah Johnson',
-    birthdate: 'May 12, 2003',
-    major: 'Business Management',
-    year: 3,
-    email: 'sarah.johnson@bcit.ca',
-    phone: '(604) 123-4567',
-    avatar: 'https://i.pravatar.cc/300?img=5',
+export class UserProfileComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+  private readonly fb = inject(FormBuilder);
+  private readonly apiUrl = environment.apiUrl;
+
+  readonly profile = signal<UserProfile | null>(null);
+  readonly loading = signal(false);
+  readonly saving = signal(false);
+  readonly editMode = signal(false);
+  readonly error = signal<string | null>(null);
+  readonly successMessage = signal<string | null>(null);
+
+
+
+  ngOnInit() {
+    this.loadProfile();
+  }
+  profileForm: FormGroup = this.fb.group({
+    firstName: [''],
+    lastName: [''],
+    phoneNumber: [''],
+    address: [''],
+    institutionId: [null],
+    major: [''],
+    year: [null],
   });
+
+  private loadProfile() {
+    this.loading.set(true);
+    this.http.get<UserProfile>(`${this.apiUrl}/api/users/profile`, { withCredentials: true }).pipe(
+      finalize(() => this.loading.set(false))
+    ).subscribe({
+      next: (data) => {
+        this.profile.set(data);
+        this.profileForm.patchValue({
+          firstName: data.firstName,
+          lastName: data.lastName,
+          phoneNumber: data.phoneNumber ?? '',
+          address: data.address ?? '',
+          institutionId: data.institutionId ?? null,  // ← add
+          major: data.major ?? '',
+          year: data.year ?? null,
+        });
+      },
+      error: () => this.error.set('Failed to load profile.')
+    });
+  }
+
+  toggleEdit() {
+    this.editMode.update(v => !v);
+    this.successMessage.set(null);
+    this.error.set(null);
+    // Reset to saved values if cancelling
+    if (!this.editMode()) {
+      const p = this.profile();
+      if (p) {
+        this.profileForm.patchValue({
+          firstName: p.firstName,
+          lastName: p.lastName,
+          phoneNumber: p.phoneNumber ?? '',
+          address: p.address ?? '',
+          institutionId: p.institutionId ?? null,
+          major: p.major ?? '',
+          year: p.year ?? null
+        });
+      }
+    }
+  }
+
+  saveProfile() {
+    this.saving.set(true);
+    this.error.set(null);
+    this.http.put<UserProfile>(`${this.apiUrl}/api/users/profile`, this.profileForm.value, {
+      withCredentials: true
+    }).pipe(
+      finalize(() => this.saving.set(false))
+    ).subscribe({
+      next: (updated) => {
+        this.profile.set(updated);
+        this.editMode.set(false);
+        this.successMessage.set('Profile updated successfully.');
+      },
+      error: () => this.error.set('Failed to save profile.')
+    });
+  }
 }

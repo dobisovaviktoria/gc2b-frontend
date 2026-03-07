@@ -103,27 +103,16 @@
                     class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
                     [class.border-red-500]="f['institutionId'].touched && f['institutionId'].invalid"
                     [class.border-gray-200]="!f['institutionId'].touched || f['institutionId'].valid">
-              <option value="">Select your institution</option>
-              <option value="1">BCIT - Burnaby Campus</option>
-              <option value="2">BCIT - Downtown Campus</option>
-              <option value="3">BCIT - Aerospace Campus</option>
-              <option value="4">BCIT - Marine Campus</option>
+              <option value="">Select your institution ID</option>
+              <option value="1">BCIT</option>
+
             </select>
             @if (f['institutionId'].touched && f['institutionId'].invalid) {
               <p class="text-red-500 text-sm mt-1">Please select your institution</p>
             }
           </div>
 
-          <!-- Student ID -->
-          <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Student ID
-            </label>
-            <input type="text"
-                   formControlName="studentId"
-                   placeholder="e.g., A01234567"
-                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
-          </div>
+
 
           <!-- Major -->
           <div class="mb-6">
@@ -161,6 +150,8 @@
                       placeholder="Your address"
                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"></textarea>
           </div>
+
+
 
           <!-- Submit Button -->
           <button type="submit"

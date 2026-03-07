@@ -54,9 +54,9 @@ export class PersonalDetailsComponent implements OnInit {
       phoneNumber: ['', [Validators.pattern('^[0-9+\\s-]+$')]],
       address: [''],
       institutionId: [null, Validators.required],
-      studentId: [''],
+
       major: [''],
-      year: [null]
+      year: [null],
     });
   }
 
