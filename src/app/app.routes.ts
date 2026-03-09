@@ -94,7 +94,7 @@ export const routes: Routes = [
   },
   {
     path: 'chat/:id',
-    canActivate: [authGuard], // Add authGuard here
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/chat/pages/chat-detail/chat-detail.component').then(
         (m) => m.ChatDetailComponent,

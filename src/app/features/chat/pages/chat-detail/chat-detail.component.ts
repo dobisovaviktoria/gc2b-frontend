@@ -16,7 +16,7 @@ import { NgClass } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { ChatMessageResponse, ChatService } from '../../chat.service';
-import { AuthService } from '../../../../shared/services/auth.service';
+import { UserService } from '../../../../core/user.service';
 
 @Component({
   selector: 'app-chat-detail',
@@ -27,7 +27,7 @@ import { AuthService } from '../../../../shared/services/auth.service';
 })
 export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked {
   private readonly chatService = inject(ChatService);
-  private readonly authService = inject(AuthService);
+  private readonly userService = inject(UserService);
   private readonly cdr = inject(ChangeDetectorRef);
 
   @ViewChild('messageList') private messageList!: ElementRef<HTMLElement>;
@@ -36,7 +36,7 @@ export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked 
   readonly messages = signal<ChatMessageResponse[]>([]);
   readonly inputText = signal('');
   readonly error = signal<string | null>(null);
-  readonly currentUserId = computed(() => this.authService.currentUser()?.id ?? null);
+  readonly currentUserId = computed(() => this.userService.currentUser()?.id ?? null);
 
   private shouldScrollToBottom = false;
 

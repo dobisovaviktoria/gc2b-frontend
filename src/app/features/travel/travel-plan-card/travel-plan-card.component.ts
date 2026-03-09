@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { TravelPlan } from '../travel-plan.service';
-import { AuthService } from '../../../shared/services/auth.service';
+import { UserService } from '../../../core/user.service';
 
 @Component({
   selector: 'app-travel-plan-card',
@@ -13,7 +13,7 @@ import { AuthService } from '../../../shared/services/auth.service';
 })
 export class TravelPlanCardComponent {
   private readonly router = inject(Router);
-  private readonly authService = inject(AuthService);
+  private readonly userService = inject(UserService);
 
   readonly plan = input.required<TravelPlan>();
 
@@ -32,7 +32,7 @@ export class TravelPlanCardComponent {
   }
 
   get isMember(): boolean {
-    const userId = this.authService.currentUser()?.id;
+    const userId = this.userService.currentUser()?.id;
     if (!userId) return false;
     return this.plan().members.some((m) => m.userId === userId && m.status !== 'LEFT');
   }
