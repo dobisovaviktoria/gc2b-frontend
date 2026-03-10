@@ -27,6 +27,22 @@ export interface User {
   createdAt: string;
 }
 
+export interface CsvRowResult {
+  rowNumber: number;
+  email: string;
+  name: string;
+  status: 'CREATED' | 'SKIPPED' | 'INVALID';
+  reason: string | null;
+}
+
+export interface CsvUploadResult {
+  totalRows: number;
+  created: number;
+  skipped: number;
+  invalid: number;
+  details: CsvRowResult[];
+}
+
 
 
 
@@ -70,5 +86,13 @@ export class AdminService {
   rejectUser(userId: number, reason: string): Observable<User> {
     return this.http.post<User>(`${this.apiUrl}/api/admin/users/${userId}/reject`,
       { reason }, { withCredentials: true });
+  }
+
+  importUsers(file: File): Observable<CsvUploadResult> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<CsvUploadResult>(`${this.apiUrl}/api/admin/users/import`, formData, {
+      withCredentials: true
+    });
   }
 }

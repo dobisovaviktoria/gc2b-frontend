@@ -2,22 +2,40 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
+
     <!-- Header Row -->
-    <div class="flex flex-col gap-3 mb-6 max-w-3xl">
+    <div class="flex items-center justify-between mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
-      @if (selectedCount() > 0) {
-        <div class="flex gap-2">
-          <button (click)="approveSelected()" [disabled]="loading()"
-                  class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50">
-            Approve ({{ selectedCount() }})
-          </button>
-          <button (click)="rejectSelected()" [disabled]="loading()"
-                  class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors disabled:opacity-50">
-            Reject ({{ selectedCount() }})
-          </button>
-        </div>
-      }
+
+      <!-- Upload CSV Button -->
+      <label class="cursor-pointer">
+        <input type="file" accept=".csv" class="hidden" (change)="onFileSelected($event)" />
+        <span class="flex items-center gap-2 bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
+              [class.opacity-50]="uploading()"
+              [class.pointer-events-none]="uploading()">
+          @if (uploading()) {
+            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+            Uploading...
+          } @else {
+            ↑ Import CSV
+          }
+        </span>
+      </label>
     </div>
+
+    <!-- Bulk Action Buttons -->
+    @if (selectedCount() > 0) {
+      <div class="flex gap-2 mb-6 max-w-3xl">
+        <button (click)="approveSelected()" [disabled]="loading()"
+                class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50">
+          Approve ({{ selectedCount() }})
+        </button>
+        <button (click)="rejectSelected()" [disabled]="loading()"
+                class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors disabled:opacity-50">
+          Reject ({{ selectedCount() }})
+        </button>
+      </div>
+    }
 
     <!-- Search -->
     <div class="flex flex-col sm:flex-row gap-3 mb-6 max-w-3xl">
@@ -78,7 +96,6 @@
                 <p class="text-sm text-gray-600">{{ user.institution }}</p>
               </div>
 
-              <!-- Checkbox for pending -->
               @if (user.status === 'PENDING') {
                 <input type="checkbox"
                        class="w-5 h-5 accent-bcit-navy-dark cursor-pointer mt-1 shrink-0"
@@ -87,7 +104,6 @@
               }
             </div>
 
-            <!-- Action Buttons -->
             @if (user.status === 'PENDING') {
               <div class="mt-4 flex justify-end gap-2">
                 <button (click)="approveSingle(user.id)"
@@ -113,3 +129,101 @@
 
   <app-footer></app-footer>
 </div>
+
+<!-- Upload Result Modal -->
+@if (showModal() && uploadResult(); as result) {
+  <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Import Results</h2>
+
+        <!-- Summary -->
+        <p class="text-sm text-gray-500 mb-4">
+          {{ result.totalRows }} rows processed
+        </p>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-green-700">{{ result.created }}</p>
+            <p class="text-xs text-green-600 mt-0.5">Created</p>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-yellow-700">{{ result.skipped }}</p>
+            <p class="text-xs text-yellow-600 mt-0.5">Already Exist</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-red-700">{{ result.invalid }}</p>
+            <p class="text-xs text-red-600 mt-0.5">Invalid</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Filter Tabs -->
+      <div class="px-6 pt-4 flex gap-2">
+        @for (f of ['ALL', 'CREATED', 'SKIPPED', 'INVALID']; track f) {
+          <button (click)="detailFilter.set($any(f))"
+                  class="px-3 py-1 rounded-full text-xs font-medium transition-all border"
+                  [class.bg-bcit-navy-dark]="detailFilter() === f"
+                  [class.text-white]="detailFilter() === f"
+                  [class.border-bcit-navy-dark]="detailFilter() === f"
+                  [class.bg-white]="detailFilter() !== f"
+                  [class.text-gray-600]="detailFilter() !== f"
+                  [class.border-gray-200]="detailFilter() !== f">
+            {{ f }}
+          </button>
+        }
+      </div>
+
+      <!-- Detail Rows -->
+      <div class="flex-1 overflow-y-auto px-6 py-4 space-y-2">
+        @for (row of filteredDetails(); track row.rowNumber) {
+          <div class="flex items-center justify-between py-2.5 px-4 rounded-xl border text-sm"
+               [class.bg-green-50]="row.status === 'CREATED'"
+               [class.border-green-200]="row.status === 'CREATED'"
+               [class.bg-yellow-50]="row.status === 'SKIPPED'"
+               [class.border-yellow-200]="row.status === 'SKIPPED'"
+               [class.bg-red-50]="row.status === 'INVALID'"
+               [class.border-red-200]="row.status === 'INVALID'">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-gray-400 text-xs shrink-0">Row {{ row.rowNumber }}</span>
+              <div class="min-w-0">
+                <p class="font-medium text-gray-800 truncate">{{ row.name || '—' }}</p>
+                <p class="text-gray-500 truncate">{{ row.email || '—' }}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-3">
+              @if (row.reason) {
+                <span class="text-xs text-gray-500 max-w-32 text-right">{{ row.reason }}</span>
+              }
+              <span class="text-xs px-2 py-0.5 rounded-full font-medium shrink-0"
+                    [class.bg-green-100]="row.status === 'CREATED'"
+                    [class.text-green-700]="row.status === 'CREATED'"
+                    [class.bg-yellow-100]="row.status === 'SKIPPED'"
+                    [class.text-yellow-700]="row.status === 'SKIPPED'"
+                    [class.bg-red-100]="row.status === 'INVALID'"
+                    [class.text-red-700]="row.status === 'INVALID'">
+                {{ row.status }}
+              </span>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-center text-gray-400 py-8">No rows to show</p>
+        }
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 border-t border-gray-100">
+        <button (click)="closeModal()"
+                class="w-full bg-bcit-navy-dark text-white py-3 rounded-xl font-semibold hover:bg-bcit-navy transition-colors">
+          Done
+        </button>
+      </div>
+
+    </div>
+  </div>
+}
+
+<!--email,firstName,lastName,phoneNumber,institutionId,major,year-->
+<!--john@bcit.ca,John,Smith,6041234567,1,Computer Systems,2-->
+<!--jane@bcit.ca,Jane,Doe,6047654321,BCIT,Business,1-->
