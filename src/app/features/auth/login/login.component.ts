@@ -1,19 +1,39 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
-import { environment } from '../../../../environments/environment';
+import { FooterComponent } from '../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../shared/components/header/header.component';
 
 @Component({
   selector: 'app-login',
-  imports: [NgOptimizedImage, NgIcon],
+  standalone: true,
+  imports: [FooterComponent, HeaderComponent, NgIcon],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent {
-  readonly isLoading = signal(false);
+export class LoginComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
-  onLogin(): void {
+  readonly isLoading = signal(false);
+  readonly showPendingMessage = signal(false);
+  readonly showSuccessMessage = signal(false);
+
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      if (params['message'] === 'registration_submitted') {
+        this.showSuccessMessage.set(true);
+        setTimeout(() => this.showSuccessMessage.set(false), 5000);
+      }
+      if (params['message'] === 'pending_approval') {
+        this.showPendingMessage.set(true);
+        setTimeout(() => this.showPendingMessage.set(false), 5000);
+      }
+    });
+  }
+
+  onLogin() {
     this.isLoading.set(true);
-    window.location.href = `${environment.apiUrl}/oauth2/authorization/azure`;
+    window.location.href = 'http://localhost:8080/oauth2/authorization/azure';
   }
 }

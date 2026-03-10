@@ -6,7 +6,7 @@ import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../shared/components/footer/footer.component';
 import { TravelPlan, TravelPlanService } from '../travel-plan.service';
-import { AuthService } from '../../../shared/services/auth.service';
+import { UserService } from '../../../core/user.service';
 import { ChatService } from '../../chat/chat.service';
 
 @Component({
@@ -18,7 +18,7 @@ import { ChatService } from '../../chat/chat.service';
 })
 export class TravelPlanDetailComponent {
   private readonly travelPlanService = inject(TravelPlanService);
-  private readonly authService = inject(AuthService);
+  private readonly userService = inject(UserService);
   private readonly chatService = inject(ChatService);
   private readonly router = inject(Router);
 
@@ -29,7 +29,7 @@ export class TravelPlanDetailComponent {
   readonly error = signal<string | null>(null);
   readonly actionLoading = signal(false);
 
-  readonly currentUserId = computed(() => this.authService.currentUser()?.id);
+  readonly currentUserId = computed(() => this.userService.currentUser()?.id);
 
   readonly isMember = computed(() => {
     const userId = this.currentUserId();

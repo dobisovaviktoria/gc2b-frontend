@@ -1,15 +1,28 @@
 import { Routes } from '@angular/router';
 import { adminRoleGuard } from './core/admin.guard';
+import { authGuard } from './core/auth.guard'; // Import the new guard
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
+
+  // Public routes (no guard needed)
   {
     path: 'login',
     loadComponent: () =>
       import('./features/auth/login/login.component').then((m) => m.LoginComponent),
   },
   {
+    path: 'personal-details',
+    loadComponent: () =>
+      import('./features/auth/personal-details/personal-details.component').then(
+        (m) => m.PersonalDetailsComponent
+      ),
+  },
+
+  // Protected routes (require auth)
+  {
     path: 'activity',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/activity/pages/activity-page/activity-page.component').then(
         (m) => m.ActivityPageComponent,
@@ -17,6 +30,7 @@ export const routes: Routes = [
   },
   {
     path: 'activity/new',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/activity/pages/activity-create/activity-create.component').then(
         (m) => m.ActivityCreateComponent,
@@ -24,45 +38,55 @@ export const routes: Routes = [
   },
   {
     path: 'activity/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/activity/pages/activity-detail/activity-detail.component').then(
         (m) => m.ActivityDetailComponent,
       ),
   },
+
+  // Admin routes (require both auth AND admin role)
   {
     path: 'admin',
-    canActivate: [adminRoleGuard],
+    canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
       import('./features/admin/admin-page.component').then((m) => m.AdminPageComponent),
   },
   {
     path: 'admin/activities',
-    canActivate: [adminRoleGuard],
+    canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
       import('./features/admin/admin-activities.component').then((m) => m.AdminActivitiesComponent),
   },
   {
     path: 'admin/people',
-    canActivate: [adminRoleGuard],
+    canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
       import('./features/admin/admin-people.component').then((m) => m.AdminPeopleComponent),
   },
 
+  // User profile route (requires auth)
   {
     path: 'user/profile/:id',
+    canActivate: [authGuard], // Add authGuard here
     loadComponent: () =>
       import('./features/user/profile/user-profile.component').then((m) => m.UserProfileComponent),
   },
 
+  // Travel plan route (requires auth)
   {
     path: 'travel-plan/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/travel/travel-plan-detail/travel-plan-detail.component').then(
         (m) => m.TravelPlanDetailComponent,
       ),
   },
+
+  // Chat routes (require auth)
   {
     path: 'chat',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/chat/pages/chat-list/chat-list.component').then(
         (m) => m.ChatListComponent,
@@ -70,6 +94,7 @@ export const routes: Routes = [
   },
   {
     path: 'chat/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/chat/pages/chat-detail/chat-detail.component').then(
         (m) => m.ChatDetailComponent,
