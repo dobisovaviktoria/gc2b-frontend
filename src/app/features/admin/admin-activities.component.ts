@@ -115,6 +115,18 @@ export class AdminActivitiesComponent implements OnInit {
     });
   }
 
+  rejectSelected() {
+    const reason = prompt('Reason for rejection:');
+    if (!reason) return;
+    this.activities().filter(a => a.selected).forEach(a => {
+      this.adminService.rejectActivity(a.id, reason).subscribe({
+        next: () => this.activities.update(list =>
+          list.map(x => x.id === a.id ? { ...x, status: 'REJECTED', selected: false } : x)
+        )
+      });
+    });
+  }
+
   approveSingle(id: number) {
     this.adminService.approveActivity(id).subscribe({
       next: () => this.activities.update(list =>

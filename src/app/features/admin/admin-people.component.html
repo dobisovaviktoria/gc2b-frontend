@@ -3,13 +3,19 @@
 
   <main class="flex-1 px-6 py-10">
     <!-- Header Row -->
-    <div class="flex items-center justify-between mb-6 max-w-3xl">
+    <div class="flex flex-col gap-3 mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
       @if (selectedCount() > 0) {
-        <button (click)="approveSelected()" [disabled]="loading()"
-                class="bg-bcit-navy-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50">
-          Approve {{ selectedCount() }} {{ selectedCount() === 1 ? 'User' : 'Users' }}
-        </button>
+        <div class="flex gap-2">
+          <button (click)="approveSelected()" [disabled]="loading()"
+                  class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50">
+            Approve ({{ selectedCount() }})
+          </button>
+          <button (click)="rejectSelected()" [disabled]="loading()"
+                  class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors disabled:opacity-50">
+            Reject ({{ selectedCount() }})
+          </button>
+        </div>
       }
     </div>
 

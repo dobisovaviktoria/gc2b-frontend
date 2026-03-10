@@ -106,6 +106,21 @@ export class AdminPeopleComponent implements OnInit {
     });
   }
 
+  rejectSelected() {
+    const reason = prompt('Reason for rejection:');
+    if (!reason) return;
+    const selectedIds = this.users().filter(u => u.selected).map(u => u.id);
+    if (!selectedIds.length) return;
+    selectedIds.forEach(id => {
+      this.adminService.rejectUser(id, reason).subscribe({
+        next: () => this.users.update(list =>
+          list.map(u => u.id === id ? { ...u, status: 'REJECTED', selected: false } : u)
+        ),
+        error: (err) => console.error(`Failed to reject user ${id}:`, err)
+      });
+    });
+  }
+
   approveSingle(id: number) {
     this.loading.set(true);
     this.adminService.approveUser(id).subscribe({
