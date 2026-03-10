@@ -46,20 +46,20 @@ export class UserService {
   readonly needsPersonalDetails = computed(() => {
     const user = this.currentUser();
     if (!user) return false;
-    if (user.role === 'ADMIN') return false;
+    if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') return false;
     return !user.hasCompletedDetails && user.status === 'PENDING';
   });
 
   readonly isApproved = computed(() => {
     const user = this.currentUser();
-    if (user?.role === 'ADMIN') return true;
+    if (user?.role === 'ADMIN' || user?.role === 'SUPERADMIN') return true;
     return !!user && user.status === 'APPROVED';
   });
 
   readonly canAccessApp = computed(() => {
     const user = this.currentUser();
     if (!user) return false;
-    if (user.role === 'ADMIN') return true;
+    if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') return true;
     return user.status === 'APPROVED' && !!user.hasCompletedDetails;
   });
 }
