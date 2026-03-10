@@ -43,3 +43,7 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 ._*
+
+# Environment files
+src/environments/environment.ts
+src/environments/environment.prod.ts
