@@ -3,11 +3,12 @@ import { Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { TravelPlan } from '../travel-plan.service';
 import { UserService } from '../../../core/user.service';
+import { ShortAddressPipe } from '../../../shared/pipes/short-address.pipe';
 
 @Component({
   selector: 'app-travel-plan-card',
   standalone: true,
-  imports: [NgIcon],
+  imports: [NgIcon, ShortAddressPipe],
   templateUrl: './travel-plan-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
