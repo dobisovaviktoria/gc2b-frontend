@@ -4,6 +4,7 @@ import { FooterComponent } from '../../shared/components/footer/footer.component
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import { AdminService } from '../../core/admin.service';
 import { finalize } from 'rxjs';
+import { RouterLink } from '@angular/router';
 
 type ActivityStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
@@ -23,7 +24,7 @@ interface DisplayActivity {
 @Component({
   selector: 'app-admin-activities',
   standalone: true,
-  imports: [FooterComponent, HeaderComponent, NgIcon],
+  imports: [FooterComponent, HeaderComponent, NgIcon,RouterLink],
   templateUrl: './admin-activities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
