@@ -21,7 +21,7 @@
     </div>
 
     <!-- Filter Tabs -->
-    <div class="flex gap-2 mb-8 max-w-3xl">
+    <div class="flex flex-wrap gap-2 mb-8 max-w-3xl">
       @for (f of filters; track f) {
         <button (click)="activeFilter.set(f)"
                 class="px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
@@ -50,7 +50,9 @@
           <div class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200"
                [class.border-bcit-navy-dark]="user.status === 'PENDING'"
                [class.border-green-400]="user.status === 'APPROVED'"
-               [class.bg-green-50]="user.status === 'APPROVED'">
+               [class.bg-green-50]="user.status === 'APPROVED'"
+               [class.border-red-300]="user.status === 'REJECTED'"
+               [class.bg-red-50]="user.status === 'REJECTED'">
 
             <div class="flex justify-between items-start gap-4">
               <div class="space-y-1 flex-1 min-w-0">
@@ -60,7 +62,9 @@
                         [class.bg-yellow-100]="user.status === 'PENDING'"
                         [class.text-yellow-700]="user.status === 'PENDING'"
                         [class.bg-green-100]="user.status === 'APPROVED'"
-                        [class.text-green-700]="user.status === 'APPROVED'">
+                        [class.text-green-700]="user.status === 'APPROVED'"
+                        [class.bg-red-100]="user.status === 'REJECTED'"
+                        [class.text-red-700]="user.status === 'REJECTED'">
                     {{ user.status }}
                   </span>
                 </div>

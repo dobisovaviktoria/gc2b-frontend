@@ -4,8 +4,8 @@ import { HeaderComponent } from '../../shared/components/header/header.component
 import { finalize } from 'rxjs';
 import { AdminService } from '../../core/admin.service';
 
-type UserStatus = 'PENDING' | 'APPROVED';
-type FilterType = 'ALL' | 'PENDING' | 'APPROVED';
+type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
 
 interface AdminUser {
   id: number;
@@ -31,7 +31,7 @@ export class AdminPeopleComponent implements OnInit {
   readonly users = signal<AdminUser[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
 
-  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED'];
+  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
 
   ngOnInit() {
     this.loadUsers();
@@ -48,7 +48,7 @@ export class AdminPeopleComponent implements OnInit {
           name: u.fullName || `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.email,
           email: u.email,
           institution: u.institutionName ? 'BCIT' : 'Not assigned',
-          status: u.status === 'APPROVED' ? 'APPROVED' : 'PENDING',
+          status: (u.status as UserStatus) ?? 'PENDING',
           selected: false
         }));
         this.users.set(mapped);
@@ -80,6 +80,7 @@ export class AdminPeopleComponent implements OnInit {
     ALL: this.users().length,
     PENDING: this.users().filter(u => u.status === 'PENDING').length,
     APPROVED: this.users().filter(u => u.status === 'APPROVED').length,
+    REJECTED: this.users().filter(u => u.status === 'REJECTED').length,
   }));
 
   readonly selectedCount = computed(() => this.users().filter(u => u.selected).length);
@@ -126,7 +127,7 @@ export class AdminPeopleComponent implements OnInit {
     if (!reason) return;
     this.adminService.rejectUser(id, reason).subscribe({
       next: () => this.users.update(list =>
-        list.map(u => u.id === id ? { ...u, status: 'PENDING', selected: false } : u)
+        list.map(u => u.id === id ? { ...u, status: 'REJECTED', selected: false } : u)
       ),
       error: (err) => console.error(`Failed to reject user ${id}:`, err)
     });
