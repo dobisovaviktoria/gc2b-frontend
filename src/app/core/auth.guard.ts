@@ -10,7 +10,7 @@ export const authGuard: CanActivateFn = () => {
 
   // Wait until the HTTP call has resolved before deciding
   return toObservable(userService.initialized).pipe(
-    filter(done => done),   // wait for true
+    filter((done) => done), // wait for true
     take(1),
     map(() => {
       const user = userService.currentUser();
@@ -25,11 +25,11 @@ export const authGuard: CanActivateFn = () => {
 
       if (!userService.isApproved()) {
         return router.createUrlTree(['/login'], {
-          queryParams: { message: 'pending_approval' }
+          queryParams: { message: 'pending_approval' },
         });
       }
 
       return true;
-    })
+    }),
   );
 };

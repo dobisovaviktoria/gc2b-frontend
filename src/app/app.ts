@@ -6,10 +6,9 @@ import { UserService } from './core/user.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
-  template: `
-    <router-outlet/>`,
+  template: ` <router-outlet />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
+  standalone: true,
 })
 export class App implements OnInit {
   private readonly userService = inject(UserService);
@@ -23,7 +22,7 @@ export class App implements OnInit {
         this.router.navigate(['/personal-details']);
       } else if (!this.userService.isApproved()) {
         this.router.navigate(['/login'], {
-          queryParams: { message: 'pending_approval' }
+          queryParams: { message: 'pending_approval' },
         });
       }
     }

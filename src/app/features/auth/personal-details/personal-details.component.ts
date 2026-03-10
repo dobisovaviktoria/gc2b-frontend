@@ -39,7 +39,7 @@ export class PersonalDetailsComponent implements OnInit {
       this.personalForm.patchValue({
         firstName: nameParts[0] || '',
         lastName: nameParts.slice(1).join(' ') || '',
-        email: this.userEmail
+        email: this.userEmail,
       });
     } else {
       this.router.navigate(['/login']);
@@ -71,33 +71,35 @@ export class PersonalDetailsComponent implements OnInit {
 
     const formData = {
       ...this.personalForm.getRawValue(),
-      email: this.userEmail
+      email: this.userEmail,
     };
 
-    this.http.post(`${this.apiUrl}/api/auth/complete-registration`, formData, {
-      withCredentials: true
-    }).subscribe({
-      next: () => {
-        this.success = true;
-        this.loading = false;
+    this.http
+      .post(`${this.apiUrl}/api/auth/complete-registration`, formData, {
+        withCredentials: true,
+      })
+      .subscribe({
+        next: () => {
+          this.success = true;
+          this.loading = false;
 
-        // Redirect to login after 3 seconds
-        setTimeout(() => {
-          this.router.navigate(['/login'], {
-            queryParams: { message: 'registration_submitted' }
-          });
-        }, 3000);
-      },
-      error: (err) => {
-        this.loading = false;
-        this.error = err.error?.message || 'Failed to submit registration. Please try again.';
-        console.error('Registration error:', err);
-      }
-    });
+          // Redirect to login after 3 seconds
+          setTimeout(() => {
+            this.router.navigate(['/login'], {
+              queryParams: { message: 'registration_submitted' },
+            });
+          }, 3000);
+        },
+        error: (err) => {
+          this.loading = false;
+          this.error = err.error?.message || 'Failed to submit registration. Please try again.';
+          console.error('Registration error:', err);
+        },
+      });
   }
 
   private markFormGroupTouched(formGroup: FormGroup) {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);

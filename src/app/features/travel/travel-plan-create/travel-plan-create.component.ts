@@ -1,10 +1,15 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   EventEmitter,
+  NgZone,
+  OnDestroy,
+  Output,
+  ViewChild,
   inject,
   input,
-  Output,
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -27,9 +32,16 @@ interface TransportOption {
   templateUrl: './travel-plan-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TravelPlanCreateComponent {
+export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly fb = inject(FormBuilder);
+  private readonly zone = inject(NgZone);
+
+  @ViewChild('departureLocationInput') departureLocationRef!: ElementRef<HTMLInputElement>;
+
+  private autocomplete?: google.maps.places.Autocomplete;
+  private departureLat: number | null = null;
+  private departureLng: number | null = null;
 
   readonly activityId = input.required<number>();
 
@@ -69,6 +81,33 @@ export class TravelPlanCreateComponent {
     notes: [''],
   });
 
+  ngAfterViewInit(): void {
+    if (typeof google === 'undefined' || !google.maps?.places) return;
+
+    this.autocomplete = new google.maps.places.Autocomplete(
+      this.departureLocationRef.nativeElement,
+      { fields: ['formatted_address', 'geometry'] },
+    );
+
+    this.autocomplete.addListener('place_changed', () => {
+      const place = this.autocomplete!.getPlace();
+      if (place.geometry?.location) {
+        this.zone.run(() => {
+          this.form.controls.departureLocation.setValue(place.formatted_address ?? '');
+          this.form.controls.departureLocation.markAsTouched();
+          this.departureLat = place.geometry!.location!.lat();
+          this.departureLng = place.geometry!.location!.lng();
+        });
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.autocomplete) {
+      google.maps.event.clearInstanceListeners(this.autocomplete);
+    }
+  }
+
   onSubmit(): void {
     if (this.form.invalid || this.isSubmitting()) return;
 
@@ -84,6 +123,8 @@ export class TravelPlanCreateComponent {
       activityId: this.activityId(),
       transportMode,
       departureLocation,
+      departureLat: this.departureLat,
+      departureLng: this.departureLng,
       departureTime: new Date(departureTime).toISOString().slice(0, 19),
       maxGroupSize,
       notes: notes.trim() || null,

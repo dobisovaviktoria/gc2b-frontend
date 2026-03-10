@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {environment} from '../../environments/environment';
+import { environment } from '../../environments/environment';
 
 export interface Activity {
   id: number;
@@ -27,10 +27,6 @@ export interface User {
   createdAt: string;
 }
 
-
-
-
-
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   private readonly http = inject(HttpClient);
@@ -43,15 +39,23 @@ export class AdminService {
   }
 
   approveActivity(eventId: number): Observable<Activity> {
-    return this.http.post<Activity>(`${this.apiUrl}/api/admin/activity/${eventId}/approve`, {}, {
-      withCredentials: true,
-    });
+    return this.http.post<Activity>(
+      `${this.apiUrl}/api/admin/activity/${eventId}/approve`,
+      {},
+      {
+        withCredentials: true,
+      },
+    );
   }
 
   rejectActivity(eventId: number, reason: string): Observable<Activity> {
-    return this.http.post<Activity>(`${this.apiUrl}/api/admin/activity/${eventId}/reject`, { reason }, {
-      withCredentials: true,
-    });
+    return this.http.post<Activity>(
+      `${this.apiUrl}/api/admin/activity/${eventId}/reject`,
+      { reason },
+      {
+        withCredentials: true,
+      },
+    );
   }
 
   getAllUsers(): Observable<User[]> {
@@ -61,14 +65,20 @@ export class AdminService {
   }
 
   approveUser(userId: number): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/api/admin/users/${userId}/approve`, {}, {
-      withCredentials: true,
-    });
+    return this.http.post<User>(
+      `${this.apiUrl}/api/admin/users/${userId}/approve`,
+      {},
+      {
+        withCredentials: true,
+      },
+    );
   }
 
-
   rejectUser(userId: number, reason: string): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/api/admin/users/${userId}/reject`,
-      { reason }, { withCredentials: true });
+    return this.http.post<User>(
+      `${this.apiUrl}/api/admin/users/${userId}/reject`,
+      { reason },
+      { withCredentials: true },
+    );
   }
 }

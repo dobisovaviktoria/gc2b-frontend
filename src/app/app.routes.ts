@@ -15,7 +15,7 @@ export const routes: Routes = [
     path: 'personal-details',
     loadComponent: () =>
       import('./features/auth/personal-details/personal-details.component').then(
-        (m) => m.PersonalDetailsComponent
+        (m) => m.PersonalDetailsComponent,
       ),
   },
 

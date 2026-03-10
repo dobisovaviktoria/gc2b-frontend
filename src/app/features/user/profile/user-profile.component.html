@@ -3,7 +3,6 @@
 
   <main class="flex-1 px-4 py-10 flex justify-center">
     <div class="w-full max-w-2xl space-y-5">
-
       <!-- Loading -->
       @if (loading()) {
         <div class="flex justify-center py-12">
@@ -12,29 +11,40 @@
       }
 
       @if (!loading() && profile(); as p) {
-
         <!-- Profile Header Card -->
         <div class="bg-bcit-navy-dark text-white rounded-3xl p-8 shadow-lg">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-5">
               <!-- Avatar initials -->
-              <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-xl font-bold shrink-0">
+              <div
+                class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-xl font-bold shrink-0"
+              >
                 {{ p.firstName.charAt(0) }}{{ p.lastName.charAt(0) }}
               </div>
               <div>
-                <h1 class="text-2xl font-bold tracking-tight">{{ p.firstName }} {{ p.lastName }}</h1>
-                <p class="text-xs sm:text-sm opacity-60 mt-0.5 truncate max-w-[200px] sm:max-w-none">{{ p.email }}</p>
-                <span class="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full font-medium"
-                      [class.bg-green-500]="p.status === 'APPROVED'"
-                      [class.bg-yellow-400]="p.status === 'PENDING'"
-                      [class.text-black]="p.status === 'PENDING'">
+                <h1 class="text-2xl font-bold tracking-tight">
+                  {{ p.firstName }} {{ p.lastName }}
+                </h1>
+                <p
+                  class="text-xs sm:text-sm opacity-60 mt-0.5 truncate max-w-[200px] sm:max-w-none"
+                >
+                  {{ p.email }}
+                </p>
+                <span
+                  class="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full font-medium"
+                  [class.bg-green-500]="p.status === 'APPROVED'"
+                  [class.bg-yellow-400]="p.status === 'PENDING'"
+                  [class.text-black]="p.status === 'PENDING'"
+                >
                   {{ p.status }}
                 </span>
               </div>
             </div>
 
-            <button (click)="toggleEdit()"
-                    class="text-sm px-4 py-2 rounded-xl border border-white/30 hover:bg-white/10 transition self-start sm:self-auto">
+            <button
+              (click)="toggleEdit()"
+              class="text-sm px-4 py-2 rounded-xl border border-white/30 hover:bg-white/10 transition self-start sm:self-auto"
+            >
               {{ editMode() ? 'Cancel' : 'Edit Profile' }}
             </button>
           </div>
@@ -56,14 +66,15 @@
 
         <!-- VIEW MODE -->
         @if (!editMode()) {
-          <div class="bg-white rounded-3xl border border-gray-200 shadow-sm divide-y divide-gray-100">
-
+          <div
+            class="bg-white rounded-3xl border border-gray-200 shadow-sm divide-y divide-gray-100"
+          >
             <div class="flex justify-between items-center px-6 py-4">
               <span class="text-sm text-gray-400">Phone</span>
-              <span class="text-sm font-medium text-bcit-navy-dark">{{ p.phoneNumber || '—' }}</span>
+              <span class="text-sm font-medium text-bcit-navy-dark">{{
+                p.phoneNumber || '—'
+              }}</span>
             </div>
-
-
 
             <div class="flex justify-between items-center px-6 py-4">
               <span class="text-sm text-gray-400">Major / Program</span>
@@ -78,59 +89,76 @@
             </div>
             <div class="flex justify-between items-center px-6 py-4">
               <span class="text-sm text-gray-400">Institution ID</span>
-              <span class="text-sm font-medium text-bcit-navy-dark">{{ p.institutionId || '—' }}</span>
+              <span class="text-sm font-medium text-bcit-navy-dark">{{
+                p.institutionId || '—'
+              }}</span>
             </div>
 
             <div class="flex justify-between items-center px-6 py-4">
               <span class="text-sm text-gray-400">Address</span>
-              <span class="text-sm font-medium text-bcit-navy-dark text-right max-w-xs">{{ p.address || '—' }}</span>
+              <span class="text-sm font-medium text-bcit-navy-dark text-right max-w-xs">{{
+                p.address || '—'
+              }}</span>
             </div>
 
             <div class="flex justify-between items-center px-6 py-4">
               <span class="text-sm text-gray-400">Role</span>
               <span class="text-sm font-medium text-bcit-navy-dark">{{ p.role }}</span>
             </div>
-
           </div>
         }
 
         <!-- EDIT MODE -->
         @if (editMode()) {
-          <form [formGroup]="profileForm" class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 space-y-4">
-
+          <form
+            [formGroup]="profileForm"
+            class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 space-y-4"
+          >
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-sm text-gray-500 mb-1">First Name</label>
-                <input formControlName="firstName" type="text"
-                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+                <input
+                  formControlName="firstName"
+                  type="text"
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+                />
               </div>
               <div>
                 <label class="block text-sm text-gray-500 mb-1">Last Name</label>
-                <input formControlName="lastName" type="text"
-                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+                <input
+                  formControlName="lastName"
+                  type="text"
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+                />
               </div>
             </div>
 
             <div>
               <label class="block text-sm text-gray-500 mb-1">Phone Number</label>
-              <input formControlName="phoneNumber" type="tel"
-                     placeholder="+1 234 567 8900"
-                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+              <input
+                formControlName="phoneNumber"
+                type="tel"
+                placeholder="+1 234 567 8900"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              />
             </div>
-
-
 
             <div>
               <label class="block text-sm text-gray-500 mb-1">Major / Program</label>
-              <input formControlName="major" type="text"
-                     placeholder="e.g. Computer Systems Technology"
-                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+              <input
+                formControlName="major"
+                type="text"
+                placeholder="e.g. Computer Systems Technology"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              />
             </div>
 
             <div>
               <label class="block text-sm text-gray-500 mb-1">Year of Study</label>
-              <select formControlName="year"
-                      class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+              <select
+                formControlName="year"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              >
                 <option [ngValue]="null">Select year</option>
                 <option [ngValue]="1">1st Year</option>
                 <option [ngValue]="2">2nd Year</option>
@@ -140,24 +168,31 @@
             </div>
 
             <div>
-              <label class="block text-sm text-gray-500 mb-1">Institution ID
-              </label>
-              <select formControlName="institutionId"
-                      class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+              <label class="block text-sm text-gray-500 mb-1">Institution ID </label>
+              <select
+                formControlName="institutionId"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              >
                 <option [ngValue]="null">Select institution</option>
-                <option [ngValue]="1">BCIT  </option>
-
+                <option [ngValue]="1">BCIT</option>
               </select>
             </div>
             <div>
               <label class="block text-sm text-gray-500 mb-1">Address</label>
-              <textarea formControlName="address" rows="3"
-                        placeholder="Your address"
-                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"></textarea>
+              <textarea
+                formControlName="address"
+                rows="3"
+                placeholder="Your address"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              ></textarea>
             </div>
 
-            <button type="button" (click)="saveProfile()" [disabled]="saving()"
-                    class="w-full bg-bcit-navy-dark text-white py-3 rounded-xl font-semibold hover:bg-bcit-navy transition disabled:opacity-50 disabled:cursor-not-allowed">
+            <button
+              type="button"
+              (click)="saveProfile()"
+              [disabled]="saving()"
+              class="w-full bg-bcit-navy-dark text-white py-3 rounded-xl font-semibold hover:bg-bcit-navy transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
               @if (saving()) {
                 <span class="flex items-center justify-center gap-2">
                   <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -167,12 +202,9 @@
                 Save Changes
               }
             </button>
-
           </form>
         }
-
       }
-
     </div>
   </main>
 

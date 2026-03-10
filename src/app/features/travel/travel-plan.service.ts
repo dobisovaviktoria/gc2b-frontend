@@ -21,7 +21,11 @@ export interface TravelPlan {
   createdByName: string;
   transportMode: TransportMode;
   departureLocation: string;
+  departureLat: number | null;
+  departureLng: number | null;
   activityLocation: string | null;
+  activityLat: number | null;
+  activityLng: number | null;
   departureTime: string;
   maxGroupSize: number;
   currentMemberCount: number;
@@ -36,6 +40,8 @@ export interface CreateTravelPlanRequest {
   activityId: number;
   transportMode: TransportMode;
   departureLocation: string;
+  departureLat: number | null;
+  departureLng: number | null;
   departureTime: string;
   maxGroupSize: number;
   notes: string | null;

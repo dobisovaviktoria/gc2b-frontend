@@ -9,7 +9,7 @@ export const adminRoleGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return toObservable(userService.initialized).pipe(
-    filter(done => done),
+    filter((done) => done),
     take(1),
     map(() => {
       const user = userService.currentUser();
@@ -19,6 +19,6 @@ export const adminRoleGuard: CanActivateFn = () => {
       if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') return true;
 
       return router.createUrlTree(['/activity']);
-    })
+    }),
   );
 };
