@@ -2,30 +2,38 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
-    <div class="flex flex-col gap-3 mb-6 max-w-3xl">
+
+    <!-- Header Row -->
+    <div class="flex items-center justify-between mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">Activity Dashboard</h1>
-      @if (hasSelected()) {
-        <div class="flex gap-2">
-          <button (click)="approveSelected()"
-                  class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
-            Approve ({{ selectedCount() }})
-          </button>
-          <button (click)="rejectSelected()"
-                  class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors">
-            Reject ({{ selectedCount() }})
-          </button>
-        </div>
-      }
+      <a routerLink="/admin/activities/create"
+         class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+        + Create Activity
+      </a>
     </div>
 
-    <!-- Search + Filter Row -->
+    <!-- Bulk Actions -->
+    @if (hasSelected()) {
+      <div class="flex gap-2 mb-6 max-w-3xl">
+        <button (click)="approveSelected()"
+                class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+          Approve ({{ selectedCount() }})
+        </button>
+        <button (click)="rejectSelected()"
+                class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors">
+          Reject ({{ selectedCount() }})
+        </button>
+      </div>
+    }
+
+    <!-- Search -->
     <div class="flex flex-col sm:flex-row gap-3 mb-6 max-w-3xl">
       <input type="text" placeholder="Search by title, location, or creator..."
              class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-bcit-navy"
              (input)="searchTerm.set($any($event.target).value)" />
     </div>
 
-    <!-- Filter Tabs -->
+    <!-- Filters -->
     <div class="flex gap-2 mb-8 max-w-3xl flex-wrap">
       @for (f of filters; track f) {
         <button (click)="activeFilter.set(f)"
@@ -63,7 +71,7 @@
               <div class="space-y-1.5 flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="text-lg font-semibold text-gray-900">{{ activity.title }}</h2>
-                  <!-- Status Badge -->
+
                   <span class="text-xs px-2 py-0.5 rounded-full font-medium"
                         [class.bg-yellow-100]="activity.status === 'PENDING'"
                         [class.text-yellow-700]="activity.status === 'PENDING'"
@@ -84,16 +92,19 @@
                     <ng-icon name="tablerCalendar" size="14" />
                     {{ activity.displayDate }}
                   </span>
+
                   <span class="flex items-center gap-1">
                     <ng-icon name="tablerClock" size="14" />
                     {{ activity.displayTime }}
                   </span>
+
                   @if (activity.location) {
                     <span class="flex items-center gap-1">
                       <ng-icon name="tablerMapPin" size="14" />
                       {{ activity.location }}
                     </span>
                   }
+
                   <span class="flex items-center gap-1">
                     <ng-icon name="tablerUser" size="14" />
                     {{ activity.createdByName }}
@@ -101,7 +112,6 @@
                 </div>
               </div>
 
-              <!-- Checkbox for pending -->
               @if (activity.status === 'PENDING') {
                 <input type="checkbox"
                        class="w-5 h-5 accent-bcit-navy-dark cursor-pointer mt-1 shrink-0"
@@ -110,7 +120,6 @@
               }
             </div>
 
-            <!-- Action Buttons -->
             @if (activity.status === 'PENDING') {
               <div class="mt-4 flex justify-end gap-2">
                 <button (click)="approveSingle(activity.id)"
@@ -132,6 +141,7 @@
         }
       </div>
     }
+
   </main>
 
   <app-footer></app-footer>
