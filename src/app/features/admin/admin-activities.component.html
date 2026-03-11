@@ -87,14 +87,6 @@
                     [class.bg-red-100]="activity.status === 'REJECTED'"
                     [class.text-red-700]="activity.status === 'REJECTED'"
                   >
-
-                  <span class="text-xs px-2 py-0.5 rounded-full font-medium"
-                        [class.bg-yellow-100]="activity.status === 'PENDING'"
-                        [class.text-yellow-700]="activity.status === 'PENDING'"
-                        [class.bg-green-100]="activity.status === 'APPROVED'"
-                        [class.text-green-700]="activity.status === 'APPROVED'"
-                        [class.bg-red-100]="activity.status === 'REJECTED'"
-                        [class.text-red-700]="activity.status === 'REJECTED'">
                     {{ activity.status }}
                   </span>
                 </div>
