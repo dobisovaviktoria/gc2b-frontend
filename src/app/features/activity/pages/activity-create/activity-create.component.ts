@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
@@ -10,12 +20,19 @@ import { ActivityService, ActivityType } from '../../activity.service';
   imports: [ReactiveFormsModule, HeaderComponent, FooterComponent],
   templateUrl: './activity-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
+  standalone: true,
 })
-export class ActivityCreateComponent {
+export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   private readonly activityService = inject(ActivityService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
+  private readonly zone = inject(NgZone);
+
+  @ViewChild('locationInput') locationInputRef!: ElementRef<HTMLInputElement>;
+
+  private autocomplete?: google.maps.places.Autocomplete;
+  private readonly locationLat = signal<number | null>(null);
+  private readonly locationLng = signal<number | null>(null);
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
@@ -37,6 +54,31 @@ export class ActivityCreateComponent {
     endDateTime: ['', Validators.required],
   });
 
+  ngAfterViewInit(): void {
+    if (typeof google === 'undefined' || !google.maps?.places) return;
+
+    this.autocomplete = new google.maps.places.Autocomplete(this.locationInputRef.nativeElement, {
+      fields: ['formatted_address', 'geometry'],
+    });
+
+    this.autocomplete.addListener('place_changed', () => {
+      const place = this.autocomplete!.getPlace();
+      if (place.geometry?.location) {
+        this.zone.run(() => {
+          this.form.controls.location.setValue(place.formatted_address ?? '');
+          this.locationLat.set(place.geometry!.location!.lat());
+          this.locationLng.set(place.geometry!.location!.lng());
+        });
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.autocomplete) {
+      google.maps.event.clearInstanceListeners(this.autocomplete);
+    }
+  }
+
   onSubmit(): void {
     if (this.form.invalid || this.isSubmitting()) return;
 
@@ -57,6 +99,8 @@ export class ActivityCreateComponent {
         activityType,
         description: description || null,
         location: location || null,
+        locationLat: this.locationLat(),
+        locationLng: this.locationLng(),
         startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
         endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
       })

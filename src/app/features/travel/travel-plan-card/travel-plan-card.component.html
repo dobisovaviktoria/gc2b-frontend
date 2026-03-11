@@ -20,7 +20,9 @@
     </div>
   </div>
 
-  <p class="text-sm text-white/90 mb-3">{{ plan().departureLocation }} → {{ plan().activityLocation ?? 'Destination' }}</p>
+  <p class="text-sm text-white/90 mb-3 truncate">
+    {{ plan().departureLocation | shortAddress }} → {{ plan().activityLocation | shortAddress: 'Destination' }}
+  </p>
 
   <div class="flex items-center justify-between">
     <div class="flex items-center gap-2">

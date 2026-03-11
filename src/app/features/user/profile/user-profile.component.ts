@@ -39,8 +39,6 @@ export class UserProfileComponent implements OnInit {
   readonly error = signal<string | null>(null);
   readonly successMessage = signal<string | null>(null);
 
-
-
   ngOnInit() {
     this.loadProfile();
   }
@@ -56,27 +54,28 @@ export class UserProfileComponent implements OnInit {
 
   private loadProfile() {
     this.loading.set(true);
-    this.http.get<UserProfile>(`${this.apiUrl}/api/users/profile`, { withCredentials: true }).pipe(
-      finalize(() => this.loading.set(false))
-    ).subscribe({
-      next: (data) => {
-        this.profile.set(data);
-        this.profileForm.patchValue({
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phoneNumber: data.phoneNumber ?? '',
-          address: data.address ?? '',
-          institutionId: data.institutionId ?? null,  ///figure out why this is not working
-          major: data.major ?? '',
-          year: data.year ?? null,
-        });
-      },
-      error: () => this.error.set('Failed to load profile.')
-    });
+    this.http
+      .get<UserProfile>(`${this.apiUrl}/api/users/profile`, { withCredentials: true })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (data) => {
+          this.profile.set(data);
+          this.profileForm.patchValue({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            phoneNumber: data.phoneNumber ?? '',
+            address: data.address ?? '',
+            institutionId: data.institutionId ?? null, ///figure out why this is not working
+            major: data.major ?? '',
+            year: data.year ?? null,
+          });
+        },
+        error: () => this.error.set('Failed to load profile.'),
+      });
   }
 
   toggleEdit() {
-    this.editMode.update(v => !v);
+    this.editMode.update((v) => !v);
     this.successMessage.set(null);
     this.error.set(null);
     // Reset to saved values if cancelling
@@ -90,7 +89,7 @@ export class UserProfileComponent implements OnInit {
           address: p.address ?? '',
           institutionId: p.institutionId ?? null,
           major: p.major ?? '',
-          year: p.year ?? null
+          year: p.year ?? null,
         });
       }
     }
@@ -99,17 +98,18 @@ export class UserProfileComponent implements OnInit {
   saveProfile() {
     this.saving.set(true);
     this.error.set(null);
-    this.http.put<UserProfile>(`${this.apiUrl}/api/users/profile`, this.profileForm.value, {
-      withCredentials: true
-    }).pipe(
-      finalize(() => this.saving.set(false))
-    ).subscribe({
-      next: (updated) => {
-        this.profile.set(updated);
-        this.editMode.set(false);
-        this.successMessage.set('Profile updated successfully.');
-      },
-      error: () => this.error.set('Failed to save profile.')
-    });
+    this.http
+      .put<UserProfile>(`${this.apiUrl}/api/users/profile`, this.profileForm.value, {
+        withCredentials: true,
+      })
+      .pipe(finalize(() => this.saving.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.profile.set(updated);
+          this.editMode.set(false);
+          this.successMessage.set('Profile updated successfully.');
+        },
+        error: () => this.error.set('Failed to save profile.'),
+      });
   }
 }

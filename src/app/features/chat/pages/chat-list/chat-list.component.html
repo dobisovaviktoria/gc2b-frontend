@@ -17,10 +17,13 @@
           class="block bg-bcit-navy text-white rounded-xl px-4 py-3 flex items-center justify-between hover:bg-bcit-navy/90 transition-colors"
         >
           <div>
-            <p class="font-medium">{{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}</p>
+            <p class="font-medium">
+              {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
+            </p>
             <p class="text-sm text-white/70">
-              {{ transportLabel(chat.transportMode) }} &middot;
-              {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
+              {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{
+                chat.memberIds.length !== 1 ? 's' : ''
+              }}
             </p>
           </div>
           <div class="flex items-center gap-2">

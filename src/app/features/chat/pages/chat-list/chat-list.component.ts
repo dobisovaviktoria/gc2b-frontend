@@ -21,7 +21,11 @@ export class ChatListComponent implements OnInit {
 
   transportLabel(mode: string | null): string {
     const labels: Record<string, string> = {
-      CAR: 'Car', BIKE: 'Cycling', WALK: 'Walking', TRAIN: 'Bus / Train', SCOOTER: 'Scooter',
+      CAR: 'Car',
+      BIKE: 'Cycling',
+      WALK: 'Walking',
+      TRAIN: 'Bus / Train',
+      SCOOTER: 'Scooter',
     };
     return mode ? (labels[mode] ?? mode) : '';
   }

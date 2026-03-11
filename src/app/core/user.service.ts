@@ -1,4 +1,4 @@
-import { inject, Injectable, signal, computed } from '@angular/core';
+import { inject, Injectable, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, tap, shareReplay } from 'rxjs';
@@ -23,20 +23,17 @@ export class UserService {
   private readonly user$ = this.http
     .get<CurrentUser>(`${environment.apiUrl}/api/user`, { withCredentials: true })
     .pipe(
-      tap(user => console.log('UserService - User fetched:', user)),
-      catchError(err => {
+      tap((user) => console.log('UserService - User fetched:', user)),
+      catchError((err) => {
         console.error('UserService - Error fetching user:', err);
         return of(null);
       }),
-      shareReplay(1)  //  one request, shared by both signals below
+      shareReplay(1), //  one request, shared by both signals below
     );
 
   readonly currentUser = toSignal(this.user$, { initialValue: null });
 
-  readonly initialized = toSignal(
-    this.user$.pipe(map(() => true)),
-    { initialValue: false }
-  );
+  readonly initialized = toSignal(this.user$.pipe(map(() => true)), { initialValue: false });
 
   readonly isAdmin = computed(() => {
     const role = this.currentUser()?.role;

@@ -1,5 +1,7 @@
 import {
   tablerArrowLeft,
+  tablerBrandWindows,
+  tablerCheck,
   tablerBike,
   tablerBus,
   tablerCalendar,
@@ -23,6 +25,8 @@ import {
 
 export const APP_ICONS = {
   tablerArrowLeft,
+  tablerBrandWindows,
+  tablerCheck,
   tablerBike,
   tablerBus,
   tablerCalendar,

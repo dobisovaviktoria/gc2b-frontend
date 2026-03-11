@@ -11,18 +11,22 @@ export interface Activity {
   title: string;
   description: string | null;
   location: string | null;
+  locationLat: number | null;
+  locationLng: number | null;
   activityType: ActivityType;
   startDateTime: string;
   endDateTime: string;
   createdByName: string;
   createdAt: string;
   active: boolean;
-  status? : string
+  status?: string;
 }
 export interface CreateActivityRequest {
   title: string;
   description: string | null;
   location: string | null;
+  locationLat: number | null;
+  locationLng: number | null;
   activityType: ActivityType;
   startDateTime: string;
   endDateTime: string;

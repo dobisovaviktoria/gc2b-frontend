@@ -3,7 +3,6 @@
 
   <main class="flex-1 px-6 py-10 flex items-center justify-center">
     <div class="max-w-md w-full">
-
       <!-- Pending Approval Message -->
       @if (showPendingMessage()) {
         <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-800">
@@ -11,7 +10,9 @@
             <ng-icon name="tablerClock" size="24" />
             <div>
               <p class="font-medium">Account Pending Approval</p>
-              <p class="text-sm">Your account is pending admin approval. You'll be able to log in once approved.</p>
+              <p class="text-sm">
+                Your account is pending admin approval. You'll be able to log in once approved.
+              </p>
             </div>
           </div>
         </div>
@@ -24,7 +25,9 @@
             <ng-icon name="tablerCheck" size="24" />
             <div>
               <p class="font-medium">Registration Submitted!</p>
-              <p class="text-sm">Your information has been submitted. An admin will review your account.</p>
+              <p class="text-sm">
+                Your information has been submitted. An admin will review your account.
+              </p>
             </div>
           </div>
         </div>
@@ -38,12 +41,8 @@
         </div>
 
         <!-- Title -->
-        <h1 class="text-2xl font-bold text-center text-bcit-navy mb-2">
-          Welcome to GC2B
-        </h1>
-        <p class="text-center text-gray-600 mb-8">
-          Sign in with your institutional account
-        </p>
+        <h1 class="text-2xl font-bold text-center text-bcit-navy mb-2">Welcome to GC2B</h1>
+        <p class="text-center text-gray-600 mb-8">Sign in with your institutional account</p>
 
         <!-- Login Button -->
         <button
@@ -57,7 +56,7 @@
             <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
             <span>Redirecting...</span>
           } @else {
-            <ng-icon name="tablerBrandMicrosoft" size="20" />
+            <ng-icon name="tablerBrandWindows" size="20" />
             <span>Sign in with Microsoft</span>
           }
         </button>
@@ -65,7 +64,7 @@
         <!-- Info -->
         <p class="text-xs text-center text-gray-500 mt-6">
           By signing in, you agree to our Terms of Service and Privacy Policy.
-          <br>
+          <br />
           First-time users will need to complete their profile after login.
         </p>
       </div>

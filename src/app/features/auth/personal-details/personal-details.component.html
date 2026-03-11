@@ -7,7 +7,8 @@
       <div class="text-center mb-8">
         <h1 class="text-3xl font-bold text-bcit-navy mb-2">Complete Your Profile</h1>
         <p class="text-gray-600">
-          Please provide your details. Your account will need approval from an admin before you can access the app.
+          Please provide your details. Your account will need approval from an admin before you can
+          access the app.
         </p>
       </div>
 
@@ -21,8 +22,9 @@
           </div>
           <h2 class="text-xl font-semibold text-green-800 mb-2">Registration Submitted!</h2>
           <p class="text-green-700">
-            Your information has been submitted. An admin will review and approve your account shortly.
-            <br>
+            Your information has been submitted. An admin will review and approve your account
+            shortly.
+            <br />
             <span class="text-sm">Redirecting to login...</span>
           </p>
         </div>
@@ -30,8 +32,11 @@
 
       <!-- Form -->
       @if (!success) {
-        <form [formGroup]="personalForm" (ngSubmit)="submitForm()" class="bg-white rounded-2xl shadow-lg p-8">
-
+        <form
+          [formGroup]="personalForm"
+          (ngSubmit)="submitForm()"
+          class="bg-white rounded-2xl shadow-lg p-8"
+        >
           <!-- Error Message -->
           @if (error) {
             <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700">
@@ -41,25 +46,31 @@
 
           <!-- Email (readonly) -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="email">
               Email <span class="text-red-500">*</span>
             </label>
-            <input type="email"
-                   formControlName="email"
-                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 cursor-not-allowed"
-                   readonly>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 cursor-not-allowed"
+              readonly
+            />
           </div>
 
           <!-- First Name -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="firstName">
               First Name <span class="text-red-500">*</span>
             </label>
-            <input type="text"
-                   formControlName="firstName"
-                   class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
-                   [class.border-red-500]="f['firstName'].touched && f['firstName'].invalid"
-                   [class.border-gray-200]="!f['firstName'].touched || f['firstName'].valid">
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              [class.border-red-500]="f['firstName'].touched && f['firstName'].invalid"
+              [class.border-gray-200]="!f['firstName'].touched || f['firstName'].valid"
+            />
             @if (f['firstName'].touched && f['firstName'].invalid) {
               <p class="text-red-500 text-sm mt-1">First name is required (min. 2 characters)</p>
             }
@@ -67,14 +78,17 @@
 
           <!-- Last Name -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="lastName">
               Last Name <span class="text-red-500">*</span>
             </label>
-            <input type="text"
-                   formControlName="lastName"
-                   class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
-                   [class.border-red-500]="f['lastName'].touched && f['lastName'].invalid"
-                   [class.border-gray-200]="!f['lastName'].touched || f['lastName'].valid">
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              [class.border-red-500]="f['lastName'].touched && f['lastName'].invalid"
+              [class.border-gray-200]="!f['lastName'].touched || f['lastName'].valid"
+            />
             @if (f['lastName'].touched && f['lastName'].invalid) {
               <p class="text-red-500 text-sm mt-1">Last name is required (min. 2 characters)</p>
             }
@@ -82,13 +96,16 @@
 
           <!-- Phone Number -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Phone Number
-            </label>
-            <input type="tel"
-                   formControlName="phoneNumber"
-                   placeholder="+1 234 567 8900"
-                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="phoneNumber"
+              >Phone Number</label
+            >
+            <input
+              id="phoneNumber"
+              type="tel"
+              formControlName="phoneNumber"
+              placeholder="+1 234 567 8900"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+            />
             @if (f['phoneNumber'].touched && f['phoneNumber'].invalid) {
               <p class="text-red-500 text-sm mt-1">Please enter a valid phone number</p>
             }
@@ -96,42 +113,48 @@
 
           <!-- Institution -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="institutionId">
               Institution <span class="text-red-500">*</span>
             </label>
-            <select formControlName="institutionId"
-                    class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
-                    [class.border-red-500]="f['institutionId'].touched && f['institutionId'].invalid"
-                    [class.border-gray-200]="!f['institutionId'].touched || f['institutionId'].valid">
+            <select
+              id="institutionId"
+              formControlName="institutionId"
+              class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+              [class.border-red-500]="f['institutionId'].touched && f['institutionId'].invalid"
+              [class.border-gray-200]="!f['institutionId'].touched || f['institutionId'].valid"
+            >
               <option value="">Select your institution ID</option>
               <option value="1">BCIT</option>
-
             </select>
             @if (f['institutionId'].touched && f['institutionId'].invalid) {
               <p class="text-red-500 text-sm mt-1">Please select your institution</p>
             }
           </div>
 
-
-
           <!-- Major -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Major/Program
-            </label>
-            <input type="text"
-                   formControlName="major"
-                   placeholder="e.g., Computer Systems Technology"
-                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="major"
+              >Major/Program</label
+            >
+            <input
+              id="major"
+              type="text"
+              formControlName="major"
+              placeholder="e.g., Computer Systems Technology"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+            />
           </div>
 
           <!-- Year -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Year of Study
-            </label>
-            <select formControlName="year"
-                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy">
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="year"
+              >Year of Study</label
+            >
+            <select
+              id="year"
+              formControlName="year"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+            >
               <option value="">Select year</option>
               <option value="1">1st Year</option>
               <option value="2">2nd Year</option>
@@ -142,21 +165,24 @@
 
           <!-- Address -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Address
-            </label>
-            <textarea formControlName="address"
-                      rows="3"
-                      placeholder="Your address"
-                      class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"></textarea>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="address"
+              >Address</label
+            >
+            <textarea
+              id="address"
+              formControlName="address"
+              rows="3"
+              placeholder="Your address"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy"
+            ></textarea>
           </div>
 
-
-
           <!-- Submit Button -->
-          <button type="submit"
-                  [disabled]="loading"
-                  class="w-full bg-bcit-navy-dark text-white py-4 rounded-xl font-semibold text-lg hover:bg-bcit-navy transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          <button
+            type="submit"
+            [disabled]="loading"
+            class="w-full bg-bcit-navy-dark text-white py-4 rounded-xl font-semibold text-lg hover:bg-bcit-navy transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
             @if (loading) {
               <span class="flex items-center justify-center gap-2">
                 <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -168,7 +194,8 @@
           </button>
 
           <p class="text-sm text-gray-500 text-center mt-4">
-            After submission, an admin will review your information. You'll be able to log in once approved.
+            After submission, an admin will review your information. You'll be able to log in once
+            approved.
           </p>
         </form>
       }
