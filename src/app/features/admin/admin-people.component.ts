@@ -9,7 +9,7 @@ import {
 import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import { finalize } from 'rxjs';
-import { AdminService } from '../../core/admin.service';
+import { AdminService, CsvUploadResult } from '../../core/admin.service';
 
 type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
@@ -37,8 +37,20 @@ export class AdminPeopleComponent implements OnInit {
   readonly loading = signal(false);
   readonly users = signal<AdminUser[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
-
   readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
+
+  // CSV upload state
+  readonly uploading = signal(false);
+  readonly uploadResult = signal<CsvUploadResult | null>(null);
+  readonly showModal = signal(false);
+  readonly detailFilter = signal<'ALL' | 'CREATED' | 'SKIPPED' | 'INVALID'>('ALL');
+
+  readonly filteredDetails = computed(() => {
+    const result = this.uploadResult();
+    if (!result) return [];
+    const f = this.detailFilter();
+    return f === 'ALL' ? result.details : result.details.filter(r => r.status === f);
+  });
 
   ngOnInit() {
     this.loadUsers();
@@ -65,10 +77,34 @@ export class AdminPeopleComponent implements OnInit {
       });
   }
 
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) return;
+    const file = input.files[0];
+    input.value = ''; // reset so same file can be re-uploaded
+
+    this.uploading.set(true);
+    this.adminService.importUsers(file).pipe(
+      finalize(() => this.uploading.set(false))
+    ).subscribe({
+      next: (result) => {
+        this.uploadResult.set(result);
+        this.showModal.set(true);
+        this.detailFilter.set('ALL');
+        this.loadUsers(); // refresh list
+      },
+      error: (err) => console.error('Upload failed:', err)
+    });
+  }
+
+  closeModal() {
+    this.showModal.set(false);
+    this.uploadResult.set(null);
+  }
+
   readonly filteredUsers = computed(() => {
     const term = this.searchTerm().toLowerCase();
     const filter = this.activeFilter();
-
     return [...this.users()]
       .filter((u) => {
         const matchesSearch =

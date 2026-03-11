@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { adminRoleGuard } from './core/admin.guard';
-import { authGuard } from './core/auth.guard'; // Import the new guard
+import { authGuard } from './core/auth.guard';
+import {ActivityCreateComponent} from './features/activity/pages/activity-create/activity-create.component'; // Import the new guard
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -57,6 +58,11 @@ export const routes: Routes = [
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
       import('./features/admin/admin-activities.component').then((m) => m.AdminActivitiesComponent),
+  },
+  {
+    path: 'admin/activities/create',
+    component: ActivityCreateComponent,
+    canActivate: [adminRoleGuard]
   },
   {
     path: 'admin/people',

@@ -17,7 +17,7 @@ export const authGuard: CanActivateFn = () => {
 
       if (!user) return router.createUrlTree(['/login']);
 
-      if (user.role === 'ADMIN') return true;
+      if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') return true;
 
       if (userService.needsPersonalDetails()) {
         return router.createUrlTree(['/personal-details']);
