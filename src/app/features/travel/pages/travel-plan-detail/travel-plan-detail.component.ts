@@ -159,6 +159,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private destroyAutocomplete(): void {
     if (this.autocomplete) {
       google.maps.event.clearInstanceListeners(this.autocomplete);
+      this.autocomplete = undefined;
     }
   }
 
