@@ -49,6 +49,8 @@ export interface CreateTravelPlanRequest {
 
 export interface UpdateTravelPlanRequest {
   departureLocation: string;
+  departureLat: number | null;
+  departureLng: number | null;
   departureTime: string;
   maxGroupSize: number;
   notes: string | null;

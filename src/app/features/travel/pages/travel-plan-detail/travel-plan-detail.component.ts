@@ -1,7 +1,11 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   NgZone,
+  OnDestroy,
+  ViewChild,
   computed,
   inject,
   input,
@@ -10,28 +14,36 @@ import {
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Router } from '@angular/router';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapDirectionsRenderer, MapDirectionsService } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { TravelPlan, TravelPlanService, TransportMode } from '../../travel-plan.service';
+import { TravelPlan, TravelPlanService, TransportMode, UpdateTravelPlanRequest } from '../../travel-plan.service';
 import { UserService } from '../../../../core/user.service';
 import { ChatService } from '../../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
   standalone: true,
-  imports: [NgIcon, HeaderComponent, FooterComponent, GoogleMap, MapDirectionsRenderer],
+  imports: [NgIcon, HeaderComponent, FooterComponent, GoogleMap, MapDirectionsRenderer, ReactiveFormsModule],
   templateUrl: './travel-plan-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TravelPlanDetailComponent {
+export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly userService = inject(UserService);
   private readonly chatService = inject(ChatService);
   private readonly directionsService = inject(MapDirectionsService);
   private readonly zone = inject(NgZone);
   private readonly router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+
+  @ViewChild('departureLocationInput') departureLocationRef?: ElementRef<HTMLInputElement>;
+
+  private autocomplete?: google.maps.places.Autocomplete;
+  private editLat: number | null = null;
+  private editLng: number | null = null;
 
   readonly id = input.required<string>();
 
@@ -40,7 +52,17 @@ export class TravelPlanDetailComponent {
   readonly error = signal<string | null>(null);
   readonly actionLoading = signal(false);
   readonly showMembersModal = signal(false);
+  readonly showOptionsMenu = signal(false);
+  readonly isEditing = signal(false);
+  readonly isUnlimited = signal(false);
   readonly directionsResult = signal<google.maps.DirectionsResult | undefined>(undefined);
+
+  readonly editForm = this.fb.nonNullable.group({
+    departureLocation: ['', [Validators.required, Validators.minLength(2)]],
+    departureTime: ['', Validators.required],
+    maxGroupSize: [0],
+    notes: [''],
+  });
 
   readonly mapOptions: google.maps.MapOptions = {
     disableDefaultUI: true,
@@ -103,6 +125,41 @@ export class TravelPlanDetailComponent {
           this.loading.set(false);
         },
       });
+  }
+
+  ngAfterViewInit(): void {
+    this.initAutocomplete();
+  }
+
+  ngOnDestroy(): void {
+    this.destroyAutocomplete();
+  }
+
+  private initAutocomplete(): void {
+    if (!this.departureLocationRef) return;
+    if (typeof google === 'undefined' || !google.maps?.places) return;
+
+    this.autocomplete = new google.maps.places.Autocomplete(
+      this.departureLocationRef.nativeElement,
+      { fields: ['formatted_address', 'geometry'] },
+    );
+
+    this.autocomplete.addListener('place_changed', () => {
+      const place = this.autocomplete!.getPlace();
+      if (place.geometry?.location) {
+        this.zone.run(() => {
+          this.editForm.controls.departureLocation.setValue(place.formatted_address ?? '');
+          this.editLat = place.geometry!.location!.lat();
+          this.editLng = place.geometry!.location!.lng();
+        });
+      }
+    });
+  }
+
+  private destroyAutocomplete(): void {
+    if (this.autocomplete) {
+      google.maps.event.clearInstanceListeners(this.autocomplete);
+    }
   }
 
   private loadDirections(plan: TravelPlan): void {
@@ -181,6 +238,98 @@ export class TravelPlanDetailComponent {
     this.chatService.getChatByTravelPlan(p.id).subscribe({
       next: (chat) => this.router.navigate(['/chat', chat.id]),
       error: () => this.error.set('Could not open chat.'),
+    });
+  }
+
+  onEdit(): void {
+    const p = this.plan();
+    if (!p) return;
+    const dt = new Date(p.departureTime);
+    const local = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16);
+    const unlimited = p.maxGroupSize === 0;
+    this.isUnlimited.set(unlimited);
+    this.editLat = p.departureLat;
+    this.editLng = p.departureLng;
+    this.editForm.patchValue({
+      departureLocation: p.departureLocation,
+      departureTime: local,
+      maxGroupSize: p.maxGroupSize,
+      notes: p.notes ?? '',
+    });
+    if (!unlimited) {
+      this.editForm.controls.maxGroupSize.setValidators([Validators.required, Validators.min(2)]);
+      this.editForm.controls.maxGroupSize.updateValueAndValidity();
+    }
+    this.isEditing.set(true);
+    this.showOptionsMenu.set(false);
+    setTimeout(() => this.initAutocomplete());
+  }
+
+  toggleUnlimited(): void {
+    this.isUnlimited.update((v) => !v);
+    if (this.isUnlimited()) {
+      this.editForm.controls.maxGroupSize.setValue(0);
+      this.editForm.controls.maxGroupSize.clearValidators();
+    } else {
+      this.editForm.controls.maxGroupSize.setValue(2);
+      this.editForm.controls.maxGroupSize.setValidators([Validators.required, Validators.min(2)]);
+    }
+    this.editForm.controls.maxGroupSize.updateValueAndValidity();
+  }
+
+  onSave(): void {
+    if (this.editForm.invalid || this.actionLoading()) return;
+    const p = this.plan();
+    if (!p) return;
+
+    const { departureLocation, departureTime, maxGroupSize, notes } = this.editForm.getRawValue();
+
+    if (new Date(departureTime) <= new Date()) {
+      this.error.set('Departure time must be in the future.');
+      return;
+    }
+
+    const request: UpdateTravelPlanRequest = {
+      departureLocation,
+      departureLat: this.editLat,
+      departureLng: this.editLng,
+      departureTime: new Date(departureTime).toISOString().slice(0, 19),
+      maxGroupSize,
+      notes: notes.trim() || null,
+    };
+
+    this.actionLoading.set(true);
+    this.error.set(null);
+
+    this.travelPlanService.update(p.id, request).subscribe({
+      next: (updated) => {
+        this.plan.set(updated);
+        this.isEditing.set(false);
+        this.actionLoading.set(false);
+        this.loadDirections(updated);
+      },
+      error: () => {
+        this.error.set('Could not save changes. Please try again.');
+        this.actionLoading.set(false);
+      },
+    });
+  }
+
+  onCancelEdit(): void {
+    this.isEditing.set(false);
+    this.error.set(null);
+    this.destroyAutocomplete();
+  }
+
+  onDelete(): void {
+    const p = this.plan();
+    if (!p) return;
+    if (!confirm('Are you sure you want to delete this travel plan?')) return;
+    this.travelPlanService.delete(p.id).subscribe({
+      next: () => this.router.navigate(['/activity', p.activityId]),
+      error: () => this.error.set('Could not delete. Please try again.'),
     });
   }
 

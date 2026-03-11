@@ -119,6 +119,9 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    this.isSubmitting.set(true);
+    this.error.set(null);
+
     const request: CreateTravelPlanRequest = {
       activityId: this.activityId(),
       transportMode,
@@ -129,9 +132,6 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       maxGroupSize,
       notes: notes.trim() || null,
     };
-
-    this.isSubmitting.set(true);
-    this.error.set(null);
 
     this.travelPlanService.create(request).subscribe({
       next: (plan) => {
