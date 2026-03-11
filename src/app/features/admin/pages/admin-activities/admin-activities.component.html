@@ -2,12 +2,13 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
-
     <!-- Header Row -->
     <div class="flex items-center justify-between mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">Activity Dashboard</h1>
-      <a routerLink="/admin/activities/create"
-         class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+      <a
+        routerLink="/admin/activities/create"
+        class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
+      >
         + Create Activity
       </a>
     </div>
@@ -15,12 +16,16 @@
     <!-- Bulk Actions -->
     @if (hasSelected()) {
       <div class="flex gap-2 mb-6 max-w-3xl">
-        <button (click)="approveSelected()"
-                class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+        <button
+          (click)="approveSelected()"
+          class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
+        >
           Approve ({{ selectedCount() }})
         </button>
-        <button (click)="rejectSelected()"
-                class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors">
+        <button
+          (click)="rejectSelected()"
+          class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors"
+        >
           Reject ({{ selectedCount() }})
         </button>
       </div>
@@ -155,7 +160,6 @@
         }
       </div>
     }
-
   </main>
 
   <app-footer></app-footer>

@@ -77,19 +77,20 @@ Open **http://localhost:4200**
 
 ## Key Packages
 
-| Package | Purpose |
-|---------|---------|
-| `@angular/google-maps` | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
-| `@stomp/stompjs` | STOMP client for WebSocket real-time chat |
-| `sockjs-client` | SockJS fallback transport (required for campus/corporate proxies) |
-| `@types/sockjs-client` | TypeScript types for sockjs-client |
-| `@ng-icons/core` + `@ng-icons/tabler-icons` | Icon components |
+| Package                                     | Purpose                                                             |
+| ------------------------------------------- | ------------------------------------------------------------------- |
+| `@angular/google-maps`                      | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
+| `@stomp/stompjs`                            | STOMP client for WebSocket real-time chat                           |
+| `sockjs-client`                             | SockJS fallback transport (required for campus/corporate proxies)   |
+| `@types/sockjs-client`                      | TypeScript types for sockjs-client                                  |
+| `@ng-icons/core` + `@ng-icons/tabler-icons` | Icon components                                                     |
 
 ### Adding a new icon
 
 Icons must be registered in **two places**:
 
 **`src/app/icons.ts`**
+
 ```ts
 import { tablerYourIcon } from '@ng-icons/tabler-icons';
 
@@ -100,19 +101,20 @@ export const APP_ICONS = {
 ```
 
 **`src/app/app.config.ts`**
+
 ```ts
-provideIcons(APP_ICONS)
+provideIcons(APP_ICONS);
 ```
 
 ---
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Dev server with live reload |
-| `npm run build` | Production build |
-| `npm run lint` | ESLint |
+| Command          | Description                      |
+| ---------------- | -------------------------------- |
+| `npm start`      | Dev server with live reload      |
+| `npm run build`  | Production build                 |
+| `npm run lint`   | ESLint                           |
 | `npm run format` | Prettier — run before committing |
 
 ---

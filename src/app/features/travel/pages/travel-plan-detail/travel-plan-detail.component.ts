@@ -19,14 +19,26 @@ import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapDirectionsRenderer, MapDirectionsService } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { TravelPlan, TravelPlanService, TransportMode, UpdateTravelPlanRequest } from '../../travel-plan.service';
+import {
+  TravelPlan,
+  TravelPlanService,
+  TransportMode,
+  UpdateTravelPlanRequest,
+} from '../../travel-plan.service';
 import { UserService } from '../../../../core/user.service';
 import { ChatService } from '../../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
   standalone: true,
-  imports: [NgIcon, HeaderComponent, FooterComponent, GoogleMap, MapDirectionsRenderer, ReactiveFormsModule],
+  imports: [
+    NgIcon,
+    HeaderComponent,
+    FooterComponent,
+    GoogleMap,
+    MapDirectionsRenderer,
+    ReactiveFormsModule,
+  ],
   templateUrl: './travel-plan-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

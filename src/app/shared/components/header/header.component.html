@@ -2,19 +2,23 @@
   <div class="content-wrapper flex items-center justify-between py-3">
     <div class="w-10">
       @if (showBack()) {
-        <button type="button"
-                class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
-                aria-label="Go back"
-                (click)="goBack()">
+        <button
+          type="button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
+          aria-label="Go back"
+          (click)="goBack()"
+        >
           <ng-icon name="tablerArrowLeft" size="24" />
         </button>
       }
     </div>
     <div class="flex items-center gap-2">
-      <button type="button"
-              class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Open menu"
-              (click)="isMenuOpen.set(true)">
+      <button
+        type="button"
+        class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+        aria-label="Open menu"
+        (click)="isMenuOpen.set(true)"
+      >
         <ng-icon name="tablerMenu2" size="24" />
       </button>
     </div>
@@ -23,24 +27,28 @@
 
 <!-- Backdrop -->
 @if (isMenuOpen()) {
-  <div class="fixed inset-0 bg-black/40 z-40"
-       aria-hidden="true"
-       (click)="isMenuOpen.set(false)">
-  </div>
+  <div
+    class="fixed inset-0 bg-black/40 z-40"
+    aria-hidden="true"
+    (click)="isMenuOpen.set(false)"
+  ></div>
 }
 
 <!-- Sidebar -->
-<nav class="fixed top-0 right-0 h-full w-72 bg-bcit-navy z-50 flex flex-col sidebar"
-     [class.is-open]="isMenuOpen()"
-     aria-label="Main navigation">
-
+<nav
+  class="fixed top-0 right-0 h-full w-72 bg-bcit-navy z-50 flex flex-col sidebar"
+  [class.is-open]="isMenuOpen()"
+  aria-label="Main navigation"
+>
   <!-- Top: close button -->
   <div class="flex items-center justify-between px-5 py-4 border-b border-white/20">
     <span class="text-white text-lg font-semibold">Menu</span>
-    <button type="button"
-            class="p-1 rounded-lg hover:bg-white/10 transition-colors text-white"
-            aria-label="Close menu"
-            (click)="isMenuOpen.set(false)">
+    <button
+      type="button"
+      class="p-1 rounded-lg hover:bg-white/10 transition-colors text-white"
+      aria-label="Close menu"
+      (click)="isMenuOpen.set(false)"
+    >
       <ng-icon name="tablerX" size="24" />
     </button>
   </div>
@@ -49,13 +57,15 @@
   @if (currentUser(); as user) {
     <div class="px-5 py-4 border-b border-white/20">
       <p class="text-white font-medium text-sm truncate">{{ user.name }}</p>
-      <span class="inline-block mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full"
-            [class.bg-green-400]="user.role === 'ADMIN'"
-            [class.text-green-900]="user.role === 'ADMIN'"
-            [class.bg-purple-400]="user.role === 'SUPERADMIN'"
-            [class.text-purple-900]="user.role === 'SUPERADMIN'"
-            [class.bg-gray-300]="user.role === 'STUDENT'"
-            [class.text-gray-800]="user.role === 'STUDENT'">
+      <span
+        class="inline-block mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full"
+        [class.bg-green-400]="user.role === 'ADMIN'"
+        [class.text-green-900]="user.role === 'ADMIN'"
+        [class.bg-purple-400]="user.role === 'SUPERADMIN'"
+        [class.text-purple-900]="user.role === 'SUPERADMIN'"
+        [class.bg-gray-300]="user.role === 'STUDENT'"
+        [class.text-gray-800]="user.role === 'STUDENT'"
+      >
         {{ user.role }}
       </span>
     </div>
@@ -63,25 +73,26 @@
 
   <!-- Nav Links -->
   <ul class="flex-1 px-3 py-4 space-y-1" role="list">
-
     <!-- Activity — different route per role -->
     <li>
-      <a [routerLink]="isAdmin() ? '/admin/activities' : '/activity'"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-         (click)="isMenuOpen.set(false)">
+      <a
+        [routerLink]="isAdmin() ? '/admin/activities' : '/activity'"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+        (click)="isMenuOpen.set(false)"
+      >
         <ng-icon name="tablerCalendar" size="20" />
         Activities
       </a>
     </li>
 
-
-
     <!-- People — admin/superadmin only -->
     @if (isAdmin()) {
       <li>
-        <a routerLink="/admin/people"
-           class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-           (click)="isMenuOpen.set(false)">
+        <a
+          routerLink="/admin/people"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+          (click)="isMenuOpen.set(false)"
+        >
           <ng-icon name="tablerUsers" size="20" />
           People
         </a>
@@ -90,9 +101,11 @@
 
     <!-- Chats — everyone -->
     <li>
-      <a routerLink="/chat"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-         (click)="isMenuOpen.set(false)">
+      <a
+        routerLink="/chat"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+        (click)="isMenuOpen.set(false)"
+      >
         <ng-icon name="tablerMessage" size="20" />
         Chats
       </a>
@@ -101,25 +114,27 @@
     <!-- Profile — everyone -->
     <li>
       @if (currentUser(); as user) {
-        <a [routerLink]="['/user/profile', user.id]"
-           class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-           (click)="isMenuOpen.set(false)">
+        <a
+          [routerLink]="['/user/profile', user.id]"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+          (click)="isMenuOpen.set(false)"
+        >
           <ng-icon name="tablerUser" size="20" />
           Profile
         </a>
       }
     </li>
-
   </ul>
 
   <!-- Sign Out -->
   <div class="px-3 pb-6">
-    <button type="button"
-            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
-            (click)="onSignOut()">
+    <button
+      type="button"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
+      (click)="onSignOut()"
+    >
       <ng-icon name="tablerLogout" size="20" />
       Sign Out
     </button>
   </div>
-
 </nav>

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { adminRoleGuard } from './core/admin.guard';
 import { authGuard } from './core/auth.guard';
-import {ActivityCreateComponent} from './features/activity/pages/activity-create/activity-create.component'; // Import the new guard
+import { ActivityCreateComponent } from './features/activity/pages/activity-create/activity-create.component'; // Import the new guard
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -51,24 +51,30 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/pages/admin-main/admin-page.component').then((m) => m.AdminPageComponent),
+      import('./features/admin/pages/admin-main/admin-page.component').then(
+        (m) => m.AdminPageComponent,
+      ),
   },
   {
     path: 'admin/activities',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/pages/admin-activities/admin-activities.component').then((m) => m.AdminActivitiesComponent),
+      import('./features/admin/pages/admin-activities/admin-activities.component').then(
+        (m) => m.AdminActivitiesComponent,
+      ),
   },
   {
     path: 'admin/activities/create',
     component: ActivityCreateComponent,
-    canActivate: [adminRoleGuard]
+    canActivate: [adminRoleGuard],
   },
   {
     path: 'admin/people',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/pages/admin-people/admin-people.component').then((m) => m.AdminPeopleComponent),
+      import('./features/admin/pages/admin-people/admin-people.component').then(
+        (m) => m.AdminPeopleComponent,
+      ),
   },
 
   // User profile route (requires auth)
@@ -76,7 +82,9 @@ export const routes: Routes = [
     path: 'user/profile/:id',
     canActivate: [authGuard], // Add authGuard here
     loadComponent: () =>
-      import('./features/user/pages/profile/user-profile.component').then((m) => m.UserProfileComponent),
+      import('./features/user/pages/profile/user-profile.component').then(
+        (m) => m.UserProfileComponent,
+      ),
   },
 
   // Travel plan route (requires auth)

@@ -21,7 +21,9 @@
               <ng-icon name="tablerDotsVertical" size="22" class="text-bcit-navy" />
             </button>
             @if (showOptionsMenu()) {
-              <div class="absolute right-0 top-10 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden">
+              <div
+                class="absolute right-0 top-10 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden"
+              >
                 <button
                   type="button"
                   class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
@@ -73,35 +75,45 @@
       <!-- Edit mode form -->
       @if (isEditing()) {
         <form [formGroup]="editForm" (ngSubmit)="onSave()" class="space-y-4 mb-5">
-
           <div class="space-y-1">
-            <label class="text-xs font-medium text-gray-500">Departure Location</label>
+            <label for="edit-departure-location" class="text-xs font-medium text-gray-500"
+              >Departure Location</label
+            >
             <input
+              id="edit-departure-location"
               #departureLocationInput
               type="text"
               formControlName="departureLocation"
               autocomplete="off"
               class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
             />
-            @if (editForm.controls.departureLocation.invalid && editForm.controls.departureLocation.touched) {
+            @if (
+              editForm.controls.departureLocation.invalid &&
+              editForm.controls.departureLocation.touched
+            ) {
               <p class="text-red-500 text-xs">Location is required.</p>
             }
           </div>
 
           <div class="space-y-1">
-            <label class="text-xs font-medium text-gray-500">Departure Time</label>
+            <label for="edit-departure-time" class="text-xs font-medium text-gray-500"
+              >Departure Time</label
+            >
             <input
+              id="edit-departure-time"
               type="datetime-local"
               formControlName="departureTime"
               class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
             />
-            @if (editForm.controls.departureTime.invalid && editForm.controls.departureTime.touched) {
+            @if (
+              editForm.controls.departureTime.invalid && editForm.controls.departureTime.touched
+            ) {
               <p class="text-red-500 text-xs">Departure time is required.</p>
             }
           </div>
 
           <div class="space-y-2">
-            <label class="text-xs font-medium text-gray-500">Max Group Size</label>
+            <p class="text-xs font-medium text-gray-500">Max Group Size</p>
             <label class="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -118,15 +130,20 @@
                 min="2"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
               />
-              @if (editForm.controls.maxGroupSize.invalid && editForm.controls.maxGroupSize.touched) {
+              @if (
+                editForm.controls.maxGroupSize.invalid && editForm.controls.maxGroupSize.touched
+              ) {
                 <p class="text-red-500 text-xs">Minimum group size is 2.</p>
               }
             }
           </div>
 
           <div class="space-y-1">
-            <label class="text-xs font-medium text-gray-500">Notes (optional)</label>
+            <label for="edit-notes" class="text-xs font-medium text-gray-500"
+              >Notes (optional)</label
+            >
             <textarea
+              id="edit-notes"
               formControlName="notes"
               rows="3"
               placeholder="Any details for the group..."
@@ -154,7 +171,6 @@
               {{ actionLoading() ? 'Saving...' : 'Save Changes' }}
             </button>
           </div>
-
         </form>
       }
 
@@ -196,60 +212,60 @@
           <p class="text-sm text-red-400 text-center mb-3">{{ error() }}</p>
         }
 
-      <!-- Actions -->
-      <div class="space-y-3">
-        <!-- Chat -->
-        @if (isMember() || isCreator()) {
-          <button
-            type="button"
-            class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm transition-opacity hover:bg-bcit-navy/5"
-            (click)="openChat()"
-          >
-            <ng-icon name="tablerMessage" size="18" />
-            Open Chat
-          </button>
-        } @else {
-          <button
-            type="button"
-            class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
-            disabled
-          >
-            <ng-icon name="tablerMessage" size="18" />
-            Join Plan to Chat
-          </button>
-        }
+        <!-- Actions -->
+        <div class="space-y-3">
+          <!-- Chat -->
+          @if (isMember() || isCreator()) {
+            <button
+              type="button"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm transition-opacity hover:bg-bcit-navy/5"
+              (click)="openChat()"
+            >
+              <ng-icon name="tablerMessage" size="18" />
+              Open Chat
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
+              disabled
+            >
+              <ng-icon name="tablerMessage" size="18" />
+              Join Plan to Chat
+            </button>
+          }
 
-        <!-- Join / Leave / Already member -->
-        @if (isCreator()) {
-          <p class="text-center text-sm text-bcit-navy/60">You created this plan</p>
-        } @else if (isMember()) {
-          <button
-            type="button"
-            class="w-full py-3 rounded-xl border-2 border-red-400 text-red-400 font-semibold text-sm transition-opacity disabled:opacity-50"
-            [disabled]="actionLoading()"
-            (click)="onLeave()"
-          >
-            {{ actionLoading() ? 'Leaving...' : 'Leave Plan' }}
-          </button>
-        } @else if (p.full) {
-          <button
-            type="button"
-            class="w-full py-3 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm cursor-not-allowed"
-            disabled
-          >
-            Plan is Full
-          </button>
-        } @else {
-          <button
-            type="button"
-            class="w-full py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-50"
-            [disabled]="actionLoading()"
-            (click)="onJoin()"
-          >
-            {{ actionLoading() ? 'Joining...' : 'Join Plan' }}
-          </button>
-        }
-      </div>
+          <!-- Join / Leave / Already member -->
+          @if (isCreator()) {
+            <p class="text-center text-sm text-bcit-navy/60">You created this plan</p>
+          } @else if (isMember()) {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl border-2 border-red-400 text-red-400 font-semibold text-sm transition-opacity disabled:opacity-50"
+              [disabled]="actionLoading()"
+              (click)="onLeave()"
+            >
+              {{ actionLoading() ? 'Leaving...' : 'Leave Plan' }}
+            </button>
+          } @else if (p.full) {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm cursor-not-allowed"
+              disabled
+            >
+              Plan is Full
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-50"
+              [disabled]="actionLoading()"
+              (click)="onJoin()"
+            >
+              {{ actionLoading() ? 'Joining...' : 'Join Plan' }}
+            </button>
+          }
+        </div>
       }
     }
   </main>
@@ -259,18 +275,17 @@
 
 <!-- Members modal -->
 @if (showMembersModal()) {
-  <div
-    class="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
+  <button
+    type="button"
+    class="fixed inset-0 z-50 bg-black/40 cursor-default"
+    aria-label="Close members panel"
     (click)="showMembersModal.set(false)"
-  >
-    <div
-      class="w-full max-w-md bg-white rounded-t-2xl p-6 pb-8"
-      (click)="$event.stopPropagation()"
-    >
+  ></button>
+
+  <div class="fixed bottom-0 left-0 right-0 z-50 flex justify-center">
+    <div class="w-full max-w-[430px] bg-white rounded-t-2xl p-6 pb-8">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-base font-bold text-bcit-navy">
-          People ({{ activeMembers().length }})
-        </h2>
+        <h2 class="text-base font-bold text-bcit-navy">People ({{ activeMembers().length }})</h2>
         <button
           type="button"
           class="text-gray-400 hover:text-gray-600"
@@ -282,7 +297,9 @@
       <ul class="space-y-3">
         @for (member of activeMembers(); track member.membershipId) {
           <li class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-bcit-navy flex items-center justify-center shrink-0">
+            <div
+              class="w-9 h-9 rounded-full bg-bcit-navy flex items-center justify-center shrink-0"
+            >
               <ng-icon name="tablerUser" size="16" class="text-white" />
             </div>
             <div>

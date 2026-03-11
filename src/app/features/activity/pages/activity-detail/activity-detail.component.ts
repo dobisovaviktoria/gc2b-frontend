@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, ViewChild, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  ViewChild,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
@@ -108,10 +119,9 @@ export class ActivityDetailComponent implements OnDestroy {
   private initAutocomplete(): void {
     if (typeof google === 'undefined' || !google.maps?.places || !this.locationInputRef) return;
     this.destroyAutocomplete();
-    this.autocomplete = new google.maps.places.Autocomplete(
-      this.locationInputRef.nativeElement,
-      { fields: ['formatted_address', 'geometry'] },
-    );
+    this.autocomplete = new google.maps.places.Autocomplete(this.locationInputRef.nativeElement, {
+      fields: ['formatted_address', 'geometry'],
+    });
     this.autocomplete.addListener('place_changed', () => {
       const place = this.autocomplete!.getPlace();
       if (place.geometry?.location) {
@@ -127,7 +137,10 @@ export class ActivityDetailComponent implements OnDestroy {
 
   constructor() {
     toObservable(this.id)
-      .pipe(takeUntilDestroyed(), switchMap((id) => this.activityService.findById(Number(id))))
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.activityService.findById(Number(id))),
+      )
       .subscribe((a) => this.activity.set(a));
 
     toObservable(this.id)
@@ -167,23 +180,25 @@ export class ActivityDetailComponent implements OnDestroy {
     const { title, description, location } = this.editForm.getRawValue();
     this.actionLoading.set(true);
     this.error.set(null);
-    this.activityService.update(Number(this.id()), {
-      title,
-      description: description.trim() || null,
-      location: location.trim() || null,
-      locationLat: this.locationLat,
-      locationLng: this.locationLng,
-    }).subscribe({
-      next: (updated) => {
-        this.activity.set(updated);
-        this.actionLoading.set(false);
-        this.isEditing.set(false);
-      },
-      error: () => {
-        this.error.set('Could not save changes. Please try again.');
-        this.actionLoading.set(false);
-      },
-    });
+    this.activityService
+      .update(Number(this.id()), {
+        title,
+        description: description.trim() || null,
+        location: location.trim() || null,
+        locationLat: this.locationLat,
+        locationLng: this.locationLng,
+      })
+      .subscribe({
+        next: (updated) => {
+          this.activity.set(updated);
+          this.actionLoading.set(false);
+          this.isEditing.set(false);
+        },
+        error: () => {
+          this.error.set('Could not save changes. Please try again.');
+          this.actionLoading.set(false);
+        },
+      });
   }
 
   onCancelEdit(): void {

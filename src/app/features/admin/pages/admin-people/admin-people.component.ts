@@ -49,7 +49,7 @@ export class AdminPeopleComponent implements OnInit {
     const result = this.uploadResult();
     if (!result) return [];
     const f = this.detailFilter();
-    return f === 'ALL' ? result.details : result.details.filter(r => r.status === f);
+    return f === 'ALL' ? result.details : result.details.filter((r) => r.status === f);
   });
 
   ngOnInit() {
@@ -84,17 +84,18 @@ export class AdminPeopleComponent implements OnInit {
     input.value = ''; // reset so same file can be re-uploaded
 
     this.uploading.set(true);
-    this.adminService.importUsers(file).pipe(
-      finalize(() => this.uploading.set(false))
-    ).subscribe({
-      next: (result) => {
-        this.uploadResult.set(result);
-        this.showModal.set(true);
-        this.detailFilter.set('ALL');
-        this.loadUsers(); // refresh list
-      },
-      error: (err) => console.error('Upload failed:', err)
-    });
+    this.adminService
+      .importUsers(file)
+      .pipe(finalize(() => this.uploading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.uploadResult.set(result);
+          this.showModal.set(true);
+          this.detailFilter.set('ALL');
+          this.loadUsers(); // refresh list
+        },
+        error: (err) => console.error('Upload failed:', err),
+      });
   }
 
   closeModal() {
