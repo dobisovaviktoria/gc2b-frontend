@@ -6,10 +6,10 @@ import {
   OnInit,
   inject,
 } from '@angular/core';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { finalize } from 'rxjs';
-import { AdminService, CsvUploadResult } from '../../core/admin.service';
+import { AdminService, CsvUploadResult } from '../../../../core/admin.service';
 
 type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';

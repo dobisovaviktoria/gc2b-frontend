@@ -8,8 +8,8 @@ import { FooterComponent } from '../../../../shared/components/footer/footer.com
 import { ActivityService } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/travel-plan.service';
-import { TravelPlanCardComponent } from '../../../travel/travel-plan-card/travel-plan-card.component';
-import { TravelPlanCreateComponent } from '../../../travel/travel-plan-create/travel-plan-create.component';
+import { TravelPlanCardComponent } from '../../../travel/pages/travel-plan-card/travel-plan-card.component';
+import { TravelPlanCreateComponent } from '../../../travel/pages/travel-plan-create/travel-plan-create.component';
 
 interface TransportTab {
   mode: TransportMode;

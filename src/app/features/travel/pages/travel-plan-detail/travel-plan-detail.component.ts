@@ -12,11 +12,11 @@ import { switchMap } from 'rxjs';
 import { Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapDirectionsRenderer, MapDirectionsService } from '@angular/google-maps';
-import { HeaderComponent } from '../../../shared/components/header/header.component';
-import { FooterComponent } from '../../../shared/components/footer/footer.component';
-import { TravelPlan, TravelPlanService, TransportMode } from '../travel-plan.service';
-import { UserService } from '../../../core/user.service';
-import { ChatService } from '../../chat/chat.service';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { TravelPlan, TravelPlanService, TransportMode } from '../../travel-plan.service';
+import { UserService } from '../../../../core/user.service';
+import { ChatService } from '../../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',

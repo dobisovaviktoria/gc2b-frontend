@@ -10,12 +10,12 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/login/login.component').then((m) => m.LoginComponent),
+      import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'personal-details',
     loadComponent: () =>
-      import('./features/auth/personal-details/personal-details.component').then(
+      import('./features/auth/pages/personal-details/personal-details.component').then(
         (m) => m.PersonalDetailsComponent,
       ),
   },
@@ -25,7 +25,7 @@ export const routes: Routes = [
     path: 'activity',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/activity/pages/activity-page/activity-page.component').then(
+      import('./features/activity/pages/activity-main/activity-page.component').then(
         (m) => m.ActivityPageComponent,
       ),
   },
@@ -51,13 +51,13 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/admin-page.component').then((m) => m.AdminPageComponent),
+      import('./features/admin/pages/admin-main/admin-page.component').then((m) => m.AdminPageComponent),
   },
   {
     path: 'admin/activities',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/admin-activities.component').then((m) => m.AdminActivitiesComponent),
+      import('./features/admin/pages/admin-activities/admin-activities.component').then((m) => m.AdminActivitiesComponent),
   },
   {
     path: 'admin/activities/create',
@@ -68,7 +68,7 @@ export const routes: Routes = [
     path: 'admin/people',
     canActivate: [authGuard, adminRoleGuard], // Both guards
     loadComponent: () =>
-      import('./features/admin/admin-people.component').then((m) => m.AdminPeopleComponent),
+      import('./features/admin/pages/admin-people/admin-people.component').then((m) => m.AdminPeopleComponent),
   },
 
   // User profile route (requires auth)
@@ -76,7 +76,7 @@ export const routes: Routes = [
     path: 'user/profile/:id',
     canActivate: [authGuard], // Add authGuard here
     loadComponent: () =>
-      import('./features/user/profile/user-profile.component').then((m) => m.UserProfileComponent),
+      import('./features/user/pages/profile/user-profile.component').then((m) => m.UserProfileComponent),
   },
 
   // Travel plan route (requires auth)
@@ -84,7 +84,7 @@ export const routes: Routes = [
     path: 'travel-plan/:id',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/travel/travel-plan-detail/travel-plan-detail.component').then(
+      import('./features/travel/pages/travel-plan-detail/travel-plan-detail.component').then(
         (m) => m.TravelPlanDetailComponent,
       ),
   },

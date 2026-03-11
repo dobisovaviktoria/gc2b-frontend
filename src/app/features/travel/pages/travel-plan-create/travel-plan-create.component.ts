@@ -18,7 +18,7 @@ import {
   TravelPlan,
   TravelPlanService,
   TransportMode,
-} from '../travel-plan.service';
+} from '../../travel-plan.service';
 
 interface TransportOption {
   value: TransportMode;
