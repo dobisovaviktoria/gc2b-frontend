@@ -41,19 +41,15 @@
 
       <!-- Members -->
       <div class="mb-5">
-        <h2 class="text-sm font-semibold text-bcit-navy mb-2">
+        <button
+          type="button"
+          class="flex items-center gap-1.5 text-sm font-semibold text-bcit-navy mb-2 hover:opacity-70 transition-opacity cursor-pointer"
+          (click)="showMembersModal.set(true)"
+        >
+          <ng-icon name="tablerUsers" size="15" />
           People ({{ activeMembers().length }})
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          @for (member of activeMembers(); track member.membershipId) {
-            <div class="flex items-center gap-1.5 bg-bcit-navy/10 rounded-full px-3 py-1">
-              <div class="w-5 h-5 rounded-full bg-bcit-navy flex items-center justify-center">
-                <ng-icon name="tablerUser" size="11" class="text-white" />
-              </div>
-              <span class="text-xs font-medium text-bcit-navy">{{ member.userName }}</span>
-            </div>
-          }
-        </div>
+          <ng-icon name="tablerChevronRight" size="13" class="opacity-50" />
+        </button>
       </div>
 
       <!-- Map -->
@@ -139,3 +135,44 @@
 
   <app-footer></app-footer>
 </div>
+
+<!-- Members modal -->
+@if (showMembersModal()) {
+  <div
+    class="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
+    (click)="showMembersModal.set(false)"
+  >
+    <div
+      class="w-full max-w-md bg-white rounded-t-2xl p-6 pb-8"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-bold text-bcit-navy">
+          People ({{ activeMembers().length }})
+        </h2>
+        <button
+          type="button"
+          class="text-gray-400 hover:text-gray-600"
+          (click)="showMembersModal.set(false)"
+        >
+          <ng-icon name="tablerX" size="20" />
+        </button>
+      </div>
+      <ul class="space-y-3">
+        @for (member of activeMembers(); track member.membershipId) {
+          <li class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-bcit-navy flex items-center justify-center shrink-0">
+              <ng-icon name="tablerUser" size="16" class="text-white" />
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-800">{{ member.userName }}</p>
+              @if (member.userId === creatorId()) {
+                <p class="text-xs text-bcit-navy/60">Organiser</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+}

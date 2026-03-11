@@ -39,6 +39,7 @@ export class TravelPlanDetailComponent {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly actionLoading = signal(false);
+  readonly showMembersModal = signal(false);
   readonly directionsResult = signal<google.maps.DirectionsResult | undefined>(undefined);
 
   readonly mapOptions: google.maps.MapOptions = {
@@ -64,6 +65,8 @@ export class TravelPlanDetailComponent {
   readonly activeMembers = computed(
     () => this.plan()?.members.filter((m) => m.status !== 'LEFT') ?? [],
   );
+
+  readonly creatorId = computed(() => this.plan()?.members[0]?.userId);
 
   readonly capacityLabel = computed(() => {
     const p = this.plan();
