@@ -10,6 +10,7 @@ import { FooterComponent } from '../../shared/components/footer/footer.component
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import { finalize } from 'rxjs';
 import { AdminService, CsvUploadResult } from '../../core/admin.service';
+import {environment} from '../../../environments/environment';
 
 type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
@@ -38,7 +39,7 @@ export class AdminPeopleComponent implements OnInit {
   readonly users = signal<AdminUser[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
   readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
-
+  readonly apiUrl = environment.apiUrl;
   // CSV upload state
   readonly uploading = signal(false);
   readonly uploadResult = signal<CsvUploadResult | null>(null);
