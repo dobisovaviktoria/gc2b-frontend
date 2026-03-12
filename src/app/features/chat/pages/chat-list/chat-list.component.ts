@@ -25,7 +25,6 @@ export class ChatListComponent implements OnInit {
       BIKE: 'Cycling',
       WALK: 'Walking',
       TRAIN: 'Bus / Train',
-      SCOOTER: 'Scooter',
     };
     return mode ? (labels[mode] ?? mode) : '';
   }

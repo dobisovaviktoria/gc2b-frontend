@@ -139,11 +139,11 @@
 
     @if (!isEditing()) {
       <!-- Transport tabs -->
-      <div class="flex overflow-x-auto border-b border-gray-100 mb-5 scrollbar-hide">
+      <div class="grid grid-cols-4 border-b border-gray-100 mb-5">
         @for (tab of transportTabs; track tab.mode) {
           <button
             type="button"
-            class="flex flex-col items-center gap-1 py-3 px-4 shrink-0 transition-colors"
+            class="flex flex-col items-center gap-1 py-3 transition-colors"
             [class.text-yellow-300]="selectedMode() === tab.mode"
             [attr.aria-pressed]="selectedMode() === tab.mode"
             (click)="selectedMode.set(tab.mode)"

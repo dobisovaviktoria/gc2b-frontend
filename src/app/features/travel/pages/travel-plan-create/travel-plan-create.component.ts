@@ -70,7 +70,6 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
     { value: 'BIKE', label: 'Cycling' },
     { value: 'CAR', label: 'Car' },
     { value: 'TRAIN', label: 'Bus / Train' },
-    { value: 'SCOOTER', label: 'Scooter' },
   ];
 
   readonly form = this.fb.nonNullable.group({

@@ -85,10 +85,9 @@ export class ActivityDetailComponent implements OnDestroy {
 
   readonly transportTabs: TransportTab[] = [
     { mode: 'CAR', label: 'CAR', icon: 'tablerCar' },
+    { mode: 'TRAIN', label: 'BUS / TRAIN', icon: 'tablerBus' },
     { mode: 'BIKE', label: 'CYCLING', icon: 'tablerBike' },
     { mode: 'WALK', label: 'WALKING', icon: 'tablerWalk' },
-    { mode: 'TRAIN', label: 'BUS/TRAIN', icon: 'tablerBus' },
-    { mode: 'SCOOTER', label: 'SCOOTER', icon: 'tablerScooter' },
   ];
 
   readonly filteredPlans = computed(() =>

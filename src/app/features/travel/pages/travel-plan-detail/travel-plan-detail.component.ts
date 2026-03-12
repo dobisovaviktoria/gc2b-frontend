@@ -203,7 +203,6 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private getTravelMode(mode: TransportMode): google.maps.TravelMode {
     const map: Record<TransportMode, google.maps.TravelMode> = {
       CAR: google.maps.TravelMode.DRIVING,
-      SCOOTER: google.maps.TravelMode.DRIVING,
       BIKE: google.maps.TravelMode.BICYCLING,
       WALK: google.maps.TravelMode.WALKING,
       TRAIN: google.maps.TravelMode.TRANSIT,
@@ -229,7 +228,6 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       BIKE: 'tablerBike',
       WALK: 'tablerWalk',
       TRAIN: 'tablerBus',
-      SCOOTER: 'tablerScooter',
     };
     return icons[this.plan()?.transportMode ?? 'WALK'];
   }
@@ -240,7 +238,6 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       BIKE: 'Cycling',
       WALK: 'Walking',
       TRAIN: 'Bus / Train',
-      SCOOTER: 'Scooter',
     };
     return labels[this.plan()?.transportMode ?? 'WALK'];
   }
