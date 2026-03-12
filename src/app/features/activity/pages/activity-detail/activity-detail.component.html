@@ -143,9 +143,9 @@
         @for (tab of transportTabs; track tab.mode) {
           <button
             type="button"
-            class="flex flex-col items-center gap-1 py-3 transition-colors"
+            class="flex flex-col items-center gap-1 py-3 rounded-2xl"
+            [class.bg-bcit-navy]="selectedMode() === tab.mode"
             [class.text-yellow-300]="selectedMode() === tab.mode"
-            [attr.aria-pressed]="selectedMode() === tab.mode"
             (click)="selectedMode.set(tab.mode)"
           >
             <ng-icon [name]="tab.icon" size="24" />
@@ -175,16 +175,19 @@
 
       <!-- Create new plan -->
       @if (!showCreateForm()) {
-        <p class="text-center text-sm mt-5 mb-6">
-          No matches?
+        <div class="flex flex-col items-center gap-1 mt-6 mb-6">
+          <p class="text-xs text-gray-400">None of these work for you?</p>
           <button
             type="button"
-            class="text-yellow-300 font-semibold underline ml-1"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
+                   border border-gray-200 hover:shadow-lg
+                   text-sm font-semibold text-gray-700 transition-all duration-200"
             (click)="showCreateForm.set(true)"
           >
-            + Create New Plan
+            <span class="text-lg leading-none text-yellow-300">+</span>
+            Start your own plan
           </button>
-        </p>
+        </div>
       } @else {
         <div class="mt-4">
           <app-travel-plan-create

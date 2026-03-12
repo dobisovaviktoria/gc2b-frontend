@@ -26,12 +26,16 @@
       }
     </div>
 
-    <p class="text-center text-sm mt-5">
-      No matches?
-      <a routerLink="/activity/new" class="text-yellow-300 font-semibold underline ml-1">
-        + Create New Activity
+    <div class="flex flex-col items-center gap-1 mt-6">
+      <p class="text-xs text-gray-400">Nothing catching your eye?</p>
+      <a routerLink="/activity/new"
+         class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
+                border border-gray-200 hover:shadow-lg
+                text-sm font-semibold text-gray-700 transition-all duration-200">
+        <span class="text-lg leading-none text-yellow-300">+</span>
+        Create an activity
       </a>
-    </p>
+    </div>
   </main>
   <app-footer></app-footer>
 </div>
