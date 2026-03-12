@@ -9,6 +9,22 @@ deploy:
     - deployment
   before_script:
     - npm ci
+    - |
+      cat > src/environments/environment.prod.ts << EOF
+      export const environment = {
+        production: true,
+        apiUrl: '${API_URL}',
+        googleMapsApiKey: '${GOOGLE_MAPS_API_KEY}'
+      };
+      EOF
+    - |
+      cat > src/environments/environment.ts << EOF
+      export const environment = {
+        production: false,
+        apiUrl: 'http://localhost:8080',
+        googleMapsApiKey: '${GOOGLE_MAPS_API_KEY}'
+      };
+      EOF
   script:
     - npm run build
     - npx -y @azure/static-web-apps-cli deploy dist/gc2b-frontend/browser
