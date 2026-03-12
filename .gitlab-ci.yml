@@ -27,6 +27,7 @@ deploy:
       EOF
   script:
     - npm run build
-    - npx -y @azure/static-web-apps-cli deploy dist/gc2b-frontend/browser
+    - npm install -g @azure/static-web-apps-cli
+    - swa deploy dist/gc2b-frontend/browser
       --deployment-token $AZURE_STATIC_WEB_APPS_API_TOKEN
       --env production
