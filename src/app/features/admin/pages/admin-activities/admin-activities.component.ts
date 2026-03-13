@@ -7,9 +7,9 @@ import {
   inject,
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../shared/components/header/header.component';
-import { AdminService } from '../../core/admin.service';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { AdminService } from '../../../../core/admin.service';
 import { finalize } from 'rxjs';
 import { RouterLink } from '@angular/router';
 
@@ -31,7 +31,7 @@ interface DisplayActivity {
 @Component({
   selector: 'app-admin-activities',
   standalone: true,
-  imports: [FooterComponent, HeaderComponent, NgIcon,RouterLink],
+  imports: [FooterComponent, HeaderComponent, NgIcon, RouterLink],
   templateUrl: './admin-activities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

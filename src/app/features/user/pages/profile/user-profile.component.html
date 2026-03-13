@@ -32,21 +32,26 @@
                 </p>
                 <span
                   class="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full font-medium"
-                  [class.bg-green-500]="p.status === 'APPROVED'"
-                  [class.bg-yellow-400]="p.status === 'PENDING'"
-                  [class.text-black]="p.status === 'PENDING'"
+                  [class.bg-green-100]="p.status === 'APPROVED'"
+                  [class.text-green-700]="p.status === 'APPROVED'"
+                  [class.bg-yellow-100]="p.status === 'PENDING'"
+                  [class.text-yellow-700]="p.status === 'PENDING'"
+                  [class.bg-red-100]="p.status === 'REJECTED'"
+                  [class.text-red-700]="p.status === 'REJECTED'"
                 >
                   {{ p.status }}
                 </span>
               </div>
             </div>
 
-            <button
-              (click)="toggleEdit()"
-              class="text-sm px-4 py-2 rounded-xl border border-white/30 hover:bg-white/10 transition self-start sm:self-auto"
-            >
-              {{ editMode() ? 'Cancel' : 'Edit Profile' }}
-            </button>
+            @if (isOwnProfile()) {
+              <button
+                (click)="toggleEdit()"
+                class="text-sm px-4 py-2 rounded-xl border border-white/30 hover:bg-white/10 transition self-start sm:self-auto"
+              >
+                {{ editMode() ? 'Cancel' : 'Edit Profile' }}
+              </button>
+            }
           </div>
         </div>
 

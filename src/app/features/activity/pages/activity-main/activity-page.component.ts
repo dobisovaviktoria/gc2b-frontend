@@ -1,0 +1,98 @@
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { ActivityService, ActivityType } from '../../activity.service';
+
+type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
+type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
+
+@Component({
+  selector: 'app-activity-page',
+  imports: [RouterLink, NgIcon, HeaderComponent, FooterComponent],
+  templateUrl: './activity-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ActivityPageComponent implements OnInit {
+  private readonly activityService = inject(ActivityService);
+  readonly error = this.activityService.error;
+
+  readonly showFilters = signal(false);
+  readonly dateFilter = signal<DateFilter>('ALL');
+  readonly typeFilter = signal<ActivityType | 'ALL'>('ALL');
+  readonly sortOrder = signal<SortOrder>('UPCOMING');
+
+  readonly dateChips: { value: DateFilter; label: string }[] = [
+    { value: 'ALL', label: 'Any time' },
+    { value: 'TODAY', label: 'Today' },
+    { value: 'THIS_WEEK', label: 'This Week' },
+    { value: 'THIS_MONTH', label: 'This Month' },
+  ];
+
+  readonly typeChips: { value: ActivityType | 'ALL'; label: string }[] = [
+    { value: 'ALL', label: 'All' },
+    { value: 'CLASS', label: 'Class' },
+    { value: 'EVENT', label: 'Event' },
+    { value: 'SPORT', label: 'Sport' },
+    { value: 'STUDY_GROUP', label: 'Study Group' },
+    { value: 'OTHER', label: 'Other' },
+  ];
+
+  readonly sortChips: { value: SortOrder; label: string }[] = [
+    { value: 'UPCOMING', label: 'Upcoming first' },
+    { value: 'LATEST', label: 'Latest first' },
+    { value: 'NEWEST', label: 'Newest added' },
+  ];
+
+  readonly activeFilterCount = computed(() => {
+    let count = 0;
+    if (this.dateFilter() !== 'ALL') count++;
+    if (this.typeFilter() !== 'ALL') count++;
+    if (this.sortOrder() !== 'UPCOMING') count++;
+    return count;
+  });
+
+  readonly filteredActivities = computed(() => {
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfNextDay = new Date(startOfToday);
+    startOfNextDay.setDate(startOfNextDay.getDate() + 1);
+    const startOfNextWeek = new Date(startOfToday);
+    startOfNextWeek.setDate(startOfNextWeek.getDate() + 7);
+    const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+    let list = this.activityService.activities().filter((a) => {
+      const date = new Date(a.startDateTime);
+
+      const matchesDate =
+        this.dateFilter() === 'ALL' ||
+        (this.dateFilter() === 'TODAY' && date >= startOfToday && date < startOfNextDay) ||
+        (this.dateFilter() === 'THIS_WEEK' && date >= startOfToday && date < startOfNextWeek) ||
+        (this.dateFilter() === 'THIS_MONTH' && date >= startOfToday && date < startOfNextMonth);
+
+      const matchesType = this.typeFilter() === 'ALL' || a.activityType === this.typeFilter();
+
+      return matchesDate && matchesType;
+    });
+
+    const sort = this.sortOrder();
+    list = [...list].sort((a, b) => {
+      if (sort === 'UPCOMING') return new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime();
+      if (sort === 'LATEST') return new Date(b.startDateTime).getTime() - new Date(a.startDateTime).getTime();
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+    return list;
+  });
+
+  clearFilters() {
+    this.dateFilter.set('ALL');
+    this.typeFilter.set('ALL');
+    this.sortOrder.set('UPCOMING');
+  }
+
+  ngOnInit(): void {
+    this.activityService.load();
+  }
+}

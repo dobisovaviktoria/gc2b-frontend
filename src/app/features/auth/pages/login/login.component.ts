@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
-import { FooterComponent } from '../../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../../shared/components/header/header.component';
-import { environment } from '../../../../environments/environment';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
