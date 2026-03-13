@@ -8,20 +8,38 @@ Frontend Angular application for the GC²B platform — a proof-of-concept web a
 
 ## Tech Stack
 
-- **Angular 21** — standalone components, signals, OnPush change detection
-- **Tailwind CSS 4** — utility-first styling with custom `bcit-navy` color
-- **@angular/google-maps** — map display + route directions on travel plan detail
-- **@stomp/stompjs + sockjs-client** — real-time chat over WebSocket (STOMP/SockJS)
-- **@ng-icons/tabler-icons** — icon set
+- **Angular 21.2.4** — standalone components, signals, OnPush change detection
+- **Tailwind CSS 4.2.1**
+- **@angular/google-maps 21.2.1** — map display + route directions on travel plan detail
+- **@stomp/stompjs 7.3.0 + sockjs-client 1.6.1** — real-time chat over WebSocket (STOMP/SockJS)
+- **@ng-icons/tabler-icons 33.1.0** — icon set
+- **TypeScript 5.9.3**
 - **Prettier / ESLint**
 
 ---
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v22+
-- [npm](https://www.npmjs.com/) v10+
-- Angular CLI v21+ — `npm install -g @angular/cli`
+- [Node.js](https://nodejs.org/) **v22.x** (tested on v22.22.0)
+- [npm](https://www.npmjs.com/) **v10+**
+- Angular CLI **v21.2.x** — `npm install -g @angular/cli@21.2`
+
+---
+
+## ⚠️ Version Compatibility Warning
+
+**All `@angular/*` packages must be on the same minor version.**
+
+A mismatch (e.g. `@angular/core@21.1.x` with `@angular/google-maps@21.2.x`) can causes Angular DI error:
+- `NG0203: inject() called outside injection context`
+
+If you run `ng update`, always update all Angular packages together:
+
+```bash
+ng update @angular/core@21.2 @angular/cli@21.2
+```
+
+After updating, verify all `@angular/*` entries in `package.json` share the same minor version.
 
 ---
 
@@ -77,19 +95,20 @@ Open **http://localhost:4200**
 
 ## Key Packages
 
-| Package | Purpose |
-|---------|---------|
-| `@angular/google-maps` | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
-| `@stomp/stompjs` | STOMP client for WebSocket real-time chat |
-| `sockjs-client` | SockJS fallback transport (required for campus/corporate proxies) |
-| `@types/sockjs-client` | TypeScript types for sockjs-client |
-| `@ng-icons/core` + `@ng-icons/tabler-icons` | Icon components |
+| Package | Version | Purpose                                                             |
+| ------- | ------- |---------------------------------------------------------------------|
+| `@angular/google-maps` | 21.2.1 | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
+| `@stomp/stompjs` | 7.3.0 | STOMP client for WebSocket real-time chat                           |
+| `sockjs-client` | 1.6.1 | SockJS fallback transport                                           |
+| `@types/sockjs-client` | — | TypeScript types for sockjs-client                                  |
+| `@ng-icons/core` + `@ng-icons/tabler-icons` | 33.1.0 | Icon components                                                     |
 
 ### Adding a new icon
 
 Icons must be registered in **two places**:
 
 **`src/app/icons.ts`**
+
 ```ts
 import { tablerYourIcon } from '@ng-icons/tabler-icons';
 
@@ -100,19 +119,20 @@ export const APP_ICONS = {
 ```
 
 **`src/app/app.config.ts`**
+
 ```ts
-provideIcons(APP_ICONS)
+provideIcons(APP_ICONS);
 ```
 
 ---
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Dev server with live reload |
-| `npm run build` | Production build |
-| `npm run lint` | ESLint |
+| Command          | Description                      |
+| ---------------- | -------------------------------- |
+| `npm start`      | Dev server with live reload      |
+| `npm run build`  | Production build                 |
+| `npm run lint`   | ESLint                           |
 | `npm run format` | Prettier — run before committing |
 
 ---
@@ -121,16 +141,17 @@ provideIcons(APP_ICONS)
 
 ```
 src/app/
-├── core/               # UserService, auth guards
+├── core/               # UserService, AdminService, auth/admin guards
 ├── features/
-│   ├── activity/       # Activity list, create, detail
-│   ├── travel/         # Travel plan list, create, detail (Google Maps route)
+│   ├── activity/       # Activity list (with filters), create, detail
+│   ├── travel/         # Travel plan create, detail (Google Maps route)
 │   ├── chat/           # Chat list + real-time chat detail (WebSocket/STOMP)
 │   ├── auth/           # Login, personal-details
+│   ├── admin/          # Admin portal — activity dashboard, people management
 │   └── user/           # User profile
 ├── shared/
-│   ├── components/     # Header, Footer
-│   └── pipes/          # ShortAddressPipe
+│   ├── components/     # Header (with role-based nav), Footer
+│   └── pipes/          # ActivityTypeLabelPipe
 └── environments/       # environment.ts (gitignored), environment.example.ts
 ```
 

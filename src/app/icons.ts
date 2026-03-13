@@ -1,12 +1,13 @@
 import {
   tablerArrowLeft,
+  tablerAdjustments,
+  tablerDotsVertical,
   tablerBrandWindows,
   tablerCheck,
   tablerBike,
   tablerBus,
   tablerCalendar,
   tablerCar,
-  tablerScooter,
   tablerChevronRight,
   tablerClock,
   tablerLoader2,
@@ -21,17 +22,19 @@ import {
   tablerWalk,
   tablerX,
   tablerUsers,
+  tablerExternalLink,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
   tablerArrowLeft,
+  tablerAdjustments,
+  tablerDotsVertical,
   tablerBrandWindows,
   tablerCheck,
   tablerBike,
   tablerBus,
   tablerCalendar,
   tablerCar,
-  tablerScooter,
   tablerChevronRight,
   tablerClock,
   tablerLoader2,
@@ -46,4 +49,5 @@ export const APP_ICONS = {
   tablerWalk,
   tablerX,
   tablerUsers,
+  tablerExternalLink,
 };

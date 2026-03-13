@@ -6,10 +6,11 @@ import {
   OnInit,
   inject,
 } from '@angular/core';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
-import { HeaderComponent } from '../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { AdminService, CsvUploadResult } from '../../core/admin.service';
+import { AdminService, CsvUploadResult } from '../../../../core/admin.service';
 
 type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
@@ -28,7 +29,7 @@ interface AdminUser {
   standalone: true,
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FooterComponent, HeaderComponent],
+  imports: [FooterComponent, HeaderComponent, RouterLink],
 })
 export class AdminPeopleComponent implements OnInit {
   private readonly adminService = inject(AdminService);
@@ -49,7 +50,7 @@ export class AdminPeopleComponent implements OnInit {
     const result = this.uploadResult();
     if (!result) return [];
     const f = this.detailFilter();
-    return f === 'ALL' ? result.details : result.details.filter(r => r.status === f);
+    return f === 'ALL' ? result.details : result.details.filter((r) => r.status === f);
   });
 
   ngOnInit() {
@@ -84,17 +85,18 @@ export class AdminPeopleComponent implements OnInit {
     input.value = ''; // reset so same file can be re-uploaded
 
     this.uploading.set(true);
-    this.adminService.importUsers(file).pipe(
-      finalize(() => this.uploading.set(false))
-    ).subscribe({
-      next: (result) => {
-        this.uploadResult.set(result);
-        this.showModal.set(true);
-        this.detailFilter.set('ALL');
-        this.loadUsers(); // refresh list
-      },
-      error: (err) => console.error('Upload failed:', err)
-    });
+    this.adminService
+      .importUsers(file)
+      .pipe(finalize(() => this.uploading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.uploadResult.set(result);
+          this.showModal.set(true);
+          this.detailFilter.set('ALL');
+          this.loadUsers(); // refresh list
+        },
+        error: (err) => console.error('Upload failed:', err),
+      });
   }
 
   closeModal() {

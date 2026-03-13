@@ -1,0 +1,343 @@
+<div class="flex flex-col min-h-screen">
+  <app-header [showBack]="true"></app-header>
+
+  <main class="content-wrapper py-4 flex-1">
+    @if (loading()) {
+      <p class="text-center text-sm opacity-60 py-10">Loading...</p>
+    } @else if (error() && !plan()) {
+      <p class="text-center text-sm text-red-400 py-10">{{ error() }}</p>
+    } @else if (plan(); as p) {
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-4">
+        <ng-icon [name]="transportIcon" size="28" class="text-bcit-navy shrink-0" />
+        <h1 class="text-2xl font-bold text-bcit-navy flex-1">{{ transportLabel }}</h1>
+        @if (isCreator() && !isEditing()) {
+          <div class="relative">
+            <button
+              type="button"
+              class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              (click)="showOptionsMenu.set(!showOptionsMenu())"
+            >
+              <ng-icon name="tablerDotsVertical" size="22" class="text-bcit-navy" />
+            </button>
+            @if (showOptionsMenu()) {
+              <div
+                class="absolute right-0 top-10 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden"
+              >
+                <button
+                  type="button"
+                  class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                  (click)="onEdit()"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="w-full text-left px-4 py-3 text-sm text-red-500 hover:bg-red-50 transition-colors"
+                  (click)="showOptionsMenu.set(false); onDelete()"
+                >
+                  Delete
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      @if (!isEditing()) {
+        <div class="space-y-2 mb-5 text-sm">
+          <div class="flex items-center gap-2">
+            <ng-icon name="tablerMapPin" size="16" class="shrink-0 text-bcit-navy" />
+            <span>From: {{ p.departureLocation }}</span>
+          </div>
+          @if (p.activityLocation) {
+            <div class="flex items-center gap-2">
+              <ng-icon name="tablerMapPin" size="16" class="shrink-0 text-bcit-navy" />
+              <span>To: {{ p.activityLocation }}</span>
+            </div>
+          }
+          <div class="flex items-center gap-2">
+            <ng-icon name="tablerClock" size="16" class="shrink-0 text-bcit-navy" />
+            <span>{{ formattedDepartureTime }}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <ng-icon name="tablerUser" size="16" class="shrink-0 text-bcit-navy" />
+            <span>Hosted by {{ p.createdByName }}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <ng-icon name="tablerUsers" size="16" class="shrink-0 text-bcit-navy" />
+            <span class="font-medium">{{ capacityLabel() }}</span>
+          </div>
+        </div>
+      }
+
+      <!-- Edit mode form -->
+      @if (isEditing()) {
+        <form [formGroup]="editForm" (ngSubmit)="onSave()" class="space-y-4 mb-5">
+          <div class="space-y-1">
+            <label for="edit-departure-location" class="text-xs font-medium text-gray-500"
+              >Departure Location</label
+            >
+            <input
+              id="edit-departure-location"
+              #departureLocationInput
+              type="text"
+              formControlName="departureLocation"
+              autocomplete="off"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+            />
+            @if (
+              editForm.controls.departureLocation.invalid &&
+              editForm.controls.departureLocation.touched
+            ) {
+              <p class="text-red-500 text-xs">Location is required.</p>
+            }
+          </div>
+
+          <div class="space-y-1">
+            <label for="edit-departure-time" class="text-xs font-medium text-gray-500"
+              >Departure Time</label
+            >
+            <input
+              id="edit-departure-time"
+              type="datetime-local"
+              formControlName="departureTime"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+            />
+            @if (
+              editForm.controls.departureTime.invalid && editForm.controls.departureTime.touched
+            ) {
+              <p class="text-red-500 text-xs">Departure time is required.</p>
+            }
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-medium text-gray-500">Max Group Size</p>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="isUnlimited()"
+                (change)="toggleUnlimited()"
+                class="w-4 h-4 accent-bcit-navy cursor-pointer"
+              />
+              <span class="text-sm text-gray-700">No limit</span>
+            </label>
+            @if (!isUnlimited()) {
+              <input
+                type="number"
+                formControlName="maxGroupSize"
+                min="2"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
+              @if (
+                editForm.controls.maxGroupSize.invalid && editForm.controls.maxGroupSize.touched
+              ) {
+                <p class="text-red-500 text-xs">Minimum group size is 2.</p>
+              }
+            }
+          </div>
+
+          <div class="space-y-1">
+            <label for="edit-notes" class="text-xs font-medium text-gray-500"
+              >Notes (optional)</label
+            >
+            <textarea
+              id="edit-notes"
+              formControlName="notes"
+              rows="3"
+              placeholder="Any details for the group..."
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          @if (error()) {
+            <p class="text-red-500 text-sm text-center">{{ error() }}</p>
+          }
+
+          <div class="flex gap-3">
+            <button
+              type="button"
+              class="flex-1 py-3 rounded-xl border-2 border-gray-300 text-gray-600 font-semibold text-sm transition-colors hover:bg-gray-50"
+              (click)="onCancelEdit()"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-50"
+              [disabled]="editForm.invalid || actionLoading()"
+            >
+              {{ actionLoading() ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+        </form>
+      }
+
+      <!-- Members -->
+      @if (!isEditing()) {
+        <div class="mb-5">
+          <button
+            type="button"
+            class="flex items-center gap-1.5 text-sm font-semibold text-bcit-navy mb-2 hover:opacity-70 transition-opacity cursor-pointer"
+            (click)="showMembersModal.set(true)"
+          >
+            <ng-icon name="tablerUsers" size="15" />
+            People ({{ activeMembers().length }})
+            <ng-icon name="tablerChevronRight" size="13" class="opacity-50" />
+          </button>
+        </div>
+
+        <!-- Map -->
+        @if (directionsResult()) {
+          <div class="relative w-full rounded-2xl overflow-hidden mb-5" style="height: 220px">
+            <google-map width="100%" height="220" [options]="mapOptions">
+              <map-directions-renderer [directions]="directionsResult()!" />
+            </google-map>
+            @if (googleMapsUrl()) {
+              <a
+                [href]="googleMapsUrl()!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-md text-xs font-semibold text-gray-700 hover:shadow-lg transition-shadow"
+              >
+                <ng-icon name="tablerExternalLink" size="14" />
+                Open in Maps
+              </a>
+            }
+          </div>
+        } @else if (mapFailed() && googleMapsUrl()) {
+          <div class="w-full rounded-2xl bg-gray-100 border border-gray-200 mb-5 p-4 flex flex-col items-center gap-3">
+            <div class="flex items-center gap-2 text-gray-400">
+              <ng-icon name="tablerMapPin" size="18" />
+              <span class="text-xs">Map could not be loaded</span>
+            </div>
+            <a
+              [href]="googleMapsUrl()!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-bcit-navy text-white text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <ng-icon name="tablerExternalLink" size="16" />
+              Open route in Google Maps
+            </a>
+          </div>
+        } @else if (hasCoordinates()) {
+          <div class="w-full h-14 rounded-2xl bg-gray-100 mb-5 flex items-center justify-center">
+            <p class="text-xs text-gray-400">Loading map...</p>
+          </div>
+        }
+
+        @if (p.notes) {
+          <div class="navy-card mb-5">
+            <p class="text-xs text-white/60 mb-1">Notes</p>
+            <p class="text-sm">{{ p.notes }}</p>
+          </div>
+        }
+
+        @if (error()) {
+          <p class="text-sm text-red-400 text-center mb-3">{{ error() }}</p>
+        }
+
+        <!-- Actions -->
+        <div class="space-y-3">
+          <!-- Chat -->
+          @if (isMember() || isCreator()) {
+            <button
+              type="button"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm transition-opacity hover:bg-bcit-navy/5"
+              (click)="openChat()"
+            >
+              <ng-icon name="tablerMessage" size="18" />
+              Open Chat
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-bcit-navy text-bcit-navy font-semibold text-sm opacity-50 cursor-not-allowed"
+              disabled
+            >
+              <ng-icon name="tablerMessage" size="18" />
+              Join Plan to Chat
+            </button>
+          }
+
+          <!-- Join / Leave / Already member -->
+          @if (isCreator()) {
+            <p class="text-center text-sm text-bcit-navy/60">You created this plan</p>
+          } @else if (isMember()) {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl border-2 border-red-400 text-red-400 font-semibold text-sm transition-opacity disabled:opacity-50"
+              [disabled]="actionLoading()"
+              (click)="onLeave()"
+            >
+              {{ actionLoading() ? 'Leaving...' : 'Leave Plan' }}
+            </button>
+          } @else if (p.full) {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl bg-gray-200 text-gray-400 font-semibold text-sm cursor-not-allowed"
+              disabled
+            >
+              Plan is Full
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="w-full py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-50"
+              [disabled]="actionLoading()"
+              (click)="onJoin()"
+            >
+              {{ actionLoading() ? 'Joining...' : 'Join Plan' }}
+            </button>
+          }
+        </div>
+      }
+    }
+  </main>
+
+  <app-footer></app-footer>
+</div>
+
+<!-- Members modal -->
+@if (showMembersModal()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-50 bg-black/40 cursor-default"
+    aria-label="Close members panel"
+    (click)="showMembersModal.set(false)"
+  ></button>
+
+  <div class="fixed bottom-0 left-0 right-0 z-50 flex justify-center">
+    <div class="w-full max-w-[430px] bg-white rounded-t-2xl p-6 pb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-bold text-bcit-navy">People ({{ activeMembers().length }})</h2>
+        <button
+          type="button"
+          class="text-gray-400 hover:text-gray-600"
+          (click)="showMembersModal.set(false)"
+        >
+          <ng-icon name="tablerX" size="20" />
+        </button>
+      </div>
+      <ul class="space-y-3">
+        @for (member of activeMembers(); track member.membershipId) {
+          <li class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full bg-bcit-navy flex items-center justify-center shrink-0"
+            >
+              <ng-icon name="tablerUser" size="16" class="text-white" />
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-800">{{ member.userName }}</p>
+              @if (member.userId === creatorId()) {
+                <p class="text-xs text-bcit-navy/60">Organiser</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+}

@@ -43,10 +43,6 @@ export interface CsvUploadResult {
   details: CsvRowResult[];
 }
 
-
-
-
-
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   private readonly http = inject(HttpClient);
@@ -106,7 +102,7 @@ export class AdminService {
     const formData = new FormData();
     formData.append('file', file);
     return this.http.post<CsvUploadResult>(`${this.apiUrl}/api/admin/users/import`, formData, {
-      withCredentials: true
+      withCredentials: true,
     });
   }
 }
