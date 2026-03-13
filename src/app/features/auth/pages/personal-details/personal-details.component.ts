@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
@@ -7,6 +7,8 @@ import { NgIcon } from '@ng-icons/core';
 import { UserService } from '../../../../core/user.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { filter, take } from 'rxjs';
 
 @Component({
   selector: 'app-personal-details',
@@ -15,7 +17,7 @@ import { environment } from '../../../../../environments/environment';
   templateUrl: './personal-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PersonalDetailsComponent implements OnInit {
+export class PersonalDetailsComponent {
   private readonly fb = inject(FormBuilder);
   private readonly userService = inject(UserService);
   private readonly http = inject(HttpClient);
@@ -29,23 +31,6 @@ export class PersonalDetailsComponent implements OnInit {
   userEmail = '';
   userName = '';
 
-  ngOnInit() {
-    const currentUser = this.userService.currentUser();
-    if (currentUser) {
-      this.userEmail = currentUser.email;
-      this.userName = currentUser.name || '';
-
-      const nameParts = this.userName.split(' ');
-      this.personalForm.patchValue({
-        firstName: nameParts[0] || '',
-        lastName: nameParts.slice(1).join(' ') || '',
-        email: this.userEmail,
-      });
-    } else {
-      this.router.navigate(['/login']);
-    }
-  }
-
   constructor() {
     this.personalForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2)]],
@@ -54,9 +39,27 @@ export class PersonalDetailsComponent implements OnInit {
       phoneNumber: ['', [Validators.pattern('^[0-9+\\s-]+$')]],
       address: [''],
       institutionId: [null, Validators.required],
-
       major: [''],
       year: [null],
+    });
+
+    toObservable(this.userService.initialized).pipe(
+      filter(done => done),
+      take(1),
+    ).subscribe(() => {
+      const currentUser = this.userService.currentUser();
+      if (currentUser) {
+        this.userEmail = currentUser.email;
+        this.userName = currentUser.name || '';
+        const nameParts = this.userName.split(' ');
+        this.personalForm.patchValue({
+          firstName: nameParts[0] || '',
+          lastName: nameParts.slice(1).join(' ') || '',
+          email: this.userEmail,
+        });
+      } else {
+        this.router.navigate(['/login']);
+      }
     });
   }
 
