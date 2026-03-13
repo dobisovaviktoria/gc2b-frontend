@@ -6,7 +6,6 @@ deploy:
   image: node:20
   only:
     - main
-    - deployment
   before_script:
     - npm ci
     - |
