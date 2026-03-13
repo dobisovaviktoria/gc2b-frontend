@@ -16,11 +16,21 @@ export interface Activity {
   activityType: ActivityType;
   startDateTime: string;
   endDateTime: string;
+  createdById: number;
   createdByName: string;
   createdAt: string;
   active: boolean;
   status?: string;
 }
+
+export interface UpdateActivityRequest {
+  title: string;
+  description: string | null;
+  location: string | null;
+  locationLat: number | null;
+  locationLng: number | null;
+}
+
 export interface CreateActivityRequest {
   title: string;
   description: string | null;
@@ -57,6 +67,18 @@ export class ActivityService {
 
   create(request: CreateActivityRequest): Observable<Activity> {
     return this.http.post<Activity>(`${environment.apiUrl}/api/activities`, request, {
+      withCredentials: true,
+    });
+  }
+
+  update(id: number, request: UpdateActivityRequest): Observable<Activity> {
+    return this.http.put<Activity>(`${environment.apiUrl}/api/activities/${id}`, request, {
+      withCredentials: true,
+    });
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/api/activities/${id}`, {
       withCredentials: true,
     });
   }

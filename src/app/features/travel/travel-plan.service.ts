@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export type TransportMode = 'CAR' | 'BIKE' | 'TRAIN' | 'WALK' | 'SCOOTER';
+export type TransportMode = 'CAR' | 'BIKE' | 'TRAIN' | 'WALK';
 export type TravelPlanStatus = 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 export type MembershipStatus = 'PENDING' | 'CONFIRMED' | 'LEFT';
 
@@ -49,6 +49,8 @@ export interface CreateTravelPlanRequest {
 
 export interface UpdateTravelPlanRequest {
   departureLocation: string;
+  departureLat: number | null;
+  departureLng: number | null;
   departureTime: string;
   maxGroupSize: number;
   notes: string | null;

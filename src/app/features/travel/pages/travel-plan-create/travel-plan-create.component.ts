@@ -18,7 +18,7 @@ import {
   TravelPlan,
   TravelPlanService,
   TransportMode,
-} from '../travel-plan.service';
+} from '../../travel-plan.service';
 
 interface TransportOption {
   value: TransportMode;
@@ -70,7 +70,6 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
     { value: 'BIKE', label: 'Cycling' },
     { value: 'CAR', label: 'Car' },
     { value: 'TRAIN', label: 'Bus / Train' },
-    { value: 'SCOOTER', label: 'Scooter' },
   ];
 
   readonly form = this.fb.nonNullable.group({
@@ -119,6 +118,9 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    this.isSubmitting.set(true);
+    this.error.set(null);
+
     const request: CreateTravelPlanRequest = {
       activityId: this.activityId(),
       transportMode,
@@ -129,9 +131,6 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       maxGroupSize,
       notes: notes.trim() || null,
     };
-
-    this.isSubmitting.set(true);
-    this.error.set(null);
 
     this.travelPlanService.create(request).subscribe({
       next: (plan) => {
