@@ -7,6 +7,8 @@ import { NgIcon } from '@ng-icons/core';
 import { UserService } from '../../../../core/user.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { filter, take } from 'rxjs';
 
 @Component({
   selector: 'app-personal-details',
@@ -30,20 +32,25 @@ export class PersonalDetailsComponent implements OnInit {
   userName = '';
 
   ngOnInit() {
-    const currentUser = this.userService.currentUser();
-    if (currentUser) {
-      this.userEmail = currentUser.email;
-      this.userName = currentUser.name || '';
+    toObservable(this.userService.initialized).pipe(
+      filter(done => done),
+      take(1),
+    ).subscribe(() => {
+      const currentUser = this.userService.currentUser();
+      if (currentUser) {
+        this.userEmail = currentUser.email;
+        this.userName = currentUser.name || '';
 
-      const nameParts = this.userName.split(' ');
-      this.personalForm.patchValue({
-        firstName: nameParts[0] || '',
-        lastName: nameParts.slice(1).join(' ') || '',
-        email: this.userEmail,
-      });
-    } else {
-      this.router.navigate(['/login']);
-    }
+        const nameParts = this.userName.split(' ');
+        this.personalForm.patchValue({
+          firstName: nameParts[0] || '',
+          lastName: nameParts.slice(1).join(' ') || '',
+          email: this.userEmail,
+        });
+      } else {
+        this.router.navigate(['/login']);
+      }
+    });
   }
 
   constructor() {
