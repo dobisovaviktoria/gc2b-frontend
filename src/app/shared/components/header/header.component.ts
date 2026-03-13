@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { environment } from '../../../../environments/environment';
 import { UserService } from '../../../core/user.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-header',
@@ -19,16 +20,18 @@ export class HeaderComponent {
   private readonly userService = inject(UserService);
   readonly isAdmin = this.userService.isAdmin;
   readonly currentUser = this.userService.currentUser;
+  private readonly http = inject(HttpClient);
 
   goBack(): void {
     this.location.back();
   }
 
   onSignOut(): void {
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = `${environment.apiUrl}/logout`;
-    document.body.appendChild(form);
-    form.submit();
+    this.http.post<{logoutUrl: string}>(`${environment.apiUrl}/logout`, {}, {
+      withCredentials: true
+    }).subscribe({
+      next: (res) => window.location.href = res.logoutUrl,
+      error: () => window.location.href = '/login'
+    });
   }
 }
