@@ -3,8 +3,10 @@ import { HeaderComponent } from '../../../../shared/components/header/header.com
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
 import { finalize } from 'rxjs';
+import { UserService } from '../../../../core/user.service';
 
 export interface UserProfile {
   id: number;
@@ -30,6 +32,8 @@ export interface UserProfile {
 export class UserProfileComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly userService = inject(UserService);
   private readonly apiUrl = environment.apiUrl;
 
   readonly profile = signal<UserProfile | null>(null);
@@ -38,10 +42,15 @@ export class UserProfileComponent implements OnInit {
   readonly editMode = signal(false);
   readonly error = signal<string | null>(null);
   readonly successMessage = signal<string | null>(null);
+  readonly isOwnProfile = signal(false);
 
   ngOnInit() {
-    this.loadProfile();
+    const routeId = Number(this.route.snapshot.paramMap.get('id'));
+    const currentUserId = this.userService.currentUser()?.id;
+    this.isOwnProfile.set(routeId === currentUserId);
+    this.loadProfile(routeId);
   }
+
   profileForm: FormGroup = this.fb.group({
     firstName: [''],
     lastName: [''],
@@ -52,10 +61,14 @@ export class UserProfileComponent implements OnInit {
     year: [''],
   });
 
-  private loadProfile() {
+  private loadProfile(id: number) {
     this.loading.set(true);
+    const url = this.isOwnProfile()
+      ? `${this.apiUrl}/api/users/profile`
+      : `${this.apiUrl}/api/users/profile/${id}`;
+
     this.http
-      .get<UserProfile>(`${this.apiUrl}/api/users/profile`, { withCredentials: true })
+      .get<UserProfile>(url, { withCredentials: true })
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (data) => {

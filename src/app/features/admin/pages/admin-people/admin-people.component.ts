@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AdminService, CsvUploadResult } from '../../../../core/admin.service';
 
@@ -28,7 +29,7 @@ interface AdminUser {
   standalone: true,
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FooterComponent, HeaderComponent],
+  imports: [FooterComponent, HeaderComponent, RouterLink],
 })
 export class AdminPeopleComponent implements OnInit {
   private readonly adminService = inject(AdminService);

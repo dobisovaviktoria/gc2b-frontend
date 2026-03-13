@@ -88,8 +88,11 @@
             [class.border-bcit-navy-dark]="user.status === 'PENDING'"
             [class.border-green-400]="user.status === 'APPROVED'"
             [class.bg-green-50]="user.status === 'APPROVED'"
+            [class.cursor-pointer]="user.status === 'APPROVED'"
+            [class.hover:shadow-md]="user.status === 'APPROVED'"
             [class.border-red-300]="user.status === 'REJECTED'"
             [class.bg-red-50]="user.status === 'REJECTED'"
+            [routerLink]="user.status === 'APPROVED' ? ['/user/profile', user.id] : null"
           >
             <div class="flex justify-between items-start gap-4">
               <div class="space-y-1 flex-1 min-w-0">
