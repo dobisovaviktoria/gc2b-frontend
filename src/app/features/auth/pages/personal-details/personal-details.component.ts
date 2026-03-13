@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
@@ -17,7 +17,7 @@ import { filter, take } from 'rxjs';
   templateUrl: './personal-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PersonalDetailsComponent implements OnInit {
+export class PersonalDetailsComponent {
   private readonly fb = inject(FormBuilder);
   private readonly userService = inject(UserService);
   private readonly http = inject(HttpClient);
@@ -31,7 +31,18 @@ export class PersonalDetailsComponent implements OnInit {
   userEmail = '';
   userName = '';
 
-  ngOnInit() {
+  constructor() {
+    this.personalForm = this.fb.group({
+      firstName: ['', [Validators.required, Validators.minLength(2)]],
+      lastName: ['', [Validators.required, Validators.minLength(2)]],
+      email: [{ value: '', disabled: true }],
+      phoneNumber: ['', [Validators.pattern('^[0-9+\\s-]+$')]],
+      address: [''],
+      institutionId: [null, Validators.required],
+      major: [''],
+      year: [null],
+    });
+
     toObservable(this.userService.initialized).pipe(
       filter(done => done),
       take(1),
@@ -40,7 +51,6 @@ export class PersonalDetailsComponent implements OnInit {
       if (currentUser) {
         this.userEmail = currentUser.email;
         this.userName = currentUser.name || '';
-
         const nameParts = this.userName.split(' ');
         this.personalForm.patchValue({
           firstName: nameParts[0] || '',
@@ -50,20 +60,6 @@ export class PersonalDetailsComponent implements OnInit {
       } else {
         this.router.navigate(['/login']);
       }
-    });
-  }
-
-  constructor() {
-    this.personalForm = this.fb.group({
-      firstName: ['', [Validators.required, Validators.minLength(2)]],
-      lastName: ['', [Validators.required, Validators.minLength(2)]],
-      email: [{ value: '', disabled: true }],
-      phoneNumber: ['', [Validators.pattern('^[0-9+\\s-]+$')]],
-      address: [''],
-      institutionId: [null, Validators.required],
-
-      major: [''],
-      year: [null],
     });
   }
 
