@@ -68,6 +68,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   readonly isEditing = signal(false);
   readonly isUnlimited = signal(false);
   readonly directionsResult = signal<google.maps.DirectionsResult | undefined>(undefined);
+  readonly mapFailed = signal(false);
 
   readonly editForm = this.fb.nonNullable.group({
     departureLocation: ['', [Validators.required, Validators.minLength(2)]],
@@ -108,6 +109,13 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     if (p.maxGroupSize === 0) return 'No Limit';
     if (p.full) return 'Full';
     return `${p.currentMemberCount}/${p.maxGroupSize} People`;
+  });
+
+  readonly googleMapsUrl = computed(() => {
+    const p = this.plan();
+    if (!p?.departureLat || !p?.departureLng || !p?.activityLat || !p?.activityLng) return null;
+    const mode = { CAR: 'driving', BIKE: 'bicycling', WALK: 'walking', TRAIN: 'transit' }[p.transportMode] ?? 'driving';
+    return `https://www.google.com/maps/dir/?api=1&origin=${p.departureLat},${p.departureLng}&destination=${p.activityLat},${p.activityLng}&travelmode=${mode}`;
   });
 
   readonly hasCoordinates = computed(() => {
@@ -185,7 +193,10 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    if (typeof google === 'undefined') return;
+    if (typeof google === 'undefined') {
+      this.mapFailed.set(true);
+      return;
+    }
 
     const request: google.maps.DirectionsRequest = {
       origin: { lat: plan.departureLat, lng: plan.departureLng },
@@ -193,10 +204,15 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       travelMode: this.getTravelMode(plan.transportMode),
     };
 
-    this.directionsService.route(request).subscribe((response) => {
-      if (response.status === 'OK' && response.result) {
-        this.zone.run(() => this.directionsResult.set(response.result));
-      }
+    this.directionsService.route(request).subscribe({
+      next: (response) => {
+        if (response.status === 'OK' && response.result) {
+          this.zone.run(() => this.directionsResult.set(response.result));
+        } else {
+          this.zone.run(() => this.mapFailed.set(true));
+        }
+      },
+      error: () => this.zone.run(() => this.mapFailed.set(true)),
     });
   }
 
