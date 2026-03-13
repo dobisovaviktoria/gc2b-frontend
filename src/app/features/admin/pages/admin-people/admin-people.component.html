@@ -84,15 +84,13 @@
       <div class="space-y-4 max-w-3xl">
         @for (user of filteredUsers(); track user.id) {
           <div
-            class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200"
+            class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
             [class.border-bcit-navy-dark]="user.status === 'PENDING'"
             [class.border-green-400]="user.status === 'APPROVED'"
             [class.bg-green-50]="user.status === 'APPROVED'"
-            [class.cursor-pointer]="user.status === 'APPROVED'"
-            [class.hover:shadow-md]="user.status === 'APPROVED'"
             [class.border-red-300]="user.status === 'REJECTED'"
             [class.bg-red-50]="user.status === 'REJECTED'"
-            [routerLink]="user.status === 'APPROVED' ? ['/user/profile', user.id] : null"
+            [routerLink]="['/user/profile', user.id]"
           >
             <div class="flex justify-between items-start gap-4">
               <div class="space-y-1 flex-1 min-w-0">
@@ -127,13 +125,13 @@
             @if (user.status === 'PENDING') {
               <div class="mt-4 flex justify-end gap-2">
                 <button
-                  (click)="approveSingle(user.id)"
+                  (click)="$event.stopPropagation(); approveSingle(user.id)"
                   class="px-4 py-1.5 text-sm font-medium text-green-700 border border-green-600 rounded-lg hover:bg-green-50 transition-colors"
                 >
                   Approve
                 </button>
                 <button
-                  (click)="rejectSingle(user.id)"
+                  (click)="$event.stopPropagation(); rejectSingle(user.id)"
                   class="px-4 py-1.5 text-sm font-medium text-red-700 border border-red-600 rounded-lg hover:bg-red-50 transition-colors"
                 >
                   Reject

@@ -32,9 +32,12 @@
                 </p>
                 <span
                   class="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full font-medium"
-                  [class.bg-green-500]="p.status === 'APPROVED'"
-                  [class.bg-yellow-400]="p.status === 'PENDING'"
-                  [class.text-black]="p.status === 'PENDING'"
+                  [class.bg-green-100]="p.status === 'APPROVED'"
+                  [class.text-green-700]="p.status === 'APPROVED'"
+                  [class.bg-yellow-100]="p.status === 'PENDING'"
+                  [class.text-yellow-700]="p.status === 'PENDING'"
+                  [class.bg-red-100]="p.status === 'REJECTED'"
+                  [class.text-red-700]="p.status === 'REJECTED'"
                 >
                   {{ p.status }}
                 </span>
