@@ -71,12 +71,13 @@
       <div class="space-y-4 max-w-3xl">
         @for (activity of sortedActivities(); track activity.id) {
           <div
-            class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200"
+            class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
             [class.border-bcit-navy-dark]="activity.status === 'PENDING'"
             [class.border-green-400]="activity.status === 'APPROVED'"
             [class.border-red-300]="activity.status === 'REJECTED'"
             [class.bg-green-50]="activity.status === 'APPROVED'"
             [class.bg-red-50]="activity.status === 'REJECTED'"
+            [routerLink]="['/activity', activity.id]"
           >
             <div class="flex justify-between items-start gap-4">
               <div class="space-y-1.5 flex-1 min-w-0">
@@ -138,13 +139,13 @@
             @if (activity.status === 'PENDING') {
               <div class="mt-4 flex justify-end gap-2">
                 <button
-                  (click)="approveSingle(activity.id)"
+                  (click)="$event.stopPropagation(); approveSingle(activity.id)"
                   class="px-4 py-1.5 text-sm font-medium text-green-700 border border-green-600 rounded-lg hover:bg-green-50 transition-colors"
                 >
                   Approve
                 </button>
                 <button
-                  (click)="rejectSingle(activity.id)"
+                  (click)="$event.stopPropagation(); rejectSingle(activity.id)"
                   class="px-4 py-1.5 text-sm font-medium text-red-700 border border-red-600 rounded-lg hover:bg-red-50 transition-colors"
                 >
                   Reject
