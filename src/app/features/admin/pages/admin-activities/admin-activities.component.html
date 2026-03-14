@@ -3,46 +3,44 @@
 
   <main class="flex-1 px-6 py-10">
     <!-- Header Row -->
-    <div class="flex items-center justify-between mb-6 max-w-3xl">
+    <div class="flex items-center justify-between mb-4 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">Activity Dashboard</h1>
       <a
         routerLink="/admin/activities/create"
-        class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
+        class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors whitespace-nowrap"
       >
         + Create Activity
       </a>
     </div>
 
-    <!-- Bulk Actions -->
-    @if (hasSelected()) {
-      <div class="flex gap-2 mb-6 max-w-3xl">
-        <button
-          (click)="approveSelected()"
-          class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
-        >
-          Approve ({{ selectedCount() }})
-        </button>
-        <button
-          (click)="rejectSelected()"
-          class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors"
-        >
-          Reject ({{ selectedCount() }})
-        </button>
-      </div>
-    }
-
-    <!-- Search -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-6 max-w-3xl">
+    <!-- Search + Bulk Actions -->
+    <div class="flex flex-col gap-2 mb-4 max-w-3xl">
       <input
         type="text"
         placeholder="Search by title, location, or creator..."
-        class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-bcit-navy"
+        class="w-full border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-bcit-navy"
         (input)="searchTerm.set($any($event.target).value)"
       />
+      @if (hasSelected()) {
+        <div class="flex gap-2">
+          <button
+            (click)="approveSelected()"
+            class="flex-1 bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
+          >
+            Approve ({{ selectedCount() }})
+          </button>
+          <button
+            (click)="rejectSelected()"
+            class="flex-1 border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors"
+          >
+            Reject ({{ selectedCount() }})
+          </button>
+        </div>
+      }
     </div>
 
     <!-- Filters -->
-    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-8 max-w-3xl">
+    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-4 max-w-3xl">
       @for (f of filters; track f) {
         <button
           (click)="activeFilter.set(f)"
