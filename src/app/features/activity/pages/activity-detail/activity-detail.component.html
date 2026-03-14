@@ -163,7 +163,11 @@
       }
     </div>
 
-    @if (!isEditing()) {
+    @if (!isEditing() && !isApproved()) {
+      <p class="text-center text-sm text-gray-400 py-6">Travel plans are available once this activity is approved.</p>
+    }
+
+    @if (!isEditing() && isApproved()) {
       <!-- Transport tabs -->
       <div class="grid grid-cols-4 border-b border-gray-100 mb-5">
         @for (tab of transportTabs; track tab.mode) {

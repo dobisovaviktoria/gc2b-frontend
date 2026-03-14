@@ -91,6 +91,7 @@ export class ActivityDetailComponent implements OnDestroy {
   ];
 
   readonly isCompleted = computed(() => this.activity()?.status === 'COMPLETED');
+  readonly isApproved = computed(() => this.activity()?.status === 'APPROVED');
 
   readonly filteredPlans = computed(() => {
     const plans = this.plans().filter((p) => p.transportMode === this.selectedMode());

@@ -36,6 +36,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
+  readonly createdActivityId = signal<number | null>(null);
 
   readonly activityTypes: { value: ActivityType; label: string }[] = [
     { value: 'CLASS', label: 'Class' },
@@ -79,6 +80,10 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  dismissModal(): void {
+    this.router.navigate(['/activity', this.createdActivityId()]);
+  }
+
   onSubmit(): void {
     if (this.form.invalid || this.isSubmitting()) return;
 
@@ -105,7 +110,10 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
         endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
       })
       .subscribe({
-        next: (activity) => this.router.navigate(['/activity', activity.id]),
+        next: (activity) => {
+          this.isSubmitting.set(false);
+          this.createdActivityId.set(activity.id);
+        },
         error: () => {
           this.error.set('Something went wrong. Please try again.');
           this.isSubmitting.set(false);

@@ -1,3 +1,21 @@
+@if (createdActivityId()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-6">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl text-center space-y-4">
+      <h2 class="text-lg font-bold text-bcit-navy">Activity Submitted!</h2>
+      <p class="text-sm text-gray-500">
+        Your activity has been sent for admin approval. It will appear in the activity list once approved.
+      </p>
+      <button
+        type="button"
+        class="w-full py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm"
+        (click)="dismissModal()"
+      >
+        Got it
+      </button>
+    </div>
+  </div>
+}
+
 <div class="flex flex-col min-h-screen">
   <app-header [showBack]="true"></app-header>
 
