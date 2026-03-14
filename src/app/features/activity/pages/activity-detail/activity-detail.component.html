@@ -219,6 +219,8 @@
           <div class="mt-4">
             <app-travel-plan-create
               [activityId]="activityIdNumber"
+              [activityStartDateTime]="activity()!.startDateTime"
+              [activityEndDateTime]="activity()!.endDateTime"
               (created)="onPlanCreated($event)"
               (cancelled)="showCreateForm.set(false)"
             />

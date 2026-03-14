@@ -44,6 +44,8 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private departureLng: number | null = null;
 
   readonly activityId = input.required<number>();
+  readonly activityStartDateTime = input.required<string>();
+  readonly activityEndDateTime = input.required<string>();
 
   @Output() readonly created = new EventEmitter<TravelPlan>();
   @Output() readonly cancelled = new EventEmitter<void>();
@@ -115,6 +117,16 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
 
     if (new Date(departureTime) <= new Date()) {
       this.error.set('Departure time must be in the future.');
+      return;
+    }
+
+    if (new Date(this.activityEndDateTime()) <= new Date()) {
+      this.error.set('This activity has already ended.');
+      return;
+    }
+
+    if (new Date(departureTime) > new Date(this.activityStartDateTime())) {
+      this.error.set('Departure time must be before the activity start time.');
       return;
     }
 
