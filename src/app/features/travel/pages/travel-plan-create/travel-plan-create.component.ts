@@ -87,7 +87,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
 
     this.autocomplete = new google.maps.places.Autocomplete(
       this.departureLocationRef.nativeElement,
-      { fields: ['formatted_address', 'geometry'] },
+      { fields: ['formatted_address', 'geometry'], componentRestrictions: { country: 'be' } },
     );
 
     this.autocomplete.addListener('place_changed', () => {

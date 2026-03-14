@@ -27,7 +27,7 @@ export class ActivityPageComponent implements OnInit {
   readonly selectedActivity = signal<Activity | null>(null);
 
   readonly mapOptions: google.maps.MapOptions = {
-    center: { lat: 49.2488, lng: -122.9805 },
+    center: { lat: 51.2194, lng: 4.4025 },
     zoom: 15,
     disableDefaultUI: true,
     zoomControl: true,

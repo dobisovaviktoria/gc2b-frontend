@@ -126,6 +126,7 @@ export class ActivityDetailComponent implements OnDestroy {
     this.destroyAutocomplete();
     this.autocomplete = new google.maps.places.Autocomplete(this.locationInputRef.nativeElement, {
       fields: ['formatted_address', 'geometry'],
+      componentRestrictions: { country: 'be' },
     });
     this.autocomplete.addListener('place_changed', () => {
       const place = this.autocomplete!.getPlace();
