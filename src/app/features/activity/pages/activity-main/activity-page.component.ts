@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ActivityService, ActivityType } from '../../activity.service';
+import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 
 type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
 type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, NgIcon, HeaderComponent, FooterComponent],
+  imports: [RouterLink, DatePipe, NgIcon, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

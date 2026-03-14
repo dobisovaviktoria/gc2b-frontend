@@ -84,7 +84,7 @@
 
             <div class="space-y-1">
               <label for="edit-location" class="text-xs font-medium text-gray-500"
-                >Location (optional)</label
+                >Location</label
               >
               <input
                 id="edit-location"
@@ -95,6 +95,32 @@
                 autocomplete="off"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
               />
+            </div>
+
+            <div class="space-y-1">
+              <label for="edit-start" class="text-xs font-medium text-gray-500">Start date & time</label>
+              <input
+                id="edit-start"
+                type="datetime-local"
+                formControlName="startDateTime"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
+              @if (editForm.controls.startDateTime.invalid && editForm.controls.startDateTime.touched) {
+                <p class="text-red-500 text-xs">Start date is required.</p>
+              }
+            </div>
+
+            <div class="space-y-1">
+              <label for="edit-end" class="text-xs font-medium text-gray-500">End date & time</label>
+              <input
+                id="edit-end"
+                type="datetime-local"
+                formControlName="endDateTime"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
+              @if (editForm.controls.endDateTime.invalid && editForm.controls.endDateTime.touched) {
+                <p class="text-red-500 text-xs">End date is required.</p>
+              }
             </div>
 
             <div class="space-y-1">

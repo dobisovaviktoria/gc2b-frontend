@@ -29,6 +29,8 @@ export interface UpdateActivityRequest {
   location: string | null;
   locationLat: number | null;
   locationLng: number | null;
+  startDateTime: string;
+  endDateTime: string;
 }
 
 export interface CreateActivityRequest {

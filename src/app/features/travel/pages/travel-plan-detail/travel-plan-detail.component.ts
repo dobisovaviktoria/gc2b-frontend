@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapDirectionsRenderer, MapDirectionsService } from '@angular/google-maps';
@@ -33,6 +33,7 @@ import { ChatService } from '../../../chat/chat.service';
   standalone: true,
   imports: [
     NgIcon,
+    RouterLink,
     HeaderComponent,
     FooterComponent,
     GoogleMap,

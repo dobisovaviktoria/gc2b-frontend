@@ -18,6 +18,7 @@ export interface TravelPlanMember {
 export interface TravelPlan {
   id: number;
   activityId: number;
+  activityName: string | null;
   createdByName: string;
   transportMode: TransportMode;
   departureLocation: string;

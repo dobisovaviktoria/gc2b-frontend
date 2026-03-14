@@ -98,6 +98,8 @@ export class ActivityDetailComponent implements OnDestroy {
     title: ['', [Validators.required, Validators.minLength(2)]],
     description: [''],
     location: [''],
+    startDateTime: ['', Validators.required],
+    endDateTime: ['', Validators.required],
   });
 
   get activityIdNumber(): number {
@@ -164,10 +166,16 @@ export class ActivityDetailComponent implements OnDestroy {
     if (!a) return;
     this.locationLat = a.locationLat;
     this.locationLng = a.locationLng;
+    const toLocal = (dt: string) =>
+      new Date(new Date(dt).getTime() - new Date(dt).getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
     this.editForm.patchValue({
       title: a.title,
       description: a.description ?? '',
       location: a.location ?? '',
+      startDateTime: toLocal(a.startDateTime),
+      endDateTime: toLocal(a.endDateTime),
     });
     this.showOptionsMenu.set(false);
     this.isEditing.set(true);
@@ -176,7 +184,7 @@ export class ActivityDetailComponent implements OnDestroy {
 
   onSave(): void {
     if (this.editForm.invalid || this.actionLoading()) return;
-    const { title, description, location } = this.editForm.getRawValue();
+    const { title, description, location, startDateTime, endDateTime } = this.editForm.getRawValue();
     this.actionLoading.set(true);
     this.error.set(null);
     this.activityService
@@ -186,6 +194,8 @@ export class ActivityDetailComponent implements OnDestroy {
         location: location.trim() || null,
         locationLat: this.locationLat,
         locationLng: this.locationLng,
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
       })
       .subscribe({
         next: (updated) => {
