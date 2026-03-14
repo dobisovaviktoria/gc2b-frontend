@@ -36,12 +36,23 @@ export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked 
   readonly messages = signal<ChatMessageResponse[]>([]);
   readonly inputText = signal('');
   readonly error = signal<string | null>(null);
+  readonly isArchived = signal(false);
   readonly currentUserId = computed(() => this.userService.currentUser()?.id ?? null);
 
   private shouldScrollToBottom = false;
 
   ngOnInit(): void {
     const chatId = Number(this.id());
+
+    this.chatService.getChatById(chatId).subscribe({
+      next: (chat) => {
+        if (chat.status === 'ARCHIVED') {
+          this.isArchived.set(true);
+          this.cdr.markForCheck();
+        }
+      },
+      error: () => {},
+    });
 
     this.chatService.getMessages(chatId).subscribe({
       next: (msgs) => {
@@ -55,6 +66,11 @@ export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked 
     this.chatService.connect(chatId, (msg) => {
       this.messages.update((prev) => [...prev, msg]);
       this.shouldScrollToBottom = true;
+      this.cdr.markForCheck();
+    }, (err) => {
+      if (err?.includes('archived')) {
+        this.isArchived.set(true);
+      }
       this.cdr.markForCheck();
     });
   }

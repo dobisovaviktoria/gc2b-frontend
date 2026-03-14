@@ -200,28 +200,32 @@
       }
 
       <!-- Create new plan -->
-      @if (!showCreateForm()) {
-        <div class="flex flex-col items-center gap-1 mt-6 mb-6">
-          <p class="text-xs text-gray-400">None of these work for you?</p>
-          <button
-            type="button"
-            class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
-                   border border-gray-200 hover:shadow-lg
-                   text-sm font-semibold text-gray-700 transition-all duration-200"
-            (click)="showCreateForm.set(true)"
-          >
-            <span class="text-lg leading-none text-yellow-300">+</span>
-            Start your own plan
-          </button>
-        </div>
+      @if (!isCompleted()) {
+        @if (!showCreateForm()) {
+          <div class="flex flex-col items-center gap-1 mt-6 mb-6">
+            <p class="text-xs text-gray-400">None of these work for you?</p>
+            <button
+              type="button"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
+                     border border-gray-200 hover:shadow-lg
+                     text-sm font-semibold text-gray-700 transition-all duration-200"
+              (click)="showCreateForm.set(true)"
+            >
+              <span class="text-lg leading-none text-yellow-300">+</span>
+              Start your own plan
+            </button>
+          </div>
+        } @else {
+          <div class="mt-4">
+            <app-travel-plan-create
+              [activityId]="activityIdNumber"
+              (created)="onPlanCreated($event)"
+              (cancelled)="showCreateForm.set(false)"
+            />
+          </div>
+        }
       } @else {
-        <div class="mt-4">
-          <app-travel-plan-create
-            [activityId]="activityIdNumber"
-            (created)="onPlanCreated($event)"
-            (cancelled)="showCreateForm.set(false)"
-          />
-        </div>
+        <p class="text-center text-xs text-gray-400 mt-6 mb-6">This activity has ended.</p>
       }
     }
   </div>

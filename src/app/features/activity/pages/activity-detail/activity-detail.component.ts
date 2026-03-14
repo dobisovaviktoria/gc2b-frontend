@@ -90,9 +90,12 @@ export class ActivityDetailComponent implements OnDestroy {
     { mode: 'WALK', label: 'WALKING', icon: 'tablerWalk' },
   ];
 
-  readonly filteredPlans = computed(() =>
-    this.plans().filter((p) => p.transportMode === this.selectedMode() && p.status === 'OPEN'),
-  );
+  readonly isCompleted = computed(() => this.activity()?.status === 'COMPLETED');
+
+  readonly filteredPlans = computed(() => {
+    const plans = this.plans().filter((p) => p.transportMode === this.selectedMode());
+    return this.isCompleted() ? plans : plans.filter((p) => p.status === 'OPEN');
+  });
 
   readonly editForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(2)]],
