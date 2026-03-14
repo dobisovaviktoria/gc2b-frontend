@@ -13,8 +13,8 @@ import { AdminService } from '../../../../core/admin.service';
 import { finalize } from 'rxjs';
 import { RouterLink } from '@angular/router';
 
-type ActivityStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
+type ActivityStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
+type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
 
 interface DisplayActivity {
   id: number;
@@ -43,7 +43,7 @@ export class AdminActivitiesComponent implements OnInit {
   readonly activities = signal<DisplayActivity[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
 
-  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
+  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED', 'COMPLETED'];
 
   ngOnInit() {
     this.loadEvents();
@@ -96,7 +96,7 @@ export class AdminActivitiesComponent implements OnInit {
         return matchesSearch && matchesFilter;
       })
       .sort((a, b) => {
-        const order: Record<ActivityStatus, number> = { PENDING: 0, APPROVED: 1, REJECTED: 2 };
+        const order: Record<ActivityStatus, number> = { PENDING: 0, APPROVED: 1, REJECTED: 2, COMPLETED: 3 };
         return order[a.status] - order[b.status];
       });
   });
@@ -109,6 +109,7 @@ export class AdminActivitiesComponent implements OnInit {
     PENDING: this.activities().filter((a) => a.status === 'PENDING').length,
     APPROVED: this.activities().filter((a) => a.status === 'APPROVED').length,
     REJECTED: this.activities().filter((a) => a.status === 'REJECTED').length,
+    COMPLETED: this.activities().filter((a) => a.status === 'COMPLETED').length,
   }));
 
   toggleSelection(id: number) {
