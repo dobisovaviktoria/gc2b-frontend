@@ -24,6 +24,8 @@ import {
   tablerX,
   tablerUsers,
   tablerExternalLink,
+  tablerList,
+  tablerMap,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -52,4 +54,6 @@ export const APP_ICONS = {
   tablerX,
   tablerUsers,
   tablerExternalLink,
+  tablerList,
+  tablerMap,
 };

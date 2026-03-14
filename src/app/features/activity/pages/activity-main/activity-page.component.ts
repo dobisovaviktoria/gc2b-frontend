@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
+import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { ActivityService, ActivityType } from '../../activity.service';
+import { Activity, ActivityService, ActivityType } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 
 type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
@@ -12,13 +13,34 @@ type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, DatePipe, NgIcon, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
+  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivityPageComponent implements OnInit {
   private readonly activityService = inject(ActivityService);
   readonly error = this.activityService.error;
+
+  @ViewChild(MapInfoWindow) infoWindow?: MapInfoWindow;
+
+  readonly viewMode = signal<'LIST' | 'MAP'>('LIST');
+  readonly selectedActivity = signal<Activity | null>(null);
+
+  readonly mapOptions: google.maps.MapOptions = {
+    center: { lat: 49.2488, lng: -122.9805 },
+    zoom: 15,
+    disableDefaultUI: true,
+    zoomControl: true,
+  };
+
+  readonly mapActivities = computed(() =>
+    this.filteredActivities().filter((a) => a.locationLat != null && a.locationLng != null),
+  );
+
+  openInfoWindow(marker: MapMarker, activity: Activity): void {
+    this.selectedActivity.set(activity);
+    this.infoWindow?.open(marker);
+  }
 
   readonly showFilters = signal(false);
   readonly dateFilter = signal<DateFilter>('ALL');
