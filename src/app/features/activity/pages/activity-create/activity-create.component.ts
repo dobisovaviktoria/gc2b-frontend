@@ -112,7 +112,11 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
       .subscribe({
         next: (activity) => {
           this.isSubmitting.set(false);
-          this.createdActivityId.set(activity.id);
+          if (activity.status === 'PENDING') {
+            this.createdActivityId.set(activity.id);
+          } else {
+            this.router.navigate(['/activity', activity.id]);
+          }
         },
         error: () => {
           this.error.set('Something went wrong. Please try again.');
