@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
@@ -13,7 +13,7 @@ type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
+  imports: [RouterLink, DatePipe, NgClass, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -109,6 +109,28 @@ export class ActivityPageComponent implements OnInit {
 
     return list;
   });
+
+  activityTypeIcon(type: ActivityType): string {
+    const map: Record<ActivityType, string> = {
+      CLASS: 'tablerBook',
+      STUDY_GROUP: 'tablerUsers',
+      EVENT: 'tablerTicket',
+      SPORT: 'tablerTrophy',
+      OTHER: 'tablerCategory',
+    };
+    return map[type];
+  }
+
+  activityTypeBg(type: ActivityType): string {
+    const map: Record<ActivityType, string> = {
+      CLASS: 'bg-blue-500',
+      STUDY_GROUP: 'bg-violet-500',
+      EVENT: 'bg-amber-500',
+      SPORT: 'bg-emerald-500',
+      OTHER: 'bg-slate-500',
+    };
+    return map[type];
+  }
 
   clearFilters() {
     this.dateFilter.set('ALL');
