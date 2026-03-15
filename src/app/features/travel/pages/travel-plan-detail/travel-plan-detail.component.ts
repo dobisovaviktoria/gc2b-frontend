@@ -264,7 +264,13 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     if (!p) return;
     this.chatService.getChatByTravelPlan(p.id).subscribe({
       next: (chat) => this.router.navigate(['/chat', chat.id]),
-      error: () => this.error.set('Could not open chat.'),
+      error: (err) => {
+        if (err?.status === 404) {
+          this.error.set('Chat is no longer available.');
+        } else {
+          this.error.set('Could not open chat.');
+        }
+      },
     });
   }
 
