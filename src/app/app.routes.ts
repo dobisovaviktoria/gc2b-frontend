@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { adminRoleGuard } from './core/admin.guard';
 import { authGuard } from './core/auth.guard';
-import { ActivityCreateComponent } from './features/activity/pages/activity-create/activity-create.component'; // Import the new guard
+import { ActivityCreateComponent } from './features/activity/pages/activity-create/activity-create.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },

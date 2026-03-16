@@ -1,22 +1,46 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
+import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { ActivityService, ActivityType } from '../../activity.service';
+import { Activity, ActivityService, ActivityType } from '../../activity.service';
+import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 
 type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
 type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, NgIcon, HeaderComponent, FooterComponent],
+  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivityPageComponent implements OnInit {
   private readonly activityService = inject(ActivityService);
   readonly error = this.activityService.error;
+
+  @ViewChild(MapInfoWindow) infoWindow?: MapInfoWindow;
+
+  readonly viewMode = signal<'LIST' | 'MAP'>('LIST');
+  readonly selectedActivity = signal<Activity | null>(null);
+
+  readonly mapOptions: google.maps.MapOptions = {
+    center: { lat: 51.2194, lng: 4.4025 },
+    zoom: 15,
+    disableDefaultUI: true,
+    zoomControl: true,
+  };
+
+  readonly mapActivities = computed(() =>
+    this.filteredActivities().filter((a) => a.locationLat != null && a.locationLng != null),
+  );
+
+  openInfoWindow(marker: MapMarker, activity: Activity): void {
+    this.selectedActivity.set(activity);
+    this.infoWindow?.open(marker);
+  }
 
   readonly showFilters = signal(false);
   readonly dateFilter = signal<DateFilter>('ALL');
@@ -85,6 +109,28 @@ export class ActivityPageComponent implements OnInit {
 
     return list;
   });
+
+  activityTypeIcon(type: ActivityType): string {
+    const map: Record<ActivityType, string> = {
+      CLASS: 'tablerBook',
+      STUDY_GROUP: 'tablerUsers',
+      EVENT: 'tablerTicket',
+      SPORT: 'tablerTrophy',
+      OTHER: 'tablerCategory',
+    };
+    return map[type];
+  }
+
+  activityTypeBg(type: ActivityType): string {
+    const map: Record<ActivityType, string> = {
+      CLASS: 'bg-blue-500',
+      STUDY_GROUP: 'bg-violet-500',
+      EVENT: 'bg-amber-500',
+      SPORT: 'bg-emerald-500',
+      OTHER: 'bg-slate-500',
+    };
+    return map[type];
+  }
 
   clearFilters() {
     this.dateFilter.set('ALL');

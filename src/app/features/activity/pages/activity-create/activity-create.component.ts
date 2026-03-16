@@ -20,7 +20,6 @@ import { ActivityService, ActivityType } from '../../activity.service';
   imports: [ReactiveFormsModule, HeaderComponent, FooterComponent],
   templateUrl: './activity-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
 export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   private readonly activityService = inject(ActivityService);
@@ -36,6 +35,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
+  readonly createdActivityId = signal<number | null>(null);
 
   readonly activityTypes: { value: ActivityType; label: string }[] = [
     { value: 'CLASS', label: 'Class' },
@@ -59,6 +59,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
 
     this.autocomplete = new google.maps.places.Autocomplete(this.locationInputRef.nativeElement, {
       fields: ['formatted_address', 'geometry'],
+      componentRestrictions: { country: 'be' },
     });
 
     this.autocomplete.addListener('place_changed', () => {
@@ -77,6 +78,10 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
     if (this.autocomplete) {
       google.maps.event.clearInstanceListeners(this.autocomplete);
     }
+  }
+
+  dismissModal(): void {
+    this.router.navigate(['/activity', this.createdActivityId()]);
   }
 
   onSubmit(): void {
@@ -105,7 +110,14 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
         endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
       })
       .subscribe({
-        next: (activity) => this.router.navigate(['/activity', activity.id]),
+        next: (activity) => {
+          this.isSubmitting.set(false);
+          if (activity.status === 'PENDING') {
+            this.createdActivityId.set(activity.id);
+          } else {
+            this.router.navigate(['/activity', activity.id]);
+          }
+        },
         error: () => {
           this.error.set('Something went wrong. Please try again.');
           this.isSubmitting.set(false);

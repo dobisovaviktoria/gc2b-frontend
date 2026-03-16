@@ -12,7 +12,6 @@ import { filter, take } from 'rxjs';
 
 @Component({
   selector: 'app-personal-details',
-  standalone: true,
   imports: [FooterComponent, HeaderComponent, ReactiveFormsModule, NgIcon],
   templateUrl: './personal-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

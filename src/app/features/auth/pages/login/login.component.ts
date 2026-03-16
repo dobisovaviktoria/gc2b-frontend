@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
@@ -7,21 +9,21 @@ import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  imports: [FooterComponent, HeaderComponent, NgIcon],
+  imports: [FooterComponent, HeaderComponent, NgIcon, NgOptimizedImage],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly isLoading = signal(false);
   readonly showPendingMessage = signal(false);
   readonly showSuccessMessage = signal(false);
 
   ngOnInit() {
-    this.route.queryParams.subscribe((params) => {
+    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       if (params['message'] === 'registration_submitted') {
         this.showSuccessMessage.set(true);
         setTimeout(() => this.showSuccessMessage.set(false), 5000);

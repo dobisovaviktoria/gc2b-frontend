@@ -7,7 +7,6 @@ import { ShortAddressPipe } from '../../../../shared/pipes/short-address.pipe';
 
 @Component({
   selector: 'app-travel-plan-card',
-  standalone: true,
   imports: [NgIcon, ShortAddressPipe],
   templateUrl: './travel-plan-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

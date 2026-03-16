@@ -6,7 +6,6 @@ import { HeaderComponent } from '../../../../shared/components/header/header.com
 
 @Component({
   selector: 'app-admin-page',
-  standalone: true,
   imports: [RouterLink, NgOptimizedImage, FooterComponent, HeaderComponent],
   templateUrl: './admin-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

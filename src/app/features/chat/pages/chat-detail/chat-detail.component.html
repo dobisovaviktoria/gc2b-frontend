@@ -9,18 +9,20 @@
     @for (msg of messages(); track msg.id) {
       <div
         class="flex flex-col max-w-[75%]"
-        [ngClass]="{
-          'self-end items-end': msg.senderId === currentUserId(),
-          'self-start items-start': msg.senderId !== currentUserId(),
-        }"
+        [class.self-end]="msg.senderId === currentUserId()"
+        [class.items-end]="msg.senderId === currentUserId()"
+        [class.self-start]="msg.senderId !== currentUserId()"
+        [class.items-start]="msg.senderId !== currentUserId()"
       >
         <span class="text-xs text-gray-500 mb-0.5 px-1">{{ msg.senderName }}</span>
         <div
           class="rounded-2xl px-4 py-2 text-sm break-words"
-          [ngClass]="{
-            'bg-bcit-navy text-white rounded-br-sm': msg.senderId === currentUserId(),
-            'bg-gray-200 text-gray-900 rounded-bl-sm': msg.senderId !== currentUserId(),
-          }"
+          [class.bg-bcit-navy]="msg.senderId === currentUserId()"
+          [class.text-white]="msg.senderId === currentUserId()"
+          [class.rounded-br-sm]="msg.senderId === currentUserId()"
+          [class.bg-gray-200]="msg.senderId !== currentUserId()"
+          [class.text-gray-900]="msg.senderId !== currentUserId()"
+          [class.rounded-bl-sm]="msg.senderId !== currentUserId()"
         >
           {{ msg.content }}
         </div>
@@ -35,24 +37,30 @@
     }
   </div>
 
-  <!-- Input bar -->
-  <div class="border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2">
-    <textarea
-      class="flex-1 resize-none border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bcit-navy/40 max-h-28"
-      rows="1"
-      placeholder="Type a message…"
-      [value]="inputText()"
-      (input)="onInput($event)"
-      (keydown)="onKeyDown($event)"
-    ></textarea>
-    <button
-      type="button"
-      class="p-2 bg-bcit-navy text-white rounded-xl hover:bg-bcit-navy/90 transition-colors disabled:opacity-40"
-      [disabled]="!inputText().trim()"
-      (click)="send()"
-      aria-label="Send message"
-    >
-      <ng-icon name="tablerSend" size="20" />
-    </button>
-  </div>
+  <!-- Archived banner / Input bar -->
+  @if (isArchived()) {
+    <div class="border-t border-gray-200 bg-gray-50 px-4 py-3 text-center text-sm text-gray-400">
+      This chat is archived — the activity has ended.
+    </div>
+  } @else {
+    <div class="border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2">
+      <textarea
+        class="flex-1 resize-none border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bcit-navy/40 max-h-28"
+        rows="1"
+        placeholder="Type a message…"
+        [value]="inputText()"
+        (input)="onInput($event)"
+        (keydown)="onKeyDown($event)"
+      ></textarea>
+      <button
+        type="button"
+        class="p-2 bg-bcit-navy text-white rounded-xl hover:bg-bcit-navy/90 transition-colors disabled:opacity-40"
+        [disabled]="!inputText().trim()"
+        (click)="send()"
+        aria-label="Send message"
+      >
+        <ng-icon name="tablerSend" size="20" />
+      </button>
+    </div>
+  }
 </div>
