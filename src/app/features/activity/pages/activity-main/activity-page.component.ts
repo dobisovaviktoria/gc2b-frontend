@@ -7,13 +7,14 @@ import { HeaderComponent } from '../../../../shared/components/header/header.com
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { Activity, ActivityService, ActivityType } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
+import { CompactNumberPipe } from '../../../../shared/pipes/compact-number.pipe';
 
 type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
 type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
+  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe, CompactNumberPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

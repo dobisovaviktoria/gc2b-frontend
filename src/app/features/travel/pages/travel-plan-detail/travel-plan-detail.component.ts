@@ -73,6 +73,8 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   readonly mapFailed = signal(false);
   readonly showCarbonModal = signal(false);
   readonly carbonResult = signal<CarbonResult | null>(null);
+  readonly showCostSharingModal = signal(false);
+
   readonly editForm = this.fb.nonNullable.group({
     departureLocation: ['', [Validators.required, Validators.minLength(2)]],
     departureTime: ['', Validators.required],
@@ -371,6 +373,23 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   onJoin(): void {
     const p = this.plan();
     if (!p || this.actionLoading()) return;
+
+    if (p.transportMode === 'CAR' && p.costSharingEnabled) {
+      this.showCostSharingModal.set(true);
+      return;
+    }
+
+    this.executeJoin();
+  }
+
+  confirmJoin(): void {
+    this.showCostSharingModal.set(false);
+    this.executeJoin();
+  }
+
+  private executeJoin(): void {
+    const p = this.plan();
+    if (!p) return;
     this.actionLoading.set(true);
     this.error.set(null);
 

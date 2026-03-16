@@ -75,6 +75,14 @@
             <ng-icon name="tablerUsers" size="16" class="shrink-0 text-bcit-navy" />
             <span class="font-medium">{{ capacityLabel() }}</span>
           </div>
+
+          <!-- Cost sharing notice — only visible to non-creators on CAR plans -->
+          @if (p.transportMode === 'CAR' && p.costSharingEnabled && !isCreator()) {
+            <div class="flex items-center gap-2 text-amber-600">
+              <ng-icon name="tablerGasStation" size="16" class="shrink-0" />
+              <span class="font-medium">Driver requests fuel cost sharing</span>
+            </div>
+          }
         </div>
       }
 
@@ -83,7 +91,7 @@
         <form [formGroup]="editForm" (ngSubmit)="onSave()" class="space-y-4 mb-5">
           <div class="space-y-1">
             <label for="edit-departure-location" class="text-xs font-medium text-gray-500"
-              >Departure Location</label
+            >Departure Location</label
             >
             <input
               id="edit-departure-location"
@@ -96,14 +104,14 @@
             @if (
               editForm.controls.departureLocation.invalid &&
               editForm.controls.departureLocation.touched
-            ) {
+              ) {
               <p class="text-red-500 text-xs">Location is required.</p>
             }
           </div>
 
           <div class="space-y-1">
             <label for="edit-departure-time" class="text-xs font-medium text-gray-500"
-              >Departure Time</label
+            >Departure Time</label
             >
             <input
               id="edit-departure-time"
@@ -113,7 +121,7 @@
             />
             @if (
               editForm.controls.departureTime.invalid && editForm.controls.departureTime.touched
-            ) {
+              ) {
               <p class="text-red-500 text-xs">Departure time is required.</p>
             }
           </div>
@@ -138,7 +146,7 @@
               />
               @if (
                 editForm.controls.maxGroupSize.invalid && editForm.controls.maxGroupSize.touched
-              ) {
+                ) {
                 <p class="text-red-500 text-xs">Minimum group size is 2.</p>
               }
             }
@@ -146,7 +154,7 @@
 
           <div class="space-y-1">
             <label for="edit-notes" class="text-xs font-medium text-gray-500"
-              >Notes (optional)</label
+            >Notes (optional)</label
             >
             <textarea
               id="edit-notes"
@@ -206,9 +214,9 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-md text-xs font-semibold text-gray-700 hover:shadow-lg transition-shadow"
-              >
-                <ng-icon name="tablerExternalLink" size="14" />
-                Open in Maps
+                >
+              <ng-icon name="tablerExternalLink" size="14" />
+              Open in Maps
               </a>
             }
           </div>
@@ -224,8 +232,8 @@
               rel="noopener noreferrer"
               class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-bcit-navy text-white text-sm font-semibold hover:opacity-90 transition-opacity"
             >
-              <ng-icon name="tablerExternalLink" size="16" />
-              Open route in Google Maps
+            <ng-icon name="tablerExternalLink" size="16" />
+            Open route in Google Maps
             </a>
           </div>
         } @else if (hasCoordinates()) {
@@ -414,3 +422,42 @@
 }
 
 
+
+<!-- Cost sharing confirmation modal -->
+@if (showCostSharingModal()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-50 bg-black/40 cursor-default"
+    aria-label="Close"
+    (click)="showCostSharingModal.set(false)"
+  ></button>
+
+  <div class="fixed bottom-0 left-0 right-0 z-50 flex justify-center">
+    <div class="w-full max-w-[430px] bg-white rounded-t-2xl p-6 pb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <ng-icon name="tablerGasStation" size="24" class="text-bcit-navy shrink-0" />
+        <h2 class="text-base font-bold text-bcit-navy">Cost Sharing Required</h2>
+      </div>
+      <p class="text-sm text-gray-600 mb-6">
+        The driver of this car pool is requesting that passengers share the fuel costs.
+        By joining, you agree to contribute to the travel expenses.
+      </p>
+      <div class="flex gap-3">
+        <button
+          type="button"
+          class="flex-1 py-3 rounded-xl border-2 border-gray-300 text-gray-600 font-semibold text-sm"
+          (click)="showCostSharingModal.set(false)"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="flex-1 py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm"
+          (click)="confirmJoin()"
+        >
+          I Agree, Join Plan
+        </button>
+      </div>
+    </div>
+  </div>
+}

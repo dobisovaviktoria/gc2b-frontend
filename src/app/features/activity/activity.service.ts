@@ -21,6 +21,7 @@ export interface Activity {
   createdAt: string;
   active: boolean;
   status?: string;
+  travelPlanParticipantCount: number;
 }
 
 export interface UpdateActivityRequest {
