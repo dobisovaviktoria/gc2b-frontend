@@ -176,6 +176,12 @@
                   <span class="truncate">{{ activity.location }}</span>
                 </div>
               }
+              @if (activity.travelPlanParticipantCount > 0) {
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-medium">
+                  <ng-icon name="tablerUsers" size="13" class="shrink-0"/>
+                  <span>{{ activity.travelPlanParticipantCount | compactNumber }} people joining</span>
+                </div>
+              }
             </div>
           </a>
         }
