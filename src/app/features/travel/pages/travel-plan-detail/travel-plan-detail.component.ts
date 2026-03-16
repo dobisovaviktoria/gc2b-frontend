@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapDirectionsRenderer, MapDirectionsService } from '@angular/google-maps';
@@ -30,9 +30,9 @@ import { ChatService } from '../../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
-  standalone: true,
   imports: [
     NgIcon,
+    RouterLink,
     HeaderComponent,
     FooterComponent,
     GoogleMap,
@@ -161,7 +161,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
 
     this.autocomplete = new google.maps.places.Autocomplete(
       this.departureLocationRef.nativeElement,
-      { fields: ['formatted_address', 'geometry'] },
+      { fields: ['formatted_address', 'geometry'], componentRestrictions: { country: 'be' } },
     );
 
     this.autocomplete.addListener('place_changed', () => {
@@ -263,7 +263,13 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     if (!p) return;
     this.chatService.getChatByTravelPlan(p.id).subscribe({
       next: (chat) => this.router.navigate(['/chat', chat.id]),
-      error: () => this.error.set('Could not open chat.'),
+      error: (err) => {
+        if (err?.status === 404) {
+          this.error.set('Chat is no longer available.');
+        } else {
+          this.error.set('Could not open chat.');
+        }
+      },
     });
   }
 

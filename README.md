@@ -157,6 +157,31 @@ src/app/
 
 ---
 
+## Configuration
+
+### Map Center
+The default map center is set in `src/app/features/activity/pages/activity-main/activity-page.component.ts`:
+
+```ts
+readonly mapOptions: google.maps.MapOptions = {
+  center: { lat: 51.2194, lng: 4.4025 }, // Antwerp
+  zoom: 15,
+};
+```
+
+To change the default location, replace `lat` and `lng` with the coordinates of your city.
+You can find coordinates by searching your city on [Google Maps](https://maps.google.com) and copying them from the URL.
+
+### Address Search Restrictions
+All location inputs restrict autocomplete suggestions to Belgium via `componentRestrictions: { country: 'be' }`. To change the country, replace `'be'` with the desired [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (e.g. `'nl'` for Netherlands, `'de'` for Germany, `'ca'` for Canada) in all four Autocomplete instances:
+
+- `features/activity/pages/activity-create/activity-create.component.ts`
+- `features/activity/pages/activity-detail/activity-detail.component.ts`
+- `features/travel/pages/travel-plan-create/travel-plan-create.component.ts`
+- `features/travel/pages/travel-plan-detail/travel-plan-detail.component.ts`
+
+---
+
 ## Notes
 
 - Run `npm run format` and `npm run lint` before every commit.

@@ -13,12 +13,15 @@ export interface TravelPlanMember {
   userName: string;
   joinedAt: string;
   status: MembershipStatus;
+  profilePictureUrl?: string;
 }
 
 export interface TravelPlan {
   id: number;
   activityId: number;
+  activityName: string | null;
   createdByName: string;
+  creatorPictureUrl?: string;
   transportMode: TransportMode;
   departureLocation: string;
   departureLat: number | null;

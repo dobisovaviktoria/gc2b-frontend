@@ -33,7 +33,6 @@ interface TransportTab {
 
 @Component({
   selector: 'app-activity-detail',
-  standalone: true,
   imports: [
     NgIcon,
     HeaderComponent,
@@ -50,7 +49,7 @@ interface TransportTab {
 export class ActivityDetailComponent implements OnDestroy {
   private readonly activityService = inject(ActivityService);
   private readonly travelPlanService = inject(TravelPlanService);
-  private readonly userService = inject(UserService);
+  readonly userService = inject(UserService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   private readonly zone = inject(NgZone);
@@ -90,14 +89,21 @@ export class ActivityDetailComponent implements OnDestroy {
     { mode: 'WALK', label: 'WALKING', icon: 'tablerWalk' },
   ];
 
-  readonly filteredPlans = computed(() =>
-    this.plans().filter((p) => p.transportMode === this.selectedMode() && p.status === 'OPEN'),
-  );
+  readonly isCompleted = computed(() => this.activity()?.status === 'COMPLETED');
+  readonly isApproved = computed(() => this.activity()?.status === 'APPROVED');
+  readonly isReactivating = signal(false);
+
+  readonly filteredPlans = computed(() => {
+    const plans = this.plans().filter((p) => p.transportMode === this.selectedMode());
+    return this.isCompleted() ? plans : plans.filter((p) => p.status === 'OPEN');
+  });
 
   readonly editForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(2)]],
     description: [''],
     location: [''],
+    startDateTime: ['', Validators.required],
+    endDateTime: ['', Validators.required],
   });
 
   get activityIdNumber(): number {
@@ -120,6 +126,7 @@ export class ActivityDetailComponent implements OnDestroy {
     this.destroyAutocomplete();
     this.autocomplete = new google.maps.places.Autocomplete(this.locationInputRef.nativeElement, {
       fields: ['formatted_address', 'geometry'],
+      componentRestrictions: { country: 'be' },
     });
     this.autocomplete.addListener('place_changed', () => {
       const place = this.autocomplete!.getPlace();
@@ -159,15 +166,76 @@ export class ActivityDetailComponent implements OnDestroy {
       });
   }
 
+  onReactivate(): void {
+    const a = this.activity();
+    if (!a) return;
+    this.locationLat = a.locationLat;
+    this.locationLng = a.locationLng;
+    const toLocal = (dt: string) =>
+      new Date(new Date(dt).getTime() - new Date(dt).getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+    this.editForm.patchValue({
+      title: a.title,
+      description: a.description ?? '',
+      location: a.location ?? '',
+      startDateTime: toLocal(a.startDateTime),
+      endDateTime: toLocal(a.endDateTime),
+    });
+    this.showOptionsMenu.set(false);
+    this.isReactivating.set(true);
+    setTimeout(() => this.initAutocomplete());
+  }
+
+  onSaveReactivate(): void {
+    if (this.editForm.invalid || this.actionLoading()) return;
+    const { title, description, location, startDateTime, endDateTime } = this.editForm.getRawValue();
+    this.actionLoading.set(true);
+    this.error.set(null);
+    this.activityService
+      .reactivate(Number(this.id()), {
+        title,
+        description: description.trim() || null,
+        location: location.trim() || null,
+        locationLat: this.locationLat,
+        locationLng: this.locationLng,
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+      })
+      .subscribe({
+        next: (updated) => {
+          this.activity.set(updated);
+          this.actionLoading.set(false);
+          this.isReactivating.set(false);
+        },
+        error: () => {
+          this.error.set('Could not reactivate. Please try again.');
+          this.actionLoading.set(false);
+        },
+      });
+  }
+
+  onCancelReactivate(): void {
+    this.destroyAutocomplete();
+    this.isReactivating.set(false);
+    this.error.set(null);
+  }
+
   onEdit(): void {
     const a = this.activity();
     if (!a) return;
     this.locationLat = a.locationLat;
     this.locationLng = a.locationLng;
+    const toLocal = (dt: string) =>
+      new Date(new Date(dt).getTime() - new Date(dt).getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
     this.editForm.patchValue({
       title: a.title,
       description: a.description ?? '',
       location: a.location ?? '',
+      startDateTime: toLocal(a.startDateTime),
+      endDateTime: toLocal(a.endDateTime),
     });
     this.showOptionsMenu.set(false);
     this.isEditing.set(true);
@@ -176,7 +244,7 @@ export class ActivityDetailComponent implements OnDestroy {
 
   onSave(): void {
     if (this.editForm.invalid || this.actionLoading()) return;
-    const { title, description, location } = this.editForm.getRawValue();
+    const { title, description, location, startDateTime, endDateTime } = this.editForm.getRawValue();
     this.actionLoading.set(true);
     this.error.set(null);
     this.activityService
@@ -186,6 +254,8 @@ export class ActivityDetailComponent implements OnDestroy {
         location: location.trim() || null,
         locationLat: this.locationLat,
         locationLng: this.locationLng,
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
       })
       .subscribe({
         next: (updated) => {

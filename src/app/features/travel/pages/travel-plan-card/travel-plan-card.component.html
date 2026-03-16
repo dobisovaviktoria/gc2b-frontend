@@ -27,9 +27,17 @@
 
   <div class="flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-        <ng-icon name="tablerUser" size="14" class="text-white/80" />
-      </div>
+      @if (plan().creatorPictureUrl) {
+        <img
+          [src]="plan().creatorPictureUrl"
+          [alt]="plan().createdByName"
+          class="w-6 h-6 rounded-full object-cover ring-1 ring-bcit-navy"
+        />
+      } @else {
+        <div class="w-6 h-6 rounded-full bg-white/20 ring-1 ring-bcit-navy flex items-center justify-center text-[9px] font-bold">
+          {{ plan().createdByName.charAt(0) }}
+        </div>
+      }
       <span class="text-xs text-white/60">{{ plan().createdByName }}</span>
     </div>
 

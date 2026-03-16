@@ -2,143 +2,218 @@
   <app-header></app-header>
 
   <main class="content-wrapper py-5 flex-1">
-    <h1 class="text-2xl font-bold text-bcit-navy mb-4 text-center">All Activities</h1>
+    <h1 class="text-2xl font-bold text-bcit-navy mb-1 text-center">All Activities</h1>
+    <p class="text-sm text-gray-400 text-center mb-4">Every event is better with company.</p>
 
     @if (error()) {
       <p class="text-center text-sm text-red-500 mb-4">{{ error() }}</p>
     }
 
-    <!-- Filter toggle button -->
-    <div class="flex items-center justify-between mb-3">
-      <button
-        type="button"
-        class="flex items-center gap-2 px-4 py-2 rounded-full border transition-all text-sm font-medium"
-        [class.bg-bcit-navy]="showFilters()"
-        [class.text-white]="showFilters()"
-        [class.border-bcit-navy]="showFilters()"
-        [class.bg-white]="!showFilters()"
-        [class.text-gray-700]="!showFilters()"
-        [class.border-gray-200]="!showFilters()"
-        (click)="showFilters.set(!showFilters())"
-      >
-        <ng-icon name="tablerAdjustments" size="16" />
-        Filter by
-        @if (activeFilterCount() > 0) {
-          <span class="ml-1 bg-yellow-300 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-            {{ activeFilterCount() }}
-          </span>
-        }
-      </button>
-
-      @if (activeFilterCount() > 0) {
+    <!-- List / Map toggle -->
+    <div class="flex items-center justify-center mb-4">
+      <div class="flex bg-gray-100 rounded-full p-1 gap-1">
         <button
           type="button"
-          class="text-xs text-gray-400 hover:text-gray-600 transition-colors"
-          (click)="clearFilters()"
+          class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all"
+          [class.bg-white]="viewMode() === 'LIST'"
+          [class.shadow-sm]="viewMode() === 'LIST'"
+          [class.text-bcit-navy]="viewMode() === 'LIST'"
+          [class.text-gray-400]="viewMode() !== 'LIST'"
+          (click)="viewMode.set('LIST')"
         >
-          Clear all
+          <ng-icon name="tablerList" size="15"/>
+          List
         </button>
-      }
+        <button
+          type="button"
+          class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all"
+          [class.bg-white]="viewMode() === 'MAP'"
+          [class.shadow-sm]="viewMode() === 'MAP'"
+          [class.text-bcit-navy]="viewMode() === 'MAP'"
+          [class.text-gray-400]="viewMode() !== 'MAP'"
+          (click)="viewMode.set('MAP')"
+        >
+          <ng-icon name="tablerMap" size="15"/>
+          Map
+        </button>
+      </div>
     </div>
 
-    <!-- Filter panel -->
-    @if (showFilters()) {
-      <div class="bg-white border border-gray-200 rounded-2xl p-4 mb-5 space-y-4 shadow-sm">
+    <!-- List view -->
+    @if (viewMode() === 'LIST') {
+      <div class="flex items-center justify-between mb-3">
+        <button
+          type="button"
+          class="flex items-center gap-2 px-4 py-2 rounded-full border transition-all text-sm font-medium"
+          [class.bg-bcit-navy]="showFilters()"
+          [class.text-white]="showFilters()"
+          [class.border-bcit-navy]="showFilters()"
+          [class.bg-white]="!showFilters()"
+          [class.text-gray-700]="!showFilters()"
+          [class.border-gray-200]="!showFilters()"
+          (click)="showFilters.set(!showFilters())"
+        >
+          <ng-icon name="tablerAdjustments" size="16"/>
+          Filter by
+          @if (activeFilterCount() > 0) {
+            <span
+              class="ml-1 bg-yellow-300 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+              {{ activeFilterCount() }}
+            </span>
+          }
+        </button>
+        @if (activeFilterCount() > 0) {
+          <button type="button" class="text-xs text-gray-400 hover:text-gray-600 transition-colors"
+                  (click)="clearFilters()">
+            Clear all
+          </button>
+        }
+      </div>
 
-        <!-- Filter by activity type -->
-        <div>
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by activity type</p>
-          <div class="flex flex-wrap gap-2">
-            @for (chip of typeChips; track chip.value) {
-              <button
-                type="button"
-                class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
-                [class.bg-bcit-navy]="typeFilter() === chip.value"
-                [class.text-white]="typeFilter() === chip.value"
-                [class.border-bcit-navy]="typeFilter() === chip.value"
-                [class.bg-gray-50]="typeFilter() !== chip.value"
-                [class.text-gray-600]="typeFilter() !== chip.value"
-                [class.border-gray-200]="typeFilter() !== chip.value"
-                (click)="typeFilter.set(chip.value)"
-              >
-                {{ chip.label }}
-              </button>
-            }
+      <!-- Filter panel -->
+      @if (showFilters()) {
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 mb-5 space-y-4 shadow-sm">
+
+          <!-- Filter by activity type -->
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by activity type</p>
+            <div class="flex flex-wrap gap-2">
+              @for (chip of typeChips; track chip.value) {
+                <button
+                  type="button"
+                  class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
+                  [class.bg-bcit-navy]="typeFilter() === chip.value"
+                  [class.text-white]="typeFilter() === chip.value"
+                  [class.border-bcit-navy]="typeFilter() === chip.value"
+                  [class.bg-gray-50]="typeFilter() !== chip.value"
+                  [class.text-gray-600]="typeFilter() !== chip.value"
+                  [class.border-gray-200]="typeFilter() !== chip.value"
+                  (click)="typeFilter.set(chip.value)"
+                >
+                  {{ chip.label }}
+                </button>
+              }
+            </div>
           </div>
-        </div>
 
-        <div class="border-t border-gray-100"></div>
+          <div class="border-t border-gray-100"></div>
 
-        <!-- Filter by time -->
-        <div>
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by time</p>
-          <div class="flex flex-wrap gap-2">
-            @for (chip of dateChips; track chip.value) {
-              <button
-                type="button"
-                class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
-                [class.bg-bcit-navy]="dateFilter() === chip.value"
-                [class.text-white]="dateFilter() === chip.value"
-                [class.border-bcit-navy]="dateFilter() === chip.value"
-                [class.bg-gray-50]="dateFilter() !== chip.value"
-                [class.text-gray-600]="dateFilter() !== chip.value"
-                [class.border-gray-200]="dateFilter() !== chip.value"
-                (click)="dateFilter.set(chip.value)"
-              >
-                {{ chip.label }}
-              </button>
-            }
+          <!-- Filter by time -->
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by time</p>
+            <div class="flex flex-wrap gap-2">
+              @for (chip of dateChips; track chip.value) {
+                <button
+                  type="button"
+                  class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
+                  [class.bg-bcit-navy]="dateFilter() === chip.value"
+                  [class.text-white]="dateFilter() === chip.value"
+                  [class.border-bcit-navy]="dateFilter() === chip.value"
+                  [class.bg-gray-50]="dateFilter() !== chip.value"
+                  [class.text-gray-600]="dateFilter() !== chip.value"
+                  [class.border-gray-200]="dateFilter() !== chip.value"
+                  (click)="dateFilter.set(chip.value)"
+                >
+                  {{ chip.label }}
+                </button>
+              }
+            </div>
           </div>
-        </div>
 
-        <div class="border-t border-gray-100"></div>
+          <div class="border-t border-gray-100"></div>
 
-        <!-- Sort by -->
-        <div>
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Sort by</p>
-          <div class="flex flex-wrap gap-2">
-            @for (chip of sortChips; track chip.value) {
-              <button
-                type="button"
-                class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
-                [class.bg-bcit-navy]="sortOrder() === chip.value"
-                [class.text-white]="sortOrder() === chip.value"
-                [class.border-bcit-navy]="sortOrder() === chip.value"
-                [class.bg-gray-50]="sortOrder() !== chip.value"
-                [class.text-gray-600]="sortOrder() !== chip.value"
-                [class.border-gray-200]="sortOrder() !== chip.value"
-                (click)="sortOrder.set(chip.value)"
-              >
-                {{ chip.label }}
-              </button>
-            }
+          <!-- Sort by -->
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Sort by</p>
+            <div class="flex flex-wrap gap-2">
+              @for (chip of sortChips; track chip.value) {
+                <button
+                  type="button"
+                  class="px-3 py-1.5 rounded-full text-sm font-medium border transition-all"
+                  [class.bg-bcit-navy]="sortOrder() === chip.value"
+                  [class.text-white]="sortOrder() === chip.value"
+                  [class.border-bcit-navy]="sortOrder() === chip.value"
+                  [class.bg-gray-50]="sortOrder() !== chip.value"
+                  [class.text-gray-600]="sortOrder() !== chip.value"
+                  [class.border-gray-200]="sortOrder() !== chip.value"
+                  (click)="sortOrder.set(chip.value)"
+                >
+                  {{ chip.label }}
+                </button>
+              }
+            </div>
           </div>
-        </div>
 
+        </div>
+      }
+
+      <!-- Activity list -->
+      <div class="flex flex-col gap-3">
+        @for (activity of filteredActivities(); track activity.id) {
+          <a
+            [routerLink]="['/activity', activity.id]"
+            class="flex bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-200"
+          >
+            <!-- Activity type icon -->
+            <div class="w-28 shrink-0 flex items-center justify-center rounded-none"
+                 [class]="activityTypeBg(activity.activityType)">
+              <ng-icon [name]="activityTypeIcon(activity.activityType)" size="32" class="text-white/90"/>
+            </div>
+
+            <!-- Info -->
+            <div class="flex flex-col justify-center gap-1 px-4 py-3 flex-1 min-w-0">
+              <span class="text-xs font-semibold text-bcit-navy/60 uppercase tracking-wide">
+                {{ activity.activityType | activityTypeLabel }}
+              </span>
+              <p class="text-sm font-bold text-gray-800 leading-tight truncate">{{ activity.title }}</p>
+              <div class="flex items-center gap-1 text-xs text-gray-400">
+                <ng-icon name="tablerClock" size="13" class="shrink-0"/>
+                <span>{{ activity.startDateTime | date: 'EEE, MMM d · HH:mm' }}</span>
+              </div>
+              @if (activity.location) {
+                <div class="flex items-center gap-1 text-xs text-gray-400">
+                  <ng-icon name="tablerMapPin" size="13" class="shrink-0"/>
+                  <span class="truncate">{{ activity.location }}</span>
+                </div>
+              }
+            </div>
+          </a>
+        }
+
+        @if (filteredActivities().length === 0) {
+          <p class="text-center text-sm text-gray-400 py-8">No activities match your filters.</p>
+        }
       </div>
     }
 
-    <!-- Activity grid -->
-    <div class="flex flex-wrap justify-center gap-3 md:gap-4">
-      @for (activity of filteredActivities(); track activity.id) {
-        <a
-          [routerLink]="['/activity', activity.id]"
-          class="w-24 sm:w-28 md:w-32 flex flex-col items-center gap-2 hover:opacity-80 hover:scale-105 transition-all duration-200"
-          [attr.aria-label]="activity.title"
-        >
-          <div class="navy-card w-full aspect-square flex items-center justify-center">
-            <ng-icon name="tablerPhoto" size="40" class="text-white/60" />
-          </div>
-          <span class="text-xs font-medium text-center leading-tight">
-            {{ activity.title }}
-          </span>
-        </a>
+    <!-- Map view -->
+    @if (viewMode() === 'MAP') {
+      <div class="rounded-2xl overflow-hidden" style="height: 65vh">
+        <google-map width="100%" height="100%" [options]="mapOptions">
+          @for (activity of mapActivities(); track activity.id) {
+            <map-marker
+              #marker="mapMarker"
+              [position]="{ lat: activity.locationLat!, lng: activity.locationLng! }"
+              (mapClick)="openInfoWindow(marker, activity)"
+            />
+          }
+          <map-info-window>
+            @if (selectedActivity(); as a) {
+              <div class="p-1 max-w-[200px]">
+                <p class="font-bold text-sm text-gray-800 mb-0.5">{{ a.title }}</p>
+                <p class="text-xs text-gray-500 mb-1">{{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }}</p>
+                <a [routerLink]="['/activity', a.id]" class="text-xs font-semibold text-bcit-navy underline">
+                  View details →
+                </a>
+              </div>
+            }
+          </map-info-window>
+        </google-map>
+      </div>
+      @if (mapActivities().length === 0) {
+        <p class="text-center text-sm text-gray-400 py-4">No activities with locations to show on map.</p>
       }
-
-      @if (filteredActivities().length === 0) {
-        <p class="text-center text-sm text-gray-400 py-8 w-full">No activities match your filters.</p>
-      }
-    </div>
+    }
 
     <div class="flex flex-col items-center gap-1 mt-6">
       <p class="text-xs text-gray-400">Nothing catching your eye?</p>

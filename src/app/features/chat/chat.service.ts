@@ -49,7 +49,13 @@ export class ChatService {
     );
   }
 
-  connect(chatId: number, onMessage: (msg: ChatMessageResponse) => void): void {
+  getChatById(chatId: number): Observable<ChatResponse> {
+    return this.http.get<ChatResponse>(`${environment.apiUrl}/api/chats/${chatId}`, {
+      withCredentials: true,
+    });
+  }
+
+  connect(chatId: number, onMessage: (msg: ChatMessageResponse) => void, onError?: (err: string) => void): void {
     this.stompClient = new Client({
       webSocketFactory: () => new SockJS(`${environment.apiUrl}/ws`),
       onConnect: () => {
@@ -61,6 +67,11 @@ export class ChatService {
             console.error('Failed to parse incoming message:', frame.body);
           }
         });
+        if (onError) {
+          this.stompClient!.subscribe('/user/queue/errors', (frame: IMessage) => {
+            onError(frame.body);
+          });
+        }
       },
     });
     this.stompClient.activate();

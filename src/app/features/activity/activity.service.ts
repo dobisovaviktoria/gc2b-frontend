@@ -29,6 +29,8 @@ export interface UpdateActivityRequest {
   location: string | null;
   locationLat: number | null;
   locationLng: number | null;
+  startDateTime: string;
+  endDateTime: string;
 }
 
 export interface CreateActivityRequest {
@@ -73,6 +75,18 @@ export class ActivityService {
 
   update(id: number, request: UpdateActivityRequest): Observable<Activity> {
     return this.http.put<Activity>(`${environment.apiUrl}/api/activities/${id}`, request, {
+      withCredentials: true,
+    });
+  }
+
+  reactivate(id: number, request: UpdateActivityRequest): Observable<Activity> {
+    return this.http.post<Activity>(`${environment.apiUrl}/api/activities/${id}/reactivate`, request, {
+      withCredentials: true,
+    });
+  }
+
+  getMyParticipated(): Observable<Activity[]> {
+    return this.http.get<Activity[]>(`${environment.apiUrl}/api/activities/my-participated`, {
       withCredentials: true,
     });
   }

@@ -7,7 +7,6 @@ import { ChatService, ChatResponse } from '../../chat.service';
 
 @Component({
   selector: 'app-chat-list',
-  standalone: true,
   imports: [RouterLink, NgIcon, HeaderComponent, FooterComponent],
   templateUrl: './chat-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

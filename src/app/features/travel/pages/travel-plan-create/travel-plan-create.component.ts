@@ -3,13 +3,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   NgZone,
   OnDestroy,
-  Output,
   ViewChild,
   inject,
   input,
+  output,
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -27,7 +26,6 @@ interface TransportOption {
 
 @Component({
   selector: 'app-travel-plan-create',
-  standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './travel-plan-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,9 +42,11 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private departureLng: number | null = null;
 
   readonly activityId = input.required<number>();
+  readonly activityStartDateTime = input.required<string>();
+  readonly activityEndDateTime = input.required<string>();
 
-  @Output() readonly created = new EventEmitter<TravelPlan>();
-  @Output() readonly cancelled = new EventEmitter<void>();
+  readonly created = output<TravelPlan>();
+  readonly cancelled = output<void>();
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
@@ -85,7 +85,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
 
     this.autocomplete = new google.maps.places.Autocomplete(
       this.departureLocationRef.nativeElement,
-      { fields: ['formatted_address', 'geometry'] },
+      { fields: ['formatted_address', 'geometry'], componentRestrictions: { country: 'be' } },
     );
 
     this.autocomplete.addListener('place_changed', () => {
@@ -115,6 +115,16 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
 
     if (new Date(departureTime) <= new Date()) {
       this.error.set('Departure time must be in the future.');
+      return;
+    }
+
+    if (new Date(this.activityEndDateTime()) <= new Date()) {
+      this.error.set('This activity has already ended.');
+      return;
+    }
+
+    if (new Date(departureTime) > new Date(this.activityStartDateTime())) {
+      this.error.set('Departure time must be before the activity start time.');
       return;
     }
 
