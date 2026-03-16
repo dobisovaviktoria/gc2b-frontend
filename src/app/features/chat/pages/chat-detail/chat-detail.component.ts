@@ -12,7 +12,6 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { ChatMessageResponse, ChatService } from '../../chat.service';
@@ -20,8 +19,7 @@ import { UserService } from '../../../../core/user.service';
 
 @Component({
   selector: 'app-chat-detail',
-  standalone: true,
-  imports: [NgClass, NgIcon, HeaderComponent],
+  imports: [NgIcon, HeaderComponent],
   templateUrl: './chat-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -246,7 +246,7 @@
                       [routerLink]="['/activity', activity.id]"
                       class="flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow"
                     >
-                      <div class="w-14 h-14 flex items-center justify-center shrink-0" [ngClass]="activityTypeBg(activity.activityType)">
+                      <div class="w-14 h-14 flex items-center justify-center shrink-0" [class]="activityTypeBg(activity.activityType)">
                         <ng-icon [name]="activityTypeIcon(activity.activityType)" size="22" class="text-white" />
                       </div>
                       <div class="flex-1 min-w-0 py-3 pr-3">
@@ -298,7 +298,7 @@
                     } @else {
                       <div class="flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <a [routerLink]="['/activity', activity.id]" class="flex items-center gap-3 flex-1 min-w-0 hover:bg-gray-50 transition-colors">
-                          <div class="w-14 h-14 flex items-center justify-center shrink-0 opacity-50" [ngClass]="activityTypeBg(activity.activityType)">
+                          <div class="w-14 h-14 flex items-center justify-center shrink-0 opacity-50" [class]="activityTypeBg(activity.activityType)">
                             <ng-icon [name]="activityTypeIcon(activity.activityType)" size="22" class="text-white" />
                           </div>
                           <div class="flex-1 min-w-0 py-3">

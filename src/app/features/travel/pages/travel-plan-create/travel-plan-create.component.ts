@@ -3,13 +3,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   NgZone,
   OnDestroy,
-  Output,
   ViewChild,
   inject,
   input,
+  output,
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -27,7 +26,6 @@ interface TransportOption {
 
 @Component({
   selector: 'app-travel-plan-create',
-  standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './travel-plan-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,8 +45,8 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   readonly activityStartDateTime = input.required<string>();
   readonly activityEndDateTime = input.required<string>();
 
-  @Output() readonly created = new EventEmitter<TravelPlan>();
-  @Output() readonly cancelled = new EventEmitter<void>();
+  readonly created = output<TravelPlan>();
+  readonly cancelled = output<void>();
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);

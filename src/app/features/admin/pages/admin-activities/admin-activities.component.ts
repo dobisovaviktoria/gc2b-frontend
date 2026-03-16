@@ -30,7 +30,6 @@ interface DisplayActivity {
 
 @Component({
   selector: 'app-admin-activities',
-  standalone: true,
   imports: [FooterComponent, HeaderComponent, NgIcon, RouterLink],
   templateUrl: './admin-activities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

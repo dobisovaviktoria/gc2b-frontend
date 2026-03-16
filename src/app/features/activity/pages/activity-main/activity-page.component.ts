@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
 import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
@@ -13,7 +13,7 @@ type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, DatePipe, NgClass, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
+  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

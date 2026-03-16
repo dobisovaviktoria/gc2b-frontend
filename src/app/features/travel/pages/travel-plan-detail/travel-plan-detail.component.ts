@@ -30,7 +30,6 @@ import { ChatService } from '../../../chat/chat.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
-  standalone: true,
   imports: [
     NgIcon,
     RouterLink,

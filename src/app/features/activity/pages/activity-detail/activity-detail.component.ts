@@ -33,7 +33,6 @@ interface TransportTab {
 
 @Component({
   selector: 'app-activity-detail',
-  standalone: true,
   imports: [
     NgIcon,
     HeaderComponent,

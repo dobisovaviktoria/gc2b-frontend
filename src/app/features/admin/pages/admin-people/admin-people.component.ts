@@ -26,7 +26,6 @@ interface AdminUser {
 
 @Component({
   selector: 'app-admin-people',
-  standalone: true,
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FooterComponent, HeaderComponent, RouterLink],

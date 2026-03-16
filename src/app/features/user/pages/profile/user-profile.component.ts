@@ -2,10 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   OnInit,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
@@ -16,7 +18,7 @@ import { finalize, switchMap } from 'rxjs';
 import { UserService } from '../../../../core/user.service';
 import { Activity, ActivityService, UpdateActivityRequest } from '../../../activity/activity.service';
 import { NgIcon } from '@ng-icons/core';
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe } from '@angular/common';
 
 export interface UserProfile {
   id: number;
@@ -35,8 +37,7 @@ export interface UserProfile {
 
 @Component({
   selector: 'app-user-profile',
-  standalone: true,
-  imports: [HeaderComponent, FooterComponent, ReactiveFormsModule, RouterLink, NgIcon, DatePipe, NgClass],
+  imports: [HeaderComponent, FooterComponent, ReactiveFormsModule, RouterLink, NgIcon, DatePipe],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -46,6 +47,7 @@ export class UserProfileComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
   private readonly activityService = inject(ActivityService);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly apiUrl = environment.apiUrl;
 
   readonly profile = signal<UserProfile | null>(null);
@@ -82,6 +84,22 @@ export class UserProfileComponent implements OnInit {
     return Math.round((filled / fields.length) * 100);
   });
 
+  private readonly activityTypeIconMap: Record<string, string> = {
+    CLASS: 'tablerSchool',
+    STUDY_GROUP: 'tablerUsers',
+    EVENT: 'tablerConfetti',
+    SPORT: 'tablerRun',
+    OTHER: 'tablerSparkles',
+  };
+
+  private readonly activityTypeBgMap: Record<string, string> = {
+    CLASS: 'bg-blue-500',
+    STUDY_GROUP: 'bg-purple-500',
+    EVENT: 'bg-amber-500',
+    SPORT: 'bg-green-500',
+    OTHER: 'bg-slate-500',
+  };
+
   readonly reactivateForm: FormGroup = this.fb.group({
     title: [''],
     description: [''],
@@ -90,7 +108,7 @@ export class UserProfileComponent implements OnInit {
     endDateTime: [''],
   });
 
-  profileForm: FormGroup = this.fb.group({
+  readonly profileForm: FormGroup = this.fb.group({
     firstName: [''],
     lastName: [''],
     phoneNumber: [''],
@@ -113,6 +131,7 @@ export class UserProfileComponent implements OnInit {
           this.previewUrl.set(null);
           return this.loadProfile(routeId);
         }),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         next: (data) => {
@@ -283,24 +302,10 @@ export class UserProfileComponent implements OnInit {
   }
 
   activityTypeIcon(type: string): string {
-    const map: Record<string, string> = {
-      CLASS: 'tablerSchool',
-      STUDY_GROUP: 'tablerUsers',
-      EVENT: 'tablerConfetti',
-      SPORT: 'tablerRun',
-      OTHER: 'tablerSparkles',
-    };
-    return map[type] ?? 'tablerCalendarEvent';
+    return this.activityTypeIconMap[type] ?? 'tablerCalendarEvent';
   }
 
   activityTypeBg(type: string): string {
-    const map: Record<string, string> = {
-      CLASS: 'bg-blue-500',
-      STUDY_GROUP: 'bg-purple-500',
-      EVENT: 'bg-amber-500',
-      SPORT: 'bg-green-500',
-      OTHER: 'bg-slate-500',
-    };
-    return map[type] ?? 'bg-bcit-navy/30';
+    return this.activityTypeBgMap[type] ?? 'bg-bcit-navy/30';
   }
 }

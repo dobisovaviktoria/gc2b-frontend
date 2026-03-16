@@ -20,7 +20,6 @@ import { ActivityService, ActivityType } from '../../activity.service';
   imports: [ReactiveFormsModule, HeaderComponent, FooterComponent],
   templateUrl: './activity-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
 export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   private readonly activityService = inject(ActivityService);
