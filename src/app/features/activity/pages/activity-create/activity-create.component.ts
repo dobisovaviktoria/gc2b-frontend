@@ -106,8 +106,8 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
         location: location || null,
         locationLat: this.locationLat(),
         locationLng: this.locationLng(),
-        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
-        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19) + 'Z',
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19) + 'Z',
       })
       .subscribe({
         next: (activity) => {

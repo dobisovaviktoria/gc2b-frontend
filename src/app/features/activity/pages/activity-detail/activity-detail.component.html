@@ -100,6 +100,9 @@
               <label class="text-xs font-medium text-gray-500">End date & time</label>
               <input type="datetime-local" formControlName="endDateTime"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              @if (editForm.hasError('endBeforeStart') && editForm.controls.endDateTime.dirty) {
+                <p class="text-red-500 text-xs mt-1">End date must be after start date.</p>
+              }
             </div>
             <div class="space-y-1">
               <label class="text-xs font-medium text-gray-500">Description (optional)</label>

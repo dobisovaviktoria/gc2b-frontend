@@ -327,7 +327,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       departureLocation,
       departureLat: this.editLat,
       departureLng: this.editLng,
-      departureTime: new Date(departureTime).toISOString().slice(0, 19),
+      departureTime: new Date(departureTime).toISOString().slice(0, 19) + 'Z',
       maxGroupSize,
       notes: notes.trim() || null,
     };

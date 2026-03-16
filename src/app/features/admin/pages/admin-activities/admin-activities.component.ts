@@ -77,7 +77,7 @@ export class AdminActivitiesComponent implements OnInit {
   }
 
   private formatTime(start: string, end: string): string {
-    const fmt = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
     return `${fmt(new Date(start))} – ${fmt(new Date(end))}`;
   }
 
