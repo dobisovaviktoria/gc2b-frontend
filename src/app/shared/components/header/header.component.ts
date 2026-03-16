@@ -11,6 +11,7 @@ import { HttpClient } from '@angular/common/http';
   imports: [RouterLink, NgIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
+  standalone: true
 })
 export class HeaderComponent {
   readonly showBack = input(false);

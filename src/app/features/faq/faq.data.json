@@ -1,0 +1,135 @@
+[
+  {
+    "title": "Getting started",
+    "questions": [
+      {
+        "question": "What is GC²B?",
+        "answer": "GC²B (Global Campus Commute Buddy) is a web application designed for BCIT students to coordinate shared transportation when attending campus activities. The platform helps students travel together using sustainable and safe options such as walking, cycling, public transportation, and carpooling."
+      },
+      {
+        "question": "What is the goal of GC²B?",
+        "answer": "The goal is to enable students to safely coordinate shared transportation to campus activities. Key objectives include promoting sustainable commuting, improving student safety, and encouraging collaborative travel planning."
+      },
+      {
+        "question": "How do I register?",
+        "answer": "Go to the login page and click Sign in with Microsoft. Then fill out the personal details form including your first name, last name, phone number, institution, major, and year of study. Submit the form and wait for admin approval."
+      },
+      {
+        "question": "How long does approval take?",
+        "answer": "Online registrations are typically approved within one week, and at most two weeks. If you register in person at the admin office, your account is activated immediately after staff enter your data — manual data entry is processed every two weeks."
+      },
+      {
+        "question": "What happens after I register?",
+        "answer": "The admin team receives your request and reviews your information. If requirements are met, your account is approved. Once approved, you can log in and access the full application."
+      },
+      {
+        "question": "Can I register in person?",
+        "answer": "Yes. You can visit the admin office and fill out the personal details form in person. Admin staff will directly add your data to the system database and you can log in without waiting for approval."
+      }
+    ]
+  },
+  {
+    "title": "Activities",
+    "questions": [
+      {
+        "question": "How do I create an activity?",
+        "answer": "Go to the All Activities page and click the Create button. Fill in the required activity information and submit it for review. The activity will only be visible to other users after admin approval."
+      },
+      {
+        "question": "How does activity approval work?",
+        "answer": "After a student creates an activity, it is submitted for admin review. The admin will either approve it, reject it, or request more information. Only approved activities are visible to all users on the platform."
+      },
+      {
+        "question": "Can I edit or delete my activity?",
+        "answer": "Yes — you can edit or delete your activity before it is approved. Once approved, other users can start joining travel plans for it."
+      },
+      {
+        "question": "What happens after my activity is approved?",
+        "answer": "Once approved, other users can start creating and joining travel plans for that activity. The activity creator is automatically included in the travel plan."
+      }
+    ]
+  },
+  {
+    "title": "Travel plans",
+    "questions": [
+      {
+        "question": "How do I create a travel plan?",
+        "answer": "On an approved activity, click the + (plus) button. Fill in the travel plan details and submit. Other users who want to travel the same way can then join your plan."
+      },
+      {
+        "question": "What transport options are available?",
+        "isList": true,
+        "answer": "",
+        "items": ["Walking", "Bicycle", "Car (carpooling)", "Bus", "Train", "Tram", "Other — propose your own method"]
+      },
+      {
+        "question": "How does carpooling work?",
+        "answer": "If the travel plan involves a car, it may be organized as carpooling. The travel cost should be shared among all participants. Users are advised to pay once they reach the destination."
+      }
+    ]
+  },
+  {
+    "title": "Payments & reporting",
+    "questions": [
+      {
+        "question": "How does carpooling payment work?",
+        "answer": "Travel costs are shared among participants. Payment is expected within 2 days of reaching the destination. It is advised to pay right after arriving to avoid misunderstandings. GC²B does not handle money directly — the platform operates on mutual trust and respect between students."
+      },
+      {
+        "question": "What if someone doesn't pay?",
+        "answer": "The person owed money may report the user. To report unpaid travel costs, send an email including proof of the agreement, the student's name, and their email address."
+      },
+      {
+        "question": "What happens after a report is verified?",
+        "answer": "If a report is verified, the reported user's account may be banned and they may be added to the application blacklist. GC²B does not take responsibility for money transactions."
+      }
+    ]
+  },
+  {
+    "title": "Chat & history",
+    "questions": [
+      {
+        "question": "How does the chat system work?",
+        "answer": "Users who join the same travel plan can communicate through the built-in chat system. Chat messages are automatically deleted 30 days after the event ends."
+      },
+      {
+        "question": "Can I view past events?",
+        "answer": "Yes. Event and travel plan data are stored in the system. You can view past events and see your full event participation history."
+      }
+    ]
+  },
+  {
+    "title": "Account & profile",
+    "questions": [
+      {
+        "question": "How do I update my profile?",
+        "answer": "Click the hamburger menu in the top-right corner, select Profile, then click Edit. Make the necessary changes and click Save."
+      },
+      {
+        "question": "Who are the admins?",
+        "answer": "Admins are specific personnel with platform management responsibilities — not automatically assigned to students or teachers. Admins can review registrations, approve or reject activities, and manage platform content."
+      },
+      {
+        "question": "What is a Super Admin?",
+        "answer": "Super admins have all admin privileges and can additionally assign admin roles through the Azure Portal. Admin roles are never assigned automatically."
+      },
+      {
+        "question": "Who can become an admin?",
+        "answer": "Only specific personnel with platform management responsibilities can be given the admin role. Students, teachers, and regular GC²B members are not eligible by default."
+      }
+    ]
+  },
+  {
+    "title": "About GC²B",
+    "questions": [
+      {
+        "question": "Who built GC²B?",
+        "answer": "GC²B was created by Cherry, Deren, and Viki. Instead of dividing the project into strict roles, the team collaborated on all aspects including design, implementation, and planning. Every member contributed equally."
+      },
+      {
+        "question": "Is GC²B still being developed?",
+        "answer": "Yes, GC²B is still evolving and there is plenty of room for improvement. The team welcomes feedback and suggestions from users to help make the platform better for everyone."
+      }
+    ]
+  }
+]
