@@ -347,3 +347,70 @@
     </div>
   </div>
 }
+@if (showCarbonModal() && carbonResult(); as carbon) {
+  <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <!-- Modal card -->
+    <div class="relative w-full max-w-[430px] bg-white rounded-2xl p-6 shadow-lg">
+
+      <!-- Close button (top-right) -->
+      <button
+        type="button"
+        class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+        aria-label="Close carbon modal"
+        (click)="closeCarbonModal()">
+        <ng-icon name="tablerX" size="20" />
+      </button>
+
+      <!-- Header (carbon-focused) -->
+      <div class="text-center mb-6">
+        <p class="text-2xl mb-1">
+           Your CO₂ footprint
+        </p>
+
+      </div>
+
+      <!-- Carbon card -->
+      <div class="rounded-2xl p-4 mb-0"
+           [class.bg-green-50]="carbon.isZero"
+           [class.border-green-200]="carbon.isZero"
+           [class.border]="carbon.isZero"
+           [class.bg-blue-50]="!carbon.isZero"
+           [class.border-blue-200]="!carbon.isZero"
+           [class.border]="!carbon.isZero">
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-gray-600">Your CO₂ footprint</span>
+          <span class="text-lg font-bold"
+                [class.text-green-700]="carbon.isZero"
+                [class.text-blue-700]="!carbon.isZero">
+            {{ carbon.isZero ? '0g' : carbon.gCO2 + 'g' }}
+          </span>
+        </div>
+
+        <!-- Message -->
+        <div class="flex items-center gap-2">
+
+          <!-- Message -->
+          <p class="text-sm font-medium"
+             [class.text-green-700]="carbon.isZero"
+             [class.text-blue-700]="carbon.savedVsCar > 0 && !carbon.isZero"
+             [class.text-gray-600]="!carbon.isZero && carbon.savedVsCar <= 0">
+
+            @if (carbon.isZero) {
+              Zero emissions! You chose a green way to travel.
+            } @else if (carbon.savedVsCar > 0) {
+              Great choice! You saved {{ carbon.savedVsCar }}g of CO₂ compared to driving.
+            } @else {
+              This trip produces {{ carbon.gCO2 }}g of CO₂ over {{ carbon.distanceKm.toFixed(1) }} km.
+            }
+
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+}
+
+
