@@ -29,6 +29,7 @@ interface TransportOption {
   imports: [ReactiveFormsModule],
   templateUrl: './travel-plan-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true
 })
 export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
