@@ -8,7 +8,7 @@
         @if (!isEditing() && !isReactivating()) {
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-              {{ a.activityType | activityTypeLabel }}
+              {{ a.activityType | activityTypeLabel:a.customType }}
             </span>
             @if (canEdit()) {
               <div class="relative shrink-0">

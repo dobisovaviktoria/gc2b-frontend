@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ActivityService, ActivityType } from '../../activity.service';
@@ -45,14 +45,29 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
     { value: 'OTHER', label: 'Other' },
   ];
 
-  readonly form = this.fb.nonNullable.group({
-    title: ['', Validators.required],
-    activityType: ['EVENT' as ActivityType, Validators.required],
-    description: [''],
-    location: [''],
-    startDateTime: ['', Validators.required],
-    endDateTime: ['', Validators.required],
-  });
+  readonly form = this.fb.nonNullable.group(
+    {
+      title: ['', Validators.required],
+      activityType: ['CLASS' as ActivityType, Validators.required],
+      customType: [''],
+      description: [''],
+      location: [''],
+      startDateTime: ['', Validators.required],
+      endDateTime: ['', Validators.required],
+    },
+    { validators: this.customTypeRequiredWhenOther },
+  );
+
+  private customTypeRequiredWhenOther(group: AbstractControl): ValidationErrors | null {
+    const type = group.get('activityType')?.value;
+    const custom = group.get('customType')?.value?.trim();
+    if (type === 'OTHER' && !custom) return { customTypeRequired: true };
+    return null;
+  }
+
+  get isOtherType(): boolean {
+    return this.form.controls.activityType.value === 'OTHER';
+  }
 
   ngAfterViewInit(): void {
     if (typeof google === 'undefined' || !google.maps?.places) return;
@@ -87,7 +102,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   onSubmit(): void {
     if (this.form.invalid || this.isSubmitting()) return;
 
-    const { title, activityType, description, location, startDateTime, endDateTime } =
+    const { title, activityType, customType, description, location, startDateTime, endDateTime } =
       this.form.getRawValue();
 
     if (new Date(endDateTime) <= new Date(startDateTime)) {
@@ -102,6 +117,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
       .create({
         title,
         activityType,
+        customType: activityType === 'OTHER' ? (customType.trim() || null) : null,
         description: description || null,
         location: location || null,
         locationLat: this.locationLat(),

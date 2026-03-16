@@ -10,7 +10,8 @@ const LABELS: Record<string, string> = {
 
 @Pipe({ name: 'activityTypeLabel' })
 export class ActivityTypeLabelPipe implements PipeTransform {
-  transform(value: string): string {
+  transform(value: string, customType?: string | null): string {
+    if (value === 'OTHER' && customType) return customType.charAt(0).toUpperCase() + customType.slice(1);
     return LABELS[value] ?? value;
   }
 }
