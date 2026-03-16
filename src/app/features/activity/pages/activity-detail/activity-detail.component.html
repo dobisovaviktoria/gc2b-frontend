@@ -64,8 +64,11 @@
             }
             <div class="flex items-center gap-2">
               <ng-icon name="tablerClock" size="16" class="shrink-0" />
-              {{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }}
-              ({{ durationLabel(a.startDateTime, a.endDateTime) }})
+              <span>
+                {{ a.startDateTime | date: 'EEE, MMM d' }} &middot;
+                {{ a.startDateTime | date: 'HH:mm' }} – {{ a.endDateTime | date: 'HH:mm' }}
+                <span class="text-gray-400">({{ durationLabel(a.startDateTime, a.endDateTime) }})</span>
+              </span>
             </div>
             <div class="flex items-center gap-2">
               <ng-icon name="tablerUser" size="16" class="shrink-0" />

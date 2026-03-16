@@ -111,6 +111,14 @@ export class ActivityPageComponent implements OnInit {
     return list;
   });
 
+  durationLabel(start: string, end: string): string {
+    const mins = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000);
+    if (mins < 60) return `${mins}min`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m > 0 ? `${h}h ${m}min` : `${h}h`;
+  }
+
   activityTypeIcon(type: ActivityType): string {
     const map: Record<ActivityType, string> = {
       CLASS: 'tablerBook',

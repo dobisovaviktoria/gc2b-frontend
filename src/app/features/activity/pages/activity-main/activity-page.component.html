@@ -168,7 +168,7 @@
               <p class="text-sm font-bold text-gray-800 leading-tight truncate">{{ activity.title }}</p>
               <div class="flex items-center gap-1 text-xs text-gray-400">
                 <ng-icon name="tablerClock" size="13" class="shrink-0"/>
-                <span>{{ activity.startDateTime | date: 'EEE, MMM d · HH:mm' }}</span>
+                <span>{{ activity.startDateTime | date: 'EEE, MMM d · HH:mm' }} ({{ durationLabel(activity.startDateTime, activity.endDateTime) }})</span>
               </div>
               @if (activity.location) {
                 <div class="flex items-center gap-1 text-xs text-gray-400">
