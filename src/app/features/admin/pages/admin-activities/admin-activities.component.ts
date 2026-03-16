@@ -63,7 +63,7 @@ export class AdminActivitiesComponent implements OnInit {
             createdByName: a.createdByName,
             status: a.status,
             selected: false,
-            displayDate: new Date(a.startDateTime).toLocaleDateString('en-US', {
+            displayDate: new Date(a.startDateTime).toLocaleDateString('en-GB', {
               month: 'long',
               day: 'numeric',
               year: 'numeric',

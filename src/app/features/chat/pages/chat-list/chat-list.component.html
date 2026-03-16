@@ -14,19 +14,28 @@
       @for (chat of chats(); track chat.id) {
         <a
           [routerLink]="['/chat', chat.id]"
-          class="block bg-bcit-navy text-white rounded-xl px-4 py-3 flex items-center justify-between hover:bg-bcit-navy/90 transition-colors"
+          class="block bg-bcit-navy text-white rounded-xl px-4 py-3 flex items-center justify-between hover:bg-bcit-navy/90 transition-colors gap-3"
         >
-          <div>
-            <p class="font-medium">
-              {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
-            </p>
-            <p class="text-sm text-white/70">
-              {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{
-                chat.memberIds.length !== 1 ? 's' : ''
-              }}
-            </p>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-medium truncate">
+                {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
+              </p>
+              @if (chat.lastMessageAt) {
+                <span class="text-xs text-white/60 shrink-0">{{ formatLastMessageTime(chat.lastMessageAt) }}</span>
+              }
+            </div>
+            @if (chat.lastMessageContent) {
+              <p class="text-sm text-white/70 truncate mt-0.5">
+                {{ chat.lastMessageContent }}
+              </p>
+            } @else {
+              <p class="text-sm text-white/50 italic truncate mt-0.5">
+                {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
+              </p>
+            }
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             @if (chat.status === 'ARCHIVED') {
               <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Archived</span>
             }
