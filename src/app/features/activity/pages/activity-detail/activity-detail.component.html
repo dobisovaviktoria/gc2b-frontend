@@ -281,7 +281,7 @@
               [activityId]="activityIdNumber"
               [activityStartDateTime]="activity()!.startDateTime"
               [activityEndDateTime]="activity()!.endDateTime"
-              (created)="onPlanCreated($event)"
+              [defaultTransportMode]="selectedMode()"
               (cancelled)="showCreateForm.set(false)"
             />
           </div>
