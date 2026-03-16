@@ -85,6 +85,12 @@ export class ActivityService {
     });
   }
 
+  getMyParticipated(): Observable<Activity[]> {
+    return this.http.get<Activity[]>(`${environment.apiUrl}/api/activities/my-participated`, {
+      withCredentials: true,
+    });
+  }
+
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/api/activities/${id}`, {
       withCredentials: true,

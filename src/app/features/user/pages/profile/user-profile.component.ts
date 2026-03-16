@@ -1,12 +1,22 @@
-import { ChangeDetectionStrategy, Component, signal, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
 import { finalize, switchMap } from 'rxjs';
 import { UserService } from '../../../../core/user.service';
+import { Activity, ActivityService, UpdateActivityRequest } from '../../../activity/activity.service';
+import { NgIcon } from '@ng-icons/core';
+import { DatePipe, NgClass } from '@angular/common';
 
 export interface UserProfile {
   id: number;
@@ -26,7 +36,7 @@ export interface UserProfile {
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [HeaderComponent, FooterComponent, ReactiveFormsModule],
+  imports: [HeaderComponent, FooterComponent, ReactiveFormsModule, RouterLink, NgIcon, DatePipe, NgClass],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -35,6 +45,7 @@ export class UserProfileComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
+  private readonly activityService = inject(ActivityService);
   private readonly apiUrl = environment.apiUrl;
 
   readonly profile = signal<UserProfile | null>(null);
@@ -47,34 +58,37 @@ export class UserProfileComponent implements OnInit {
   readonly uploadLoading = signal(false);
   readonly previewUrl = signal<string | null>(null);
 
-  ngOnInit() {
-    this.route.paramMap.pipe(
-      switchMap(params => {
-        const routeId = Number(params.get('id'));
-        const currentUserId = this.userService.currentUser()?.id;
-        this.isOwnProfile.set(routeId === currentUserId);
-        this.editMode.set(false);
-        this.error.set(null);
-        this.successMessage.set(null);
-        this.previewUrl.set(null);
-        return this.loadProfile(routeId);
-      })
-    ).subscribe({
-      next: (data) => {
-        this.profile.set(data);
-        this.profileForm.patchValue({
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phoneNumber: data.phoneNumber ?? '',
-          address: data.address ?? '',
-          institutionId: data.institutionId ?? null,
-          major: data.major ?? '',
-          year: data.year ?? null,
-        });
-      },
-      error: () => this.error.set('Failed to load profile.'),
-    });
-  }
+  readonly myActivities = signal<Activity[]>([]);
+  readonly activitiesLoading = signal(false);
+
+  readonly reactivatingActivity = signal<Activity | null>(null);
+  readonly reactivateLoading = signal(false);
+
+  readonly upcomingActivities = computed(() =>
+    this.myActivities().filter((a) => a.status === 'APPROVED'),
+  );
+
+  readonly pastActivities = computed(() =>
+    this.myActivities().filter((a) => a.status === 'COMPLETED'),
+  );
+
+  readonly tab1 = signal<'profile' | 'activities'>('profile');
+
+  readonly profileCompletion = computed(() => {
+    const p = this.profile();
+    if (!p) return 0;
+    const fields = [p.firstName, p.lastName, p.email, p.phoneNumber, p.address, p.major, p.year, p.institutionId, p.profilePictureUrl];
+    const filled = fields.filter((f) => f !== null && f !== undefined && f !== '').length;
+    return Math.round((filled / fields.length) * 100);
+  });
+
+  readonly reactivateForm: FormGroup = this.fb.group({
+    title: [''],
+    description: [''],
+    location: [''],
+    startDateTime: [''],
+    endDateTime: [''],
+  });
 
   profileForm: FormGroup = this.fb.group({
     firstName: [''],
@@ -86,22 +100,69 @@ export class UserProfileComponent implements OnInit {
     year: [''],
   });
 
+  ngOnInit() {
+    this.route.paramMap
+      .pipe(
+        switchMap((params) => {
+          const routeId = Number(params.get('id'));
+          const currentUserId = this.userService.currentUser()?.id;
+          this.isOwnProfile.set(routeId === currentUserId);
+          this.editMode.set(false);
+          this.error.set(null);
+          this.successMessage.set(null);
+          this.previewUrl.set(null);
+          return this.loadProfile(routeId);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.profile.set(data);
+          this.profileForm.patchValue({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            phoneNumber: data.phoneNumber ?? '',
+            address: data.address ?? '',
+            institutionId: data.institutionId ?? null,
+            major: data.major ?? '',
+            year: data.year ?? null,
+          });
+          if (this.isOwnProfile()) {
+            this.loadActivities();
+          }
+        },
+        error: () => this.error.set('Failed to load profile.'),
+      });
+  }
+
   private loadProfile(id: number) {
     this.loading.set(true);
     const url = this.isOwnProfile()
       ? `${this.apiUrl}/api/users/profile`
       : `${this.apiUrl}/api/users/profile/${id}`;
-
     return this.http.get<UserProfile>(url, { withCredentials: true }).pipe(
       finalize(() => this.loading.set(false)),
     );
+  }
+
+  private loadActivities(): void {
+    this.activitiesLoading.set(true);
+    this.activityService
+      .getMyParticipated()
+      .pipe(finalize(() => this.activitiesLoading.set(false)))
+      .subscribe({
+        next: (activities) => this.myActivities.set(activities),
+        error: () => {},
+      });
+  }
+
+  isCreatedByMe(activity: Activity): boolean {
+    return activity.createdById === this.userService.currentUser()?.id;
   }
 
   toggleEdit() {
     this.editMode.update((v) => !v);
     this.successMessage.set(null);
     this.error.set(null);
-    // Reset to saved values if cancelling
     if (!this.editMode()) {
       const p = this.profile();
       if (p) {
@@ -168,5 +229,78 @@ export class UserProfileComponent implements OnInit {
         },
         error: () => this.error.set('Failed to save profile.'),
       });
+  }
+
+  onReactivate(activity: Activity): void {
+    const toLocal = (dt: string) =>
+      new Date(new Date(dt).getTime() - new Date(dt).getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+    this.reactivateForm.patchValue({
+      title: activity.title,
+      description: activity.description ?? '',
+      location: activity.location ?? '',
+      startDateTime: toLocal(activity.startDateTime),
+      endDateTime: toLocal(activity.endDateTime),
+    });
+    this.reactivatingActivity.set(activity);
+    this.error.set(null);
+  }
+
+  onSaveReactivate(): void {
+    const activity = this.reactivatingActivity();
+    if (!activity || this.reactivateLoading()) return;
+    const { title, description, location, startDateTime, endDateTime } =
+      this.reactivateForm.getRawValue();
+    this.reactivateLoading.set(true);
+    this.error.set(null);
+    const request: UpdateActivityRequest = {
+      title,
+      description: description.trim() || null,
+      location: location.trim() || null,
+      locationLat: activity.locationLat,
+      locationLng: activity.locationLng,
+      startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
+      endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+    };
+    this.activityService.reactivate(activity.id, request).subscribe({
+      next: (updated) => {
+        this.myActivities.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
+        this.reactivatingActivity.set(null);
+        this.reactivateLoading.set(false);
+        this.successMessage.set(`"${updated.title}" has been reactivated.`);
+      },
+      error: () => {
+        this.error.set('Could not reactivate. Please try again.');
+        this.reactivateLoading.set(false);
+      },
+    });
+  }
+
+  onCancelReactivate(): void {
+    this.reactivatingActivity.set(null);
+    this.error.set(null);
+  }
+
+  activityTypeIcon(type: string): string {
+    const map: Record<string, string> = {
+      CLASS: 'tablerSchool',
+      STUDY_GROUP: 'tablerUsers',
+      EVENT: 'tablerConfetti',
+      SPORT: 'tablerRun',
+      OTHER: 'tablerSparkles',
+    };
+    return map[type] ?? 'tablerCalendarEvent';
+  }
+
+  activityTypeBg(type: string): string {
+    const map: Record<string, string> = {
+      CLASS: 'bg-blue-500',
+      STUDY_GROUP: 'bg-purple-500',
+      EVENT: 'bg-amber-500',
+      SPORT: 'bg-green-500',
+      OTHER: 'bg-slate-500',
+    };
+    return map[type] ?? 'bg-bcit-navy/30';
   }
 }

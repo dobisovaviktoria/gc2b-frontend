@@ -9,6 +9,7 @@ import {
   tablerCalendar,
   tablerCalendarEvent,
   tablerCar,
+  tablerChevronDown,
   tablerChevronRight,
   tablerClock,
   tablerConfetti,
@@ -34,6 +35,7 @@ import {
   tablerExternalLink,
   tablerList,
   tablerMap,
+  tablerRefresh,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -47,6 +49,7 @@ export const APP_ICONS = {
   tablerCalendar,
   tablerCalendarEvent,
   tablerCar,
+  tablerChevronDown,
   tablerChevronRight,
   tablerClock,
   tablerConfetti,
@@ -72,4 +75,5 @@ export const APP_ICONS = {
   tablerExternalLink,
   tablerList,
   tablerMap,
+  tablerRefresh,
 };
