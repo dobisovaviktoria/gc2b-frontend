@@ -125,8 +125,6 @@ export class UserProfileComponent implements OnInit {
   );
 
   readonly profileForm: FormGroup = this.fb.group({
-    firstName: [''],
-    lastName: [''],
     phoneNumber: [''],
     address: [''],
     institutionId: [''],
@@ -153,8 +151,6 @@ export class UserProfileComponent implements OnInit {
         next: (data) => {
           this.profile.set(data);
           this.profileForm.patchValue({
-            firstName: data.firstName,
-            lastName: data.lastName,
             phoneNumber: data.phoneNumber ?? '',
             address: data.address ?? '',
             institutionId: data.institutionId ?? null,
@@ -202,8 +198,6 @@ export class UserProfileComponent implements OnInit {
       const p = this.profile();
       if (p) {
         this.profileForm.patchValue({
-          firstName: p.firstName,
-          lastName: p.lastName,
           phoneNumber: p.phoneNumber ?? '',
           address: p.address ?? '',
           institutionId: p.institutionId ?? null,
