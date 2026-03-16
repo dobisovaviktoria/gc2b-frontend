@@ -36,6 +36,7 @@ import {
   tablerList,
   tablerMap,
   tablerRefresh,
+  tablerGasStation,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -76,4 +77,5 @@ export const APP_ICONS = {
   tablerList,
   tablerMap,
   tablerRefresh,
+  tablerGasStation,
 };

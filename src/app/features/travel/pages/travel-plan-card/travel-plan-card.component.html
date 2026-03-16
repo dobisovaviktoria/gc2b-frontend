@@ -17,6 +17,12 @@
       <span class="text-sm font-medium" [class.text-red-400]="plan().full && !isMember">
         {{ capacityLabel }}
       </span>
+      @if (plan().transportMode === 'CAR' && plan().costSharingEnabled) {
+        <span class="text-xs text-yellow-300 flex items-center gap-1">
+          <ng-icon name="tablerGasStation" size="13" />
+          Cost sharing
+        </span>
+      }
     </div>
   </div>
 

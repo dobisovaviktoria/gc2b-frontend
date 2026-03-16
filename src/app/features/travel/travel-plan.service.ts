@@ -37,6 +37,7 @@ export interface TravelPlan {
   status: TravelPlanStatus;
   createdAt: string;
   members: TravelPlanMember[];
+  costSharingEnabled: boolean;
 }
 
 export interface CreateTravelPlanRequest {
@@ -48,6 +49,7 @@ export interface CreateTravelPlanRequest {
   departureTime: string;
   maxGroupSize: number;
   notes: string | null;
+  costSharingEnabled: boolean;
 }
 
 export interface UpdateTravelPlanRequest {
