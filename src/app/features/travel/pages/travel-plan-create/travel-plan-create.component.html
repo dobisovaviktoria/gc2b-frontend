@@ -15,6 +15,21 @@
       </select>
     </div>
 
+    @if (form.controls.transportMode.value === 'CAR') {
+      <div class="flex items-center gap-2">
+        <input
+          type="checkbox"
+          id="costSharing"
+          [checked]="isCostSharingEnabled()"
+          (change)="isCostSharingEnabled.set(!isCostSharingEnabled())"
+          class="w-4 h-4 accent-yellow-300 cursor-pointer"
+        />
+        <label for="costSharing" class="text-sm cursor-pointer">
+          Request cost sharing (fuel)
+        </label>
+      </div>
+    }
+
     <div class="space-y-1">
       <label class="text-xs text-white/60" for="departureLocation">Departure Location</label>
       <input

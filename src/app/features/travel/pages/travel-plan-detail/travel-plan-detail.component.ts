@@ -69,6 +69,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   readonly isUnlimited = signal(false);
   readonly directionsResult = signal<google.maps.DirectionsResult | undefined>(undefined);
   readonly mapFailed = signal(false);
+  readonly showCostSharingModal = signal(false);
 
   readonly editForm = this.fb.nonNullable.group({
     departureLocation: ['', [Validators.required, Validators.minLength(2)]],
@@ -368,6 +369,23 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   onJoin(): void {
     const p = this.plan();
     if (!p || this.actionLoading()) return;
+
+    if (p.transportMode === 'CAR' && p.costSharingEnabled) {
+      this.showCostSharingModal.set(true);
+      return;
+    }
+
+    this.executeJoin();
+  }
+
+  confirmJoin(): void {
+    this.showCostSharingModal.set(false);
+    this.executeJoin();
+  }
+
+  private executeJoin(): void {
+    const p = this.plan();
+    if (!p) return;
     this.actionLoading.set(true);
     this.error.set(null);
 

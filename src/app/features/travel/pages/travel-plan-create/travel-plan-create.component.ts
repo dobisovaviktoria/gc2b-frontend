@@ -9,7 +9,7 @@ import {
   inject,
   input,
   output,
-  signal,
+  signal, computed,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
@@ -52,6 +52,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   readonly error = signal<string | null>(null);
 
   readonly isUnlimited = signal(true);
+  readonly isCostSharingEnabled = signal(false);
 
   toggleUnlimited(): void {
     this.isUnlimited.update((v) => !v);
@@ -80,6 +81,10 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
     notes: [''],
   });
 
+  readonly showCostSharing = computed(() =>
+    this.form.controls.transportMode.value === 'CAR'
+  );
+
   ngAfterViewInit(): void {
     if (typeof google === 'undefined' || !google.maps?.places) return;
 
@@ -87,6 +92,10 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       this.departureLocationRef.nativeElement,
       { fields: ['formatted_address', 'geometry'], componentRestrictions: { country: 'be' } },
     );
+
+    this.form.controls.transportMode.valueChanges.subscribe(mode => {
+      if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
+    });
 
     this.autocomplete.addListener('place_changed', () => {
       const place = this.autocomplete!.getPlace();
@@ -140,6 +149,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       departureTime: new Date(departureTime).toISOString().slice(0, 19) + 'Z',
       maxGroupSize,
       notes: notes.trim() || null,
+      costSharingEnabled: transportMode === 'CAR' && this.isCostSharingEnabled(),
     };
 
     this.travelPlanService.create(request).subscribe({
