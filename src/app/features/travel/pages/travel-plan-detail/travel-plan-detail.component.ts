@@ -27,6 +27,7 @@ import {
 } from '../../travel-plan.service';
 import { UserService } from '../../../../core/user.service';
 import { ChatService } from '../../../chat/chat.service';
+import { calculateCarbon, CarbonResult } from '../../carbon.utils';
 
 @Component({
   selector: 'app-travel-plan-detail',
@@ -41,6 +42,7 @@ import { ChatService } from '../../../chat/chat.service';
   ],
   templateUrl: './travel-plan-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true
 })
 export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
@@ -69,6 +71,8 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   readonly isUnlimited = signal(false);
   readonly directionsResult = signal<google.maps.DirectionsResult | undefined>(undefined);
   readonly mapFailed = signal(false);
+  readonly showCarbonModal = signal(false);
+  readonly carbonResult = signal<CarbonResult | null>(null);
   readonly showCostSharingModal = signal(false);
 
   readonly editForm = this.fb.nonNullable.group({
@@ -393,6 +397,23 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       next: (updated) => {
         this.plan.set(updated);
         this.actionLoading.set(false);
+
+        if (
+          p.departureLat != null &&
+          p.departureLng != null &&
+          p.activityLat != null &&
+          p.activityLng != null
+        ) {
+          const result = calculateCarbon(
+            p.transportMode,
+            p.departureLat,
+            p.departureLng,
+            p.activityLat,
+            p.activityLng,
+          );
+          this.carbonResult.set(result);
+          this.showCarbonModal.set(true);
+        }
       },
       error: () => {
         this.error.set('Could not join. Please try again.');
@@ -417,5 +438,9 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
         this.actionLoading.set(false);
       },
     });
+  }
+  closeCarbonModal(): void {
+    this.showCarbonModal.set(false);
+    this.carbonResult.set(null);
   }
 }

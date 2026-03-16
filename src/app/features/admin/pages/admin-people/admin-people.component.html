@@ -6,6 +6,10 @@
     <div class="flex items-center justify-between mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
 
+      <a [href]="apiUrl + '/api/admin/users/import/template'" download
+         class="flex items-center gap-2 border border-bcit-navy-dark text-bcit-navy-dark px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy-dark hover:text-white transition-colors">
+        ⭳ Template
+      </a>
       <!-- Upload CSV Button -->
       <label class="cursor-pointer">
         <input type="file" accept=".csv" class="hidden" (change)="onFileSelected($event)" />

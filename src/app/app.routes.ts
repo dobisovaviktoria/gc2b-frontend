@@ -114,4 +114,10 @@ export const routes: Routes = [
         (m) => m.ChatDetailComponent,
       ),
   },
+  {
+    path: 'faq',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/faq/faq.component').then((m) => m.FaqComponent),
+  },
 ];
