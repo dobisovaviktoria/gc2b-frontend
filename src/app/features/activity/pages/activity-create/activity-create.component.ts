@@ -107,7 +107,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   }
 
   dismissModal(): void {
-    this.router.navigate(['/activity', this.createdActivityId()]);
+    this.router.navigate(['/activity', this.createdActivityId()], { replaceUrl: true });
   }
 
   onSubmit(): void {
@@ -143,7 +143,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
             if (activity.status === 'PENDING') {
               this.createdActivityId.set(activity.id);
             } else {
-              this.router.navigate(['/activity', activity.id]);
+              this.router.navigate(['/activity', activity.id], { replaceUrl: true });
             }
           };
           if (this.selectedImageFile) {
