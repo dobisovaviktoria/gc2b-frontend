@@ -24,6 +24,7 @@ import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/tr
 import { TravelPlanCardComponent } from '../../../travel/pages/travel-plan-card/travel-plan-card.component';
 import { TravelPlanCreateComponent } from '../../../travel/pages/travel-plan-create/travel-plan-create.component';
 import { UserService } from '../../../../core/user.service';
+import { StompService } from '../../../../core/stomp.service';
 
 interface TransportTab {
   mode: TransportMode;
@@ -53,6 +54,7 @@ export class ActivityDetailComponent implements OnDestroy {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   private readonly zone = inject(NgZone);
+  private readonly stompService = inject(StompService);
 
   @ViewChild('locationInput') locationInputRef?: ElementRef<HTMLInputElement>;
 
@@ -72,6 +74,7 @@ export class ActivityDetailComponent implements OnDestroy {
   readonly isEditing = signal(false);
   readonly actionLoading = signal(false);
   readonly error = signal<string | null>(null);
+  readonly isReactivating = signal(false);
 
   readonly isCreator = computed(() => {
     const a = this.activity();
@@ -81,6 +84,8 @@ export class ActivityDetailComponent implements OnDestroy {
   });
 
   readonly canEdit = computed(() => this.isCreator() || this.userService.isAdmin());
+  readonly isCompleted = computed(() => this.activity()?.status === 'COMPLETED');
+  readonly isApproved = computed(() => this.activity()?.status === 'APPROVED');
 
   readonly transportTabs: TransportTab[] = [
     { mode: 'CAR', label: 'CAR', icon: 'tablerCar' },
@@ -88,10 +93,6 @@ export class ActivityDetailComponent implements OnDestroy {
     { mode: 'BIKE', label: 'CYCLING', icon: 'tablerBike' },
     { mode: 'WALK', label: 'WALKING', icon: 'tablerWalk' },
   ];
-
-  readonly isCompleted = computed(() => this.activity()?.status === 'COMPLETED');
-  readonly isApproved = computed(() => this.activity()?.status === 'APPROVED');
-  readonly isReactivating = signal(false);
 
   readonly filteredPlans = computed(() => {
     const plans = this.plans().filter((p) => p.transportMode === this.selectedMode());
@@ -118,6 +119,52 @@ export class ActivityDetailComponent implements OnDestroy {
 
   get activityIdNumber(): number {
     return Number(this.id());
+  }
+
+  constructor() {
+    toObservable(this.id)
+      .pipe(takeUntilDestroyed(), switchMap((id) => this.activityService.findById(Number(id))))
+      .subscribe((a) => this.activity.set(a));
+
+    const loadPlans = (id: number) =>
+      this.travelPlanService.findByActivity(id).subscribe({
+        next: (plans) => {
+          this.plans.set(plans);
+          this.plansLoading.set(false);
+        },
+        error: () => {
+          this.plansError.set('Could not load travel plans.');
+          this.plansLoading.set(false);
+        },
+      });
+
+    toObservable(this.id)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => {
+          loadPlans(Number(id));
+          return this.stompService.watch(`/topic/activity/${id}/plans`);
+        }),
+      )
+      .subscribe(() => loadPlans(Number(this.id())));
+
+    toObservable(this.id)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.stompService.watch(`/topic/activity/${id}`)),
+      )
+      .subscribe(() => {
+        this.activityService
+          .findById(Number(this.id()))
+          .subscribe((a) => this.activity.set(a));
+      });
+
+    toObservable(this.id)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.stompService.watch(`/topic/activity/${id}/deleted`)),
+      )
+      .subscribe(() => this.router.navigate(['/activity']));
   }
 
   ngOnDestroy(): void {
@@ -151,31 +198,6 @@ export class ActivityDetailComponent implements OnDestroy {
     });
   }
 
-  constructor() {
-    toObservable(this.id)
-      .pipe(
-        takeUntilDestroyed(),
-        switchMap((id) => this.activityService.findById(Number(id))),
-      )
-      .subscribe((a) => this.activity.set(a));
-
-    toObservable(this.id)
-      .pipe(
-        takeUntilDestroyed(),
-        switchMap((id) => this.travelPlanService.findByActivity(Number(id))),
-      )
-      .subscribe({
-        next: (plans) => {
-          this.plans.set(plans);
-          this.plansLoading.set(false);
-        },
-        error: () => {
-          this.plansError.set('Could not load travel plans.');
-          this.plansLoading.set(false);
-        },
-      });
-  }
-
   onReactivate(): void {
     const a = this.activity();
     if (!a) return;
@@ -199,7 +221,8 @@ export class ActivityDetailComponent implements OnDestroy {
 
   onSaveReactivate(): void {
     if (this.editForm.invalid || this.actionLoading()) return;
-    const { title, description, location, startDateTime, endDateTime } = this.editForm.getRawValue();
+    const { title, description, location, startDateTime, endDateTime } =
+      this.editForm.getRawValue();
     this.actionLoading.set(true);
     this.error.set(null);
     this.activityService
@@ -254,7 +277,8 @@ export class ActivityDetailComponent implements OnDestroy {
 
   onSave(): void {
     if (this.editForm.invalid || this.actionLoading()) return;
-    const { title, description, location, startDateTime, endDateTime } = this.editForm.getRawValue();
+    const { title, description, location, startDateTime, endDateTime } =
+      this.editForm.getRawValue();
     this.actionLoading.set(true);
     this.error.set(null);
     this.activityService
@@ -300,7 +324,9 @@ export class ActivityDetailComponent implements OnDestroy {
   }
 
   durationLabel(start: string, end: string): string {
-    const mins = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000);
+    const mins = Math.round(
+      (new Date(end).getTime() - new Date(start).getTime()) / 60000,
+    );
     if (mins < 60) return `${mins}min`;
     const h = Math.floor(mins / 60);
     const m = mins % 60;

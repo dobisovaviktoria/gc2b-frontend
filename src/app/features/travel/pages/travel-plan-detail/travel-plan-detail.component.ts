@@ -28,6 +28,7 @@ import {
 import { UserService } from '../../../../core/user.service';
 import { ChatService } from '../../../chat/chat.service';
 import { calculateCarbon, CarbonResult } from '../../carbon.utils';
+import { StompService } from '../../../../core/stomp.service';
 
 @Component({
   selector: 'app-travel-plan-detail',
@@ -42,7 +43,7 @@ import { calculateCarbon, CarbonResult } from '../../carbon.utils';
   ],
   templateUrl: './travel-plan-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
+  standalone: true,
 })
 export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
@@ -52,6 +53,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
+  private readonly stompService = inject(StompService);
 
   @ViewChild('departureLocationInput') departureLocationRef?: ElementRef<HTMLInputElement>;
 
@@ -119,7 +121,10 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   readonly googleMapsUrl = computed(() => {
     const p = this.plan();
     if (!p?.departureLat || !p?.departureLng || !p?.activityLat || !p?.activityLng) return null;
-    const mode = { CAR: 'driving', BIKE: 'bicycling', WALK: 'walking', TRAIN: 'transit' }[p.transportMode] ?? 'driving';
+    const mode =
+      { CAR: 'driving', BIKE: 'bicycling', WALK: 'walking', TRAIN: 'transit' }[
+        p.transportMode
+        ] ?? 'driving';
     return `https://www.google.com/maps/dir/?api=1&origin=${p.departureLat},${p.departureLng}&destination=${p.activityLat},${p.activityLng}&travelmode=${mode}`;
   });
 
@@ -149,6 +154,23 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
           this.error.set('Could not load travel plan.');
           this.loading.set(false);
         },
+      });
+
+    toObservable(this.id)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.stompService.watch(`/topic/travelplan/${id}`)),
+      )
+      .subscribe((message) => {
+        if (message.body === 'DELETED') {
+          const activityId = this.plan()?.activityId;
+          this.router.navigate(activityId ? ['/activity', activityId] : ['/activity']);
+        } else {
+          this.travelPlanService.findById(Number(this.id())).subscribe((plan) => {
+            this.plan.set(plan);
+            this.loadDirections(plan);
+          });
+        }
       });
   }
 
@@ -322,7 +344,8 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     const p = this.plan();
     if (!p) return;
 
-    const { departureLocation, departureTime, maxGroupSize, notes } = this.editForm.getRawValue();
+    const { departureLocation, departureTime, maxGroupSize, notes } =
+      this.editForm.getRawValue();
 
     if (new Date(departureTime) <= new Date()) {
       this.error.set('Departure time must be in the future.');
@@ -436,6 +459,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       },
     });
   }
+
   closeCarbonModal(): void {
     this.showCarbonModal.set(false);
     this.carbonResult.set(null);
