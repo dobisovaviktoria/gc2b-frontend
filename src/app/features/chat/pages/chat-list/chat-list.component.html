@@ -12,35 +12,50 @@
       <p class="text-gray-500 text-sm">No chats yet. Join a travel plan to start chatting.</p>
     } @else {
       @for (chat of chats(); track chat.id) {
-        <a
-          [routerLink]="['/chat', chat.id]"
-          class="block bg-bcit-navy text-white rounded-xl px-4 py-3 flex items-center justify-between hover:bg-bcit-navy/90 transition-colors gap-3"
-        >
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <p class="font-medium truncate">
-                {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
-              </p>
-              @if (chat.lastMessageAt) {
-                <span class="text-xs text-white/60 shrink-0">{{ formatLastMessageTime(chat.lastMessageAt) }}</span>
+        <div class="bg-bcit-navy text-white rounded-xl overflow-hidden">
+          <a
+            [routerLink]="['/chat', chat.id]"
+            class="flex items-center justify-between px-4 py-3 hover:bg-bcit-navy/90 transition-colors gap-3"
+          >
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-medium truncate">
+                  {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
+                </p>
+                @if (chat.lastMessageAt) {
+                  <span class="text-xs text-white/60 shrink-0">{{ formatLastMessageTime(chat.lastMessageAt) }}</span>
+                }
+              </div>
+              @if (chat.lastMessageContent) {
+                <p class="text-sm text-white/70 truncate mt-0.5">{{ chat.lastMessageContent }}</p>
+              } @else {
+                <p class="text-sm text-white/40 italic truncate mt-0.5">No messages yet</p>
               }
+              <p class="text-xs text-white/40 mt-1">
+                {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
+              </p>
             </div>
-            @if (chat.lastMessageContent) {
-              <p class="text-sm text-white/70 truncate mt-0.5">{{ chat.lastMessageContent }}</p>
-            } @else {
-              <p class="text-sm text-white/40 italic truncate mt-0.5">No messages yet</p>
-            }
-            <p class="text-xs text-white/40 mt-1">
-              {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            @if (chat.status === 'ARCHIVED') {
-              <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Archived</span>
-            }
-            <ng-icon name="tablerChevronRight" size="20" />
-          </div>
-        </a>
+            <div class="flex items-center gap-2 shrink-0">
+              @if (chat.status === 'ARCHIVED') {
+                <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Archived</span>
+              }
+              <ng-icon name="tablerChevronRight" size="20" />
+            </div>
+          </a>
+
+          @if (chat.status === 'ARCHIVED' && userService.isAdmin()) {
+            <div class="flex items-center justify-between px-4 py-2 border-t border-white/10 text-xs text-white/50">
+              <span>Deletes {{ formatDeletionDate(chat.deletionDate) }}</span>
+              <button
+                type="button"
+                class="text-white/70 hover:text-white transition-colors"
+                (click)="extendChat(chat.id)"
+              >
+                + Extend 30 days
+              </button>
+            </div>
+          }
+        </div>
       }
     }
   </main>

@@ -4,6 +4,7 @@ import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ChatService, ChatResponse } from '../../chat.service';
+import { UserService } from '../../../../core/user.service';
 
 @Component({
   selector: 'app-chat-list',
@@ -13,6 +14,7 @@ import { ChatService, ChatResponse } from '../../chat.service';
 })
 export class ChatListComponent implements OnInit {
   private readonly chatService = inject(ChatService);
+  readonly userService = inject(UserService);
 
   readonly chats = signal<ChatResponse[]>([]);
   readonly error = signal<string | null>(null);
@@ -39,6 +41,19 @@ export class ChatListComponent implements OnInit {
     }
     if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
     return date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+  }
+
+  formatDeletionDate(iso: string | null): string {
+    if (!iso) return '';
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  extendChat(chatId: number): void {
+    this.chatService.extendChat(chatId).subscribe({
+      next: (updated) =>
+        this.chats.update((list) => list.map((c) => (c.id === chatId ? { ...c, deletionDate: updated.deletionDate } : c))),
+      error: () => console.error('Failed to extend chat'),
+    });
   }
 
   ngOnInit(): void {
