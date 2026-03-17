@@ -256,13 +256,11 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   get formattedDepartureTime(): string {
     const p = this.plan();
     if (!p) return '';
-    return new Date(p.departureTime).toLocaleString([], {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+
+    const d = new Date(p.departureTime);
+    const date = d.toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' });
+    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+    return `${date} · ${time}`;
   }
 
   get transportIcon(): string {
@@ -355,7 +353,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
       departureLocation,
       departureLat: this.editLat,
       departureLng: this.editLng,
-      departureTime: new Date(departureTime).toISOString().slice(0, 19),
+      departureTime: new Date(departureTime).toISOString().slice(0, 19) + 'Z',
       maxGroupSize,
       notes: notes.trim() || null,
     };

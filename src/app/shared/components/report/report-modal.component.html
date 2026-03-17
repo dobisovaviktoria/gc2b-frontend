@@ -1,0 +1,121 @@
+<!-- Backdrop -->
+<div class="fixed inset-0 bg-black/40 z-50"
+     (click)="close()">
+</div>
+
+<!-- Sheet -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[480px] bg-white rounded-2xl flex flex-col max-h-[85vh]">
+        <!-- Handle + Header -->
+        <div class="px-5 pt-4 pb-3 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h2 class="text-base font-semibold text-gray-900">Report an issue</h2>
+            <button type="button"
+                    class="p-1 rounded-lg hover:bg-gray-100 transition-colors text-gray-400"
+                    (click)="close()">
+                <ng-icon name="tablerX" size="20" />
+            </button>
+        </div>
+
+        <div class="overflow-y-auto flex-1 px-5 py-4 space-y-5">
+
+            <!-- Step 1: Category -->
+            <div>
+                <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-2">
+                    What are you reporting?
+                </p>
+                <div class="grid grid-cols-3 gap-2">
+                    @for (cat of [
+                        { value: 'activity', label: 'Activity', icon: 'tablerCalendar' },
+                        { value: 'travelplan', label: 'Travel Plan', icon: 'tablerCar' },
+                        { value: 'chat', label: 'Chat', icon: 'tablerMessage' }
+                    ]; track cat.value) {
+                        <button type="button"
+                                class="flex flex-col items-center gap-1.5 py-3 rounded-xl border-2 text-sm font-medium transition-colors"
+                                [class.border-bcit-navy]="category() === cat.value"
+                                [class.text-bcit-navy]="category() === cat.value"
+                                [class.bg-bcit-navy/5]="category() === cat.value"
+                                [class.border-gray-200]="category() !== cat.value"
+                                [class.text-gray-600]="category() !== cat.value"
+                                (click)="selectCategory($any(cat.value))">
+                        <ng-icon [name]="cat.icon" size="20" />
+                        {{ cat.label }}
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Step 2: Item picker -->
+            @if (category()) {
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-2">
+                        Which one?
+                    </p>
+                    @if (loading()) {
+                        <p class="text-sm text-gray-400 py-2">Loading...</p>
+                    } @else if (currentItems.length === 0) {
+                        <p class="text-sm text-gray-400 py-2">No items found.</p>
+                    } @else {
+                        <select
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-bcit-navy transition-colors"
+                                (change)="selectedItemId.set(+$any($event.target).value)">
+                            <option value="" disabled selected>Select...</option>
+                            @for (item of currentItems; track item.id) {
+                                <option [value]="item.id">{{ item.label }}</option>
+                            }
+                        </select>
+                    }
+                </div>
+            }
+
+            <!-- Step 3: Reason -->
+            @if (selectedItemId()) {
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-2">
+                        Reason
+                    </p>
+                    <div class="space-y-2">
+                        @for (reason of reasons; track reason) {
+                            <button type="button"
+                                    class="w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors"
+                                    [class.border-bcit-navy]="selectedReason() === reason"
+                                    [class.text-bcit-navy]="selectedReason() === reason"
+                                    [class.bg-bcit-navy/5]="selectedReason() === reason"
+                                    [class.border-gray-200]="selectedReason() !== reason"
+                                    [class.text-gray-700]="selectedReason() !== reason"
+                                    (click)="selectedReason.set(reason)">
+                            {{ reason }}
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Step 4: Notes -->
+            @if (selectedReason()) {
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-2">
+                        Additional notes (optional)
+                    </p>
+                    <textarea
+                            rows="3"
+                            placeholder="Any extra details..."
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors resize-none"
+                            (input)="notes.set($any($event.target).value)">
+          </textarea>
+                </div>
+            }
+
+        </div>
+
+        <!-- Footer -->
+        <div class="px-5 pb-8 pt-3 border-t border-gray-100 shrink-0">
+            <button type="button"
+                    class="w-full py-3.5 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition-opacity disabled:opacity-40"
+                    [disabled]="!canSend"
+                    (click)="sendReport()">
+                Send Report
+            </button>
+        </div>
+
+    </div>
+</div>

@@ -163,7 +163,7 @@ export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestr
       departureLocation,
       departureLat: this.departureLat,
       departureLng: this.departureLng,
-      departureTime: new Date(departureTime).toISOString().slice(0, 19),
+      departureTime: new Date(departureTime).toISOString().slice(0, 19) + 'Z',
       maxGroupSize,
       notes: notes.trim() || null,
       costSharingEnabled: transportMode === 'CAR' && this.isCostSharingEnabled(),

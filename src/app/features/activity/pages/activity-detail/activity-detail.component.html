@@ -8,7 +8,7 @@
         @if (!isEditing() && !isReactivating()) {
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-              {{ a.activityType | activityTypeLabel }}
+              {{ a.activityType | activityTypeLabel:a.customType }}
             </span>
             @if (canEdit()) {
               <div class="relative shrink-0">
@@ -64,8 +64,11 @@
             }
             <div class="flex items-center gap-2">
               <ng-icon name="tablerClock" size="16" class="shrink-0" />
-              {{ a.startDateTime | date: 'EEE, MMM d · HH:mm' }}
-              ({{ durationLabel(a.startDateTime, a.endDateTime) }})
+              <span>
+                {{ a.startDateTime | date: 'EEE, MMM d' }} &middot;
+                {{ a.startDateTime | date: 'HH:mm' }} – {{ a.endDateTime | date: 'HH:mm' }}
+                <span class="text-gray-400">({{ durationLabel(a.startDateTime, a.endDateTime) }})</span>
+              </span>
             </div>
             <div class="flex items-center gap-2">
               <ng-icon name="tablerUser" size="16" class="shrink-0" />
@@ -100,6 +103,9 @@
               <label class="text-xs font-medium text-gray-500">End date & time</label>
               <input type="datetime-local" formControlName="endDateTime"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              @if (editForm.hasError('endBeforeStart') && editForm.controls.endDateTime.dirty) {
+                <p class="text-red-500 text-xs mt-1">End date must be after start date.</p>
+              }
             </div>
             <div class="space-y-1">
               <label class="text-xs font-medium text-gray-500">Description (optional)</label>

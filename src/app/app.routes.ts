@@ -70,7 +70,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin/people',
-    canActivate: [authGuard, adminRoleGuard], // Both guards
+    canActivate: [authGuard, adminRoleGuard],
     loadComponent: () =>
       import('./features/admin/pages/admin-people/admin-people.component').then(
         (m) => m.AdminPeopleComponent,
