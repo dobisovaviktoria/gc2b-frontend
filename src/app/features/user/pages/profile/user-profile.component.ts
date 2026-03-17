@@ -10,7 +10,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, AbstractControl, ValidationErrors } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
@@ -66,6 +66,7 @@ export class UserProfileComponent implements OnInit {
 
   readonly reactivatingActivity = signal<Activity | null>(null);
   readonly reactivateLoading = signal(false);
+  readonly reactivateError = signal<string | null>(null);
 
   readonly upcomingActivities = computed(() =>
     this.myActivities().filter((a) => a.status === 'APPROVED'),
@@ -101,17 +102,30 @@ export class UserProfileComponent implements OnInit {
     OTHER: 'bg-slate-500',
   };
 
-  readonly reactivateForm: FormGroup = this.fb.group({
-    title: [''],
-    description: [''],
-    location: [''],
-    startDateTime: [''],
-    endDateTime: [''],
-  });
+  private futureDateValidator(control: AbstractControl): ValidationErrors | null {
+    if (!control.value) return null;
+    return new Date(control.value) > new Date() ? null : { pastDate: true };
+  }
+
+  private endAfterStart(group: AbstractControl): ValidationErrors | null {
+    const start = group.get('startDateTime')?.value;
+    const end = group.get('endDateTime')?.value;
+    if (!start || !end) return null;
+    return new Date(end) > new Date(start) ? null : { endBeforeStart: true };
+  }
+
+  readonly reactivateForm: FormGroup = this.fb.group(
+    {
+      title: [''],
+      description: [''],
+      location: [''],
+      startDateTime: ['', this.futureDateValidator.bind(this)],
+      endDateTime: [''],
+    },
+    { validators: this.endAfterStart },
+  );
 
   readonly profileForm: FormGroup = this.fb.group({
-    firstName: [''],
-    lastName: [''],
     phoneNumber: [''],
     address: [''],
     institutionId: [''],
@@ -138,8 +152,6 @@ export class UserProfileComponent implements OnInit {
         next: (data) => {
           this.profile.set(data);
           this.profileForm.patchValue({
-            firstName: data.firstName,
-            lastName: data.lastName,
             phoneNumber: data.phoneNumber ?? '',
             address: data.address ?? '',
             institutionId: data.institutionId ?? null,
@@ -187,8 +199,6 @@ export class UserProfileComponent implements OnInit {
       const p = this.profile();
       if (p) {
         this.profileForm.patchValue({
-          firstName: p.firstName,
-          lastName: p.lastName,
           phoneNumber: p.phoneNumber ?? '',
           address: p.address ?? '',
           institutionId: p.institutionId ?? null,
@@ -264,7 +274,7 @@ export class UserProfileComponent implements OnInit {
       endDateTime: toLocal(activity.endDateTime),
     });
     this.reactivatingActivity.set(activity);
-    this.error.set(null);
+    this.reactivateError.set(null);
   }
 
   onSaveReactivate(): void {
@@ -273,15 +283,15 @@ export class UserProfileComponent implements OnInit {
     const { title, description, location, startDateTime, endDateTime } =
       this.reactivateForm.getRawValue();
     this.reactivateLoading.set(true);
-    this.error.set(null);
+    this.reactivateError.set(null);
     const request: UpdateActivityRequest = {
       title,
       description: description.trim() || null,
       location: location.trim() || null,
       locationLat: activity.locationLat,
       locationLng: activity.locationLng,
-      startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
-      endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+      startDateTime: new Date(startDateTime).toISOString().slice(0, 19) + 'Z',
+      endDateTime: new Date(endDateTime).toISOString().slice(0, 19) + 'Z',
     };
     this.activityService.reactivate(activity.id, request).subscribe({
       next: (updated) => {
@@ -290,8 +300,8 @@ export class UserProfileComponent implements OnInit {
         this.reactivateLoading.set(false);
         this.successMessage.set(`"${updated.title}" has been reactivated.`);
       },
-      error: () => {
-        this.error.set('Could not reactivate. Please try again.');
+      error: (err) => {
+        this.reactivateError.set(err?.error?.message ?? 'Could not reactivate. Please try again.');
         this.reactivateLoading.set(false);
       },
     });
@@ -299,7 +309,7 @@ export class UserProfileComponent implements OnInit {
 
   onCancelReactivate(): void {
     this.reactivatingActivity.set(null);
-    this.error.set(null);
+    this.reactivateError.set(null);
   }
 
   activityTypeIcon(type: string): string {

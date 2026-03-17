@@ -11,7 +11,7 @@
       <div class="flex items-center gap-3 mb-4">
         <ng-icon [name]="transportIcon" size="28" class="text-bcit-navy shrink-0" />
         <h1 class="text-2xl font-bold text-bcit-navy flex-1">{{ transportLabel }}</h1>
-        @if (isCreator() && !isEditing()) {
+        @if (isCreator() && !isEditing() && plan()?.status !== 'COMPLETED') {
           <div class="relative">
             <button
               type="button"

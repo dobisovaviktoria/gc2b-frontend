@@ -28,6 +28,19 @@ export class ChatListComponent implements OnInit {
     return mode ? (labels[mode] ?? mode) : '';
   }
 
+  formatLastMessageTime(iso: string | null): string {
+    if (!iso) return '';
+    const date = new Date(iso);
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (date.toDateString() === today.toDateString()) {
+      return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+    if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+    return date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+  }
+
   ngOnInit(): void {
     this.chatService.getMyChats().subscribe({
       next: (chats) => {

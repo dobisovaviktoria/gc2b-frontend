@@ -21,6 +21,7 @@ export interface Activity {
   createdAt: string;
   active: boolean;
   status?: string;
+  customType: string | null;
   travelPlanParticipantCount: number;
 }
 
@@ -41,6 +42,7 @@ export interface CreateActivityRequest {
   locationLat: number | null;
   locationLng: number | null;
   activityType: ActivityType;
+  customType: string | null;
   startDateTime: string;
   endDateTime: string;
 }

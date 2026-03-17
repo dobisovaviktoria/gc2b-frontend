@@ -63,7 +63,7 @@ export class AdminActivitiesComponent implements OnInit {
             createdByName: a.createdByName,
             status: a.status,
             selected: false,
-            displayDate: new Date(a.startDateTime).toLocaleDateString('en-US', {
+            displayDate: new Date(a.startDateTime).toLocaleDateString('en-GB', {
               month: 'long',
               day: 'numeric',
               year: 'numeric',
@@ -77,7 +77,7 @@ export class AdminActivitiesComponent implements OnInit {
   }
 
   private formatTime(start: string, end: string): string {
-    const fmt = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
     return `${fmt(new Date(start))} – ${fmt(new Date(end))}`;
   }
 

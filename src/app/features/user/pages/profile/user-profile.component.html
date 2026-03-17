@@ -169,16 +169,6 @@
                 </div>
               } @else {
                 <form [formGroup]="profileForm" class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 space-y-4">
-                  <div class="grid grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-sm text-gray-500 mb-1" for="firstName">First Name</label>
-                      <input id="firstName" formControlName="firstName" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy" />
-                    </div>
-                    <div>
-                      <label class="block text-sm text-gray-500 mb-1" for="lastName">Last Name</label>
-                      <input id="lastName" formControlName="lastName" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy" />
-                    </div>
-                  </div>
                   <div>
                     <label class="block text-sm text-gray-500 mb-1" for="phoneNumber">Phone Number</label>
                     <input id="phoneNumber" formControlName="phoneNumber" type="tel" placeholder="+1 234 567 8900" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy" />
@@ -251,7 +241,7 @@
                       </div>
                       <div class="flex-1 min-w-0 py-3 pr-3">
                         <p class="text-sm font-semibold text-gray-800 truncate">{{ activity.title }}</p>
-                        <p class="text-xs text-gray-400 mt-0.5">{{ activity.startDateTime | date: 'MMM d, y · h:mm a' }}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">{{ activity.startDateTime | date: 'MMM d, y · HH:mm' }}</p>
                       </div>
                       <ng-icon name="tablerChevronRight" size="16" class="text-gray-300 shrink-0 mr-3" />
                     </a>
@@ -280,16 +270,31 @@
                           <div class="grid grid-cols-2 gap-3">
                             <div>
                               <label class="block text-xs text-gray-500 mb-1">Start</label>
-                              <input formControlName="startDateTime" type="datetime-local" class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy text-sm" />
+                              <input formControlName="startDateTime" type="datetime-local" class="w-full px-3 py-2 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy text-sm"
+                                [class.border-red-400]="reactivateForm.get('startDateTime')?.invalid && reactivateForm.get('startDateTime')?.dirty"
+                                [class.border-gray-200]="!(reactivateForm.get('startDateTime')?.invalid && reactivateForm.get('startDateTime')?.dirty)"
+                              />
+                              @if (reactivateForm.get('startDateTime')?.hasError('pastDate') && reactivateForm.get('startDateTime')?.dirty) {
+                                <p class="text-[10px] text-red-500 mt-1">Start date must be in the future.</p>
+                              }
                             </div>
                             <div>
                               <label class="block text-xs text-gray-500 mb-1">End</label>
-                              <input formControlName="endDateTime" type="datetime-local" class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy text-sm" />
+                              <input formControlName="endDateTime" type="datetime-local" class="w-full px-3 py-2 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-bcit-navy text-sm"
+                                [class.border-red-400]="reactivateForm.hasError('endBeforeStart') && reactivateForm.get('endDateTime')?.dirty"
+                                [class.border-gray-200]="!(reactivateForm.hasError('endBeforeStart') && reactivateForm.get('endDateTime')?.dirty)"
+                              />
+                              @if (reactivateForm.hasError('endBeforeStart') && reactivateForm.get('endDateTime')?.dirty) {
+                                <p class="text-[10px] text-red-500 mt-1">End date must be after start date.</p>
+                              }
                             </div>
                           </div>
+                          @if (reactivateError()) {
+                            <p class="text-xs text-red-500">{{ reactivateError() }}</p>
+                          }
                           <div class="flex gap-3">
                             <button type="button" (click)="onCancelReactivate()" class="flex-1 py-2.5 rounded-xl border-2 border-gray-300 text-gray-600 font-semibold text-sm hover:bg-gray-50 transition">Cancel</button>
-                            <button type="button" (click)="onSaveReactivate()" [disabled]="reactivateLoading()" class="flex-1 py-2.5 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition disabled:opacity-50">
+                            <button type="button" (click)="onSaveReactivate()" [disabled]="reactivateLoading() || reactivateForm.invalid" class="flex-1 py-2.5 rounded-xl bg-bcit-navy text-white font-semibold text-sm transition disabled:opacity-50">
                               {{ reactivateLoading() ? 'Saving...' : 'Reactivate' }}
                             </button>
                           </div>
@@ -303,7 +308,7 @@
                           </div>
                           <div class="flex-1 min-w-0 py-3">
                             <p class="text-sm font-semibold text-gray-500 truncate">{{ activity.title }}</p>
-                            <p class="text-xs text-gray-400 mt-0.5">{{ activity.startDateTime | date: 'MMM d, y · h:mm a' }}</p>
+                            <p class="text-xs text-gray-400 mt-0.5">{{ activity.startDateTime | date: 'MMM d, y · HH:mm' }}</p>
                           </div>
                         </a>
                         @if (isCreatedByMe(activity)) {
