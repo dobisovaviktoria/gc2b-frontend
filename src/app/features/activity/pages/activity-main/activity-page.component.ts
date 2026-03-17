@@ -8,6 +8,9 @@ import { FooterComponent } from '../../../../shared/components/footer/footer.com
 import { Activity, ActivityService, ActivityType } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 import { CompactNumberPipe } from '../../../../shared/pipes/compact-number.pipe';
+import { StompService } from '../../../../core/stomp.service';
+import { DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 type DateFilter = 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH';
 type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
@@ -20,6 +23,8 @@ type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 })
 export class ActivityPageComponent implements OnInit {
   private readonly activityService = inject(ActivityService);
+  private readonly stompService = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly error = this.activityService.error;
 
   @ViewChild(MapInfoWindow) infoWindow?: MapInfoWindow;
@@ -141,5 +146,8 @@ export class ActivityPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.activityService.load();
+    this.stompService.watch('/topic/activities')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.activityService.load());
   }
 }

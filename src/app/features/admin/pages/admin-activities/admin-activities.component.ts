@@ -12,6 +12,8 @@ import { HeaderComponent } from '../../../../shared/components/header/header.com
 import { AdminService } from '../../../../core/admin.service';
 import { finalize } from 'rxjs';
 import { RouterLink } from '@angular/router';
+import { StompService } from '../../../../core/stomp.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 type ActivityStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
 type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
@@ -36,6 +38,7 @@ interface DisplayActivity {
 })
 export class AdminActivitiesComponent implements OnInit {
   private readonly adminService = inject(AdminService);
+  private readonly stompService = inject(StompService);
 
   readonly searchTerm = signal('');
   readonly loading = signal(false);
@@ -44,11 +47,18 @@ export class AdminActivitiesComponent implements OnInit {
 
   readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED', 'COMPLETED'];
 
+  constructor() {
+    this.stompService
+      .watch('/topic/admin/activities')
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.loadEvents());
+  }
+
   ngOnInit() {
     this.loadEvents();
   }
 
-  private loadEvents() {
+  loadEvents() {
     this.loading.set(true);
     this.adminService
       .getActivities()
@@ -77,7 +87,8 @@ export class AdminActivitiesComponent implements OnInit {
   }
 
   private formatTime(start: string, end: string): string {
-    const fmt = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const fmt = (d: Date) =>
+      d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     return `${fmt(new Date(start))} – ${fmt(new Date(end))}`;
   }
 
@@ -95,7 +106,12 @@ export class AdminActivitiesComponent implements OnInit {
         return matchesSearch && matchesFilter;
       })
       .sort((a, b) => {
-        const order: Record<ActivityStatus, number> = { PENDING: 0, APPROVED: 1, REJECTED: 2, COMPLETED: 3 };
+        const order: Record<ActivityStatus, number> = {
+          PENDING: 0,
+          APPROVED: 1,
+          REJECTED: 2,
+          COMPLETED: 3,
+        };
         return order[a.status] - order[b.status];
       });
   });
@@ -124,7 +140,9 @@ export class AdminActivitiesComponent implements OnInit {
         this.adminService.approveActivity(a.id).subscribe({
           next: () =>
             this.activities.update((list) =>
-              list.map((x) => (x.id === a.id ? { ...x, status: 'APPROVED', selected: false } : x)),
+              list.map((x) =>
+                x.id === a.id ? { ...x, status: 'APPROVED' as ActivityStatus, selected: false } : x,
+              ),
             ),
         });
       });
@@ -139,7 +157,9 @@ export class AdminActivitiesComponent implements OnInit {
         this.adminService.rejectActivity(a.id, reason).subscribe({
           next: () =>
             this.activities.update((list) =>
-              list.map((x) => (x.id === a.id ? { ...x, status: 'REJECTED', selected: false } : x)),
+              list.map((x) =>
+                x.id === a.id ? { ...x, status: 'REJECTED' as ActivityStatus, selected: false } : x,
+              ),
             ),
         });
       });
@@ -149,7 +169,9 @@ export class AdminActivitiesComponent implements OnInit {
     this.adminService.approveActivity(id).subscribe({
       next: () =>
         this.activities.update((list) =>
-          list.map((a) => (a.id === id ? { ...a, status: 'APPROVED', selected: false } : a)),
+          list.map((a) =>
+            a.id === id ? { ...a, status: 'APPROVED' as ActivityStatus, selected: false } : a,
+          ),
         ),
     });
   }
@@ -160,7 +182,9 @@ export class AdminActivitiesComponent implements OnInit {
     this.adminService.rejectActivity(id, reason).subscribe({
       next: () =>
         this.activities.update((list) =>
-          list.map((a) => (a.id === id ? { ...a, status: 'REJECTED', selected: false } : a)),
+          list.map((a) =>
+            a.id === id ? { ...a, status: 'REJECTED' as ActivityStatus, selected: false } : a,
+          ),
         ),
     });
   }
