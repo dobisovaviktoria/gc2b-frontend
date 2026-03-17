@@ -175,6 +175,39 @@
 
 </nav>
 
+@if (notification(); as notif) {
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-full max-w-sm px-4">
+    <div class="rounded-xl px-4 py-3 shadow-lg flex items-start gap-3 border"
+         [class.bg-green-50]="notif.type === 'ACTIVITY_APPROVED' || notif.type === 'USER_APPROVED'"
+         [class.border-green-200]="notif.type === 'ACTIVITY_APPROVED' || notif.type === 'USER_APPROVED'"
+         [class.bg-red-50]="notif.type === 'ACTIVITY_REJECTED' || notif.type === 'ACTIVITY_CANCELLED' || notif.type === 'USER_REJECTED'"
+         [class.border-red-200]="notif.type === 'ACTIVITY_REJECTED' || notif.type === 'ACTIVITY_CANCELLED' || notif.type === 'USER_REJECTED'"
+         [class.bg-amber-50]="notif.type === 'ACTIVITY_UPDATED'"
+         [class.border-amber-200]="notif.type === 'ACTIVITY_UPDATED'"
+      [class.bg-blue-50]="notif.type === 'TRAVEL_PLAN_UPDATED' || notif.type === 'TRAVEL_PLAN_JOINED' || notif.type === 'TRAVEL_PLAN_LEFT'"
+      [class.border-blue-200]="notif.type === 'TRAVEL_PLAN_UPDATED' || notif.type === 'TRAVEL_PLAN_JOINED' || notif.type === 'TRAVEL_PLAN_LEFT'">
+
+      <p class="text-sm font-medium flex-1"
+         [class.text-green-800]="notif.type === 'ACTIVITY_APPROVED'"
+         [class.text-red-800]="notif.type === 'ACTIVITY_REJECTED' || notif.type === 'ACTIVITY_CANCELLED' "
+         [class.text-amber-800]="notif.type === 'ACTIVITY_UPDATED'"
+        [class.text-blue-800]="notif.type === 'TRAVEL_PLAN_UPDATED' || notif.type === 'TRAVEL_PLAN_JOINED' || notif.type === 'TRAVEL_PLAN_LEFT'">
+        {{ notif.message }}
+      </p>
+
+      <button type="button"
+              class="shrink-0 opacity-60 hover:opacity-100 transition-opacity"
+              [class.text-green-800]="notif.type === 'ACTIVITY_APPROVED' || notif.type === 'USER_APPROVED'"
+              [class.text-red-800]="notif.type === 'ACTIVITY_REJECTED' || notif.type === 'ACTIVITY_CANCELLED' || notif.type === 'USER_REJECTED'"
+              [class.text-amber-800]="notif.type === 'ACTIVITY_UPDATED'"
+              (click)="notification.set(null)">
+        <ng-icon name="tablerX" size="16" />
+      </button>
+
+    </div>
+  </div>
+}
+
 @if (showReportModal()) {
   <app-report-modal (closed)="showReportModal.set(false)" />
 }
