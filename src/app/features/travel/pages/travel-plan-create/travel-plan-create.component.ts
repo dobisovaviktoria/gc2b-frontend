@@ -5,11 +5,13 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
+  OnInit,
   ViewChild,
+  computed,
   inject,
   input,
   output,
-  signal, computed,
+  signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
@@ -18,6 +20,9 @@ import {
   TravelPlanService,
   TransportMode,
 } from '../../travel-plan.service';
+import {Router} from '@angular/router';
+import {toObservable} from '@angular/core/rxjs-interop';
+import {take} from 'rxjs';
 
 interface TransportOption {
   value: TransportMode;
@@ -29,12 +34,13 @@ interface TransportOption {
   imports: [ReactiveFormsModule],
   templateUrl: './travel-plan-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
+  standalone: true,
 })
-export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
+export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly fb = inject(FormBuilder);
   private readonly zone = inject(NgZone);
+  private readonly router = inject(Router);
 
   @ViewChild('departureLocationInput') departureLocationRef!: ElementRef<HTMLInputElement>;
 
@@ -45,27 +51,15 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   readonly activityId = input.required<number>();
   readonly activityStartDateTime = input.required<string>();
   readonly activityEndDateTime = input.required<string>();
+  readonly defaultTransportMode = input<TransportMode>('CAR');
 
   readonly created = output<TravelPlan>();
   readonly cancelled = output<void>();
 
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
-
   readonly isUnlimited = signal(true);
   readonly isCostSharingEnabled = signal(false);
-
-  toggleUnlimited(): void {
-    this.isUnlimited.update((v) => !v);
-    if (this.isUnlimited()) {
-      this.form.controls.maxGroupSize.setValue(0);
-      this.form.controls.maxGroupSize.clearValidators();
-    } else {
-      this.form.controls.maxGroupSize.setValue(2);
-      this.form.controls.maxGroupSize.setValidators([Validators.required, Validators.min(2)]);
-    }
-    this.form.controls.maxGroupSize.updateValueAndValidity();
-  }
 
   readonly transportOptions: TransportOption[] = [
     { value: 'WALK', label: 'Walking' },
@@ -75,16 +69,29 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   ];
 
   readonly form = this.fb.nonNullable.group({
-    transportMode: ['WALK' as TransportMode, Validators.required],
+    transportMode: ['CAR' as TransportMode, Validators.required],
     departureLocation: ['', [Validators.required, Validators.minLength(2)]],
     departureTime: ['', Validators.required],
     maxGroupSize: [0],
     notes: [''],
   });
 
-  readonly showCostSharing = computed(() =>
-    this.form.controls.transportMode.value === 'CAR'
+  readonly showCostSharing = computed(
+    () => this.form.controls.transportMode.value === 'CAR'
   );
+
+  constructor() {
+    toObservable(this.defaultTransportMode).pipe(take(1)).subscribe(mode => {
+      this.form.controls.transportMode.setValue(mode);
+    });
+
+    this.form.controls.transportMode.valueChanges.subscribe(mode => {
+      if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
+    });
+  }
+
+  ngOnInit(): void {
+  }
 
   ngAfterViewInit(): void {
     if (typeof google === 'undefined' || !google.maps?.places) return;
@@ -93,10 +100,6 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       this.departureLocationRef.nativeElement,
       { fields: ['formatted_address', 'geometry'], componentRestrictions: { country: 'be' } },
     );
-
-    this.form.controls.transportMode.valueChanges.subscribe(mode => {
-      if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
-    });
 
     this.autocomplete.addListener('place_changed', () => {
       const place = this.autocomplete!.getPlace();
@@ -115,6 +118,18 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
     if (this.autocomplete) {
       google.maps.event.clearInstanceListeners(this.autocomplete);
     }
+  }
+
+  toggleUnlimited(): void {
+    this.isUnlimited.update((v) => !v);
+    if (this.isUnlimited()) {
+      this.form.controls.maxGroupSize.setValue(0);
+      this.form.controls.maxGroupSize.clearValidators();
+    } else {
+      this.form.controls.maxGroupSize.setValue(2);
+      this.form.controls.maxGroupSize.setValidators([Validators.required, Validators.min(2)]);
+    }
+    this.form.controls.maxGroupSize.updateValueAndValidity();
   }
 
   onSubmit(): void {
@@ -138,6 +153,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    localStorage.setItem('lastTransportMode', transportMode);
     this.isSubmitting.set(true);
     this.error.set(null);
 
@@ -156,7 +172,7 @@ export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
     this.travelPlanService.create(request).subscribe({
       next: (plan) => {
         this.isSubmitting.set(false);
-        this.created.emit(plan);
+        this.router.navigate(['/travel-plan', plan.id]);
       },
       error: () => {
         this.error.set('Could not create plan. Please try again.');
