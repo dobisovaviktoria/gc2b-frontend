@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export type TransportMode = 'CAR' | 'BIKE' | 'TRAIN' | 'WALK';
-export type TravelPlanStatus = 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+export type TravelPlanStatus = 'OPEN' | 'COMPLETED';
 export type MembershipStatus = 'PENDING' | 'CONFIRMED' | 'LEFT';
 
 export interface TravelPlanMember {
