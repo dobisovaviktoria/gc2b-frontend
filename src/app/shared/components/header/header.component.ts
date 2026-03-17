@@ -29,6 +29,7 @@ export class HeaderComponent {
   private readonly stompService = inject(StompService);
   readonly notification = signal<{ type: string; message: string } | null>(null);
 
+
   constructor() {
     this.stompService
       .watchUser('/queue/notifications')
