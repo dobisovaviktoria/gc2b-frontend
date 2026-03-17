@@ -10,6 +10,7 @@ import { ShortAddressPipe } from '../../../../shared/pipes/short-address.pipe';
   imports: [NgIcon, ShortAddressPipe],
   templateUrl: './travel-plan-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
 })
 export class TravelPlanCardComponent {
   private readonly router = inject(Router);

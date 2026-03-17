@@ -1,3 +1,5 @@
+<input #imageInput type="file" accept="image/jpeg,image/png,image/webp" class="hidden" (change)="onImageSelected($event)"/>
+
 <div class="flex flex-col min-h-screen">
   <app-header [showBack]="true"></app-header>
 
@@ -32,6 +34,13 @@
                         Edit
                       </button>
                     }
+                    <button
+                      type="button"
+                      class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                      (click)="showOptionsMenu.set(false); imageInput.click()"
+                    >
+                      {{ activity()?.imageUrl ? 'Change image' : 'Upload image' }}
+                    </button>
                     @if (isCompleted() && userService.isAdmin()) {
                       <button
                         type="button"
@@ -54,6 +63,9 @@
             }
           </div>
           <h1 class="text-2xl font-bold text-bcit-navy">{{ a.title }}</h1>
+          @if (a.imageUrl) {
+            <img [src]="a.imageUrl" alt="" class="w-full h-48 object-cover object-center rounded-xl mt-2 mb-1"/>
+          }
 
           <div class="mt-2 space-y-1.5 text-sm">
             @if (a.location) {
@@ -252,7 +264,7 @@
       } @else if (plansError()) {
         <p class="text-center text-sm text-red-400 py-4">{{ plansError() }}</p>
       } @else {
-        <div class="space-y-3">
+        <div class="space-y-2">
           @for (plan of filteredPlans(); track plan.id) {
             <app-travel-plan-card [plan]="plan" />
           }

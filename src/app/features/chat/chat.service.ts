@@ -15,6 +15,7 @@ export interface ChatResponse {
   memberIds: number[];
   lastMessageContent: string | null;
   lastMessageAt: string | null;
+  deletionDate: string | null;
 }
 
 export interface ChatMessageResponse {
@@ -94,6 +95,14 @@ export class ChatService {
         body: content,
       });
     }
+  }
+
+  extendChat(chatId: number): Observable<ChatResponse> {
+    return this.http.patch<ChatResponse>(
+      `${environment.apiUrl}/api/chats/${chatId}/extend`,
+      {},
+      { withCredentials: true },
+    );
   }
 
   disconnect(): void {

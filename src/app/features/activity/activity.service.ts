@@ -23,6 +23,7 @@ export interface Activity {
   status?: string;
   customType: string | null;
   travelPlanParticipantCount: number;
+  imageUrl: string | null;
 }
 
 export interface UpdateActivityRequest {
@@ -90,6 +91,14 @@ export class ActivityService {
 
   getMyParticipated(): Observable<Activity[]> {
     return this.http.get<Activity[]>(`${environment.apiUrl}/api/activities/my-participated`, {
+      withCredentials: true,
+    });
+  }
+
+  uploadImage(id: number, file: File): Observable<Activity> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<Activity>(`${environment.apiUrl}/api/activities/${id}/image`, formData, {
       withCredentials: true,
     });
   }
