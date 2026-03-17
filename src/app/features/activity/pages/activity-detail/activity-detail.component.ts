@@ -75,6 +75,7 @@ export class ActivityDetailComponent implements OnDestroy {
   readonly actionLoading = signal(false);
   readonly error = signal<string | null>(null);
   readonly isReactivating = signal(false);
+  readonly imagePreview = signal<string | null>(null);
 
   readonly isCreator = computed(() => {
     const a = this.activity();
@@ -308,6 +309,18 @@ export class ActivityDetailComponent implements OnDestroy {
     this.destroyAutocomplete();
     this.isEditing.set(false);
     this.error.set(null);
+  }
+
+  onImageSelected(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.activityService.uploadImage(Number(this.id()), file).subscribe({
+      next: (updated) => {
+        this.activity.set(updated);
+        this.imagePreview.set(null);
+      },
+      error: () => this.error.set('Could not upload image. Please try again.'),
+    });
   }
 
   onDelete(): void {
