@@ -14,9 +14,11 @@ import { AdminService, CsvUploadResult } from '../../../../core/admin.service';
 import { environment } from '../../../../../environments/environment';
 import { StompService } from '../../../../core/stomp.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { UserService } from '../../../../core/user.service';
+import { NgIcon } from '@ng-icons/core';
 
-type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
+type UserStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'BANNED';
+type FilterType = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED' | 'BANNED';
 
 interface AdminUser {
   id: number;
@@ -24,6 +26,7 @@ interface AdminUser {
   email: string;
   institution: string;
   status: UserStatus;
+  role: string;
   selected: boolean;
 }
 
@@ -31,20 +34,21 @@ interface AdminUser {
   selector: 'app-admin-people',
   templateUrl: './admin-people.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FooterComponent, HeaderComponent, RouterLink],
+  imports: [FooterComponent, HeaderComponent, RouterLink, NgIcon],
   standalone: true,
 })
 export class AdminPeopleComponent implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly stompService = inject(StompService);
+  readonly userService = inject(UserService);
 
   readonly searchTerm = signal('');
   readonly loading = signal(false);
   readonly users = signal<AdminUser[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
-  readonly filters: FilterType[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
   readonly apiUrl = environment.apiUrl;
 
+  readonly openMenuId = signal<number | null>(null);
   readonly uploading = signal(false);
   readonly uploadResult = signal<CsvUploadResult | null>(null);
   readonly showModal = signal(false);
@@ -81,6 +85,7 @@ export class AdminPeopleComponent implements OnInit {
             email: u.email,
             institution: u.institutionName ? 'BCIT' : 'Not assigned',
             status: (u.status as UserStatus) ?? 'PENDING',
+            role: u.role,
             selected: false,
           }));
           this.users.set(mapped);
@@ -139,6 +144,7 @@ export class AdminPeopleComponent implements OnInit {
     PENDING: this.users().filter((u) => u.status === 'PENDING').length,
     APPROVED: this.users().filter((u) => u.status === 'APPROVED').length,
     REJECTED: this.users().filter((u) => u.status === 'REJECTED').length,
+    BANNED: this.users().filter((u) => u.status === 'BANNED').length,
   }));
 
   readonly selectedCount = computed(() => this.users().filter((u) => u.selected).length);
@@ -214,6 +220,35 @@ export class AdminPeopleComponent implements OnInit {
           ),
         ),
       error: (err) => console.error(`Failed to reject user ${id}:`, err),
+    });
+  }
+
+  banSingle(id: number) {
+    if (!confirm('Ban this user? They will be deactivated but their data will be preserved.')) return;
+    this.adminService.banUser(id).subscribe({
+      next: () =>
+        this.users.update((list) =>
+          list.map((u) => (u.id === id ? { ...u, status: 'BANNED' as UserStatus } : u)),
+        ),
+      error: (err) => console.error(`Failed to ban user ${id}:`, err),
+    });
+  }
+
+  unbanSingle(id: number) {
+    this.adminService.unbanUser(id).subscribe({
+      next: () =>
+        this.users.update((list) =>
+          list.map((u) => (u.id === id ? { ...u, status: 'APPROVED' as UserStatus } : u)),
+        ),
+      error: (err) => console.error(`Failed to unban user ${id}:`, err),
+    });
+  }
+
+  deleteSingle(id: number) {
+    if (!confirm('Permanently delete this user? This cannot be undone.')) return;
+    this.adminService.deleteUser(id).subscribe({
+      next: () => this.users.update((list) => list.filter((u) => u.id !== id)),
+      error: (err) => console.error(`Failed to delete user ${id}:`, err),
     });
   }
 }
