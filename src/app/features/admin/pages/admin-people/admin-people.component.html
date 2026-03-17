@@ -5,27 +5,11 @@
     <!-- Header Row -->
     <div class="flex items-center justify-between mb-6 max-w-3xl">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
-
-      <a [href]="apiUrl + '/api/admin/users/import/template'" download
-         class="flex items-center gap-2 border border-bcit-navy-dark text-bcit-navy-dark px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy-dark hover:text-white transition-colors">
-        ⭳ Template
-      </a>
-      <!-- Upload CSV Button -->
-      <label class="cursor-pointer">
-        <input type="file" accept=".csv" class="hidden" (change)="onFileSelected($event)" />
-        <span
-          class="flex items-center gap-2 bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors"
-          [class.opacity-50]="uploading()"
-          [class.pointer-events-none]="uploading()"
-        >
-          @if (uploading()) {
-            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-            Uploading...
-          } @else {
-            ↑ Import CSV
-          }
-        </span>
-      </label>
+      <button type="button"
+              (click)="showImportModal.set(true)"
+              class="flex items-center gap-2 bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+        ↑ Import CSV
+      </button>
     </div>
 
     <!-- Bulk Action Buttons -->
@@ -156,6 +140,54 @@
   <app-footer></app-footer>
 </div>
 
+<!-- Import CSV Modal -->
+@if (showImportModal()) {
+  <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-6">
+
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-bold text-gray-900">Import Students</h2>
+        <button type="button"
+                class="text-gray-400 hover:text-gray-600"
+                (click)="showImportModal.set(false)">
+          ✕
+        </button>
+      </div>
+
+      <!-- Template hint -->
+      <div class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-5 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-700">Not sure about the format?</p>
+          <p class="text-xs text-gray-400 mt-0.5">Download and fill in the CSV template</p>
+        </div>
+        <button type="button"
+                (click)="downloadTemplate()"
+                class="text-sm font-medium text-bcit-navy underline underline-offset-2 shrink-0 ml-4">
+           Template
+        </button>
+      </div>
+
+      <!-- File input -->
+      <label class="cursor-pointer block">
+        <input type="file"
+               accept=".csv"
+               class="hidden"
+               (change)="onFileSelected($event); showImportModal.set(false)" />
+        <span class="flex items-center justify-center gap-2 w-full border-2 border-dashed border-gray-300 rounded-xl py-6 text-sm text-gray-500 hover:border-bcit-navy hover:text-bcit-navy transition-colors"
+              [class.opacity-50]="uploading()"
+              [class.pointer-events-none]="uploading()">
+          @if (uploading()) {
+            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-bcit-navy"></div>
+            Uploading...
+          } @else {
+            ↑ Choose CSV file
+          }
+        </span>
+      </label>
+
+    </div>
+  </div>
+}
 <!-- Upload Result Modal -->
 @if (showModal() && uploadResult(); as result) {
   <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
