@@ -354,31 +354,29 @@
       </ul>
     </div>
   </div>
-}
-@if (showCarbonModal() && carbonResult(); as carbon) {
+}@if (showCarbonModal() && carbonResult(); as carbon) {
   <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <!-- Modal card -->
     <div class="relative w-full max-w-[430px] bg-white rounded-2xl p-6 shadow-lg">
 
-      <!-- Close button (top-right) -->
       <button
         type="button"
         class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
-        aria-label="Close carbon modal"
         (click)="closeCarbonModal()">
         <ng-icon name="tablerX" size="20" />
       </button>
 
-      <!-- Header (carbon-focused) -->
-      <div class="text-center mb-6">
-        <p class="text-2xl mb-1">
-           Your CO₂ footprint
-        </p>
 
-      </div>
+      <!-- Carpooling context -->
+      @if (plan()?.transportMode === 'CAR' && plan()?.costSharingEnabled) {
+        <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 mb-4">
+          <p class="text-sm text-amber-700">
+            Shared between {{ plan()?.currentMemberCount }} people — each person's footprint is reduced.
+          </p>
+        </div>
+      }
 
       <!-- Carbon card -->
-      <div class="rounded-2xl p-4 mb-0"
+      <div class="rounded-2xl p-4 mb-5"
            [class.bg-green-50]="carbon.isZero"
            [class.border-green-200]="carbon.isZero"
            [class.border]="carbon.isZero"
@@ -394,31 +392,35 @@
             {{ carbon.isZero ? '0g' : carbon.gCO2 + 'g' }}
           </span>
         </div>
-
-        <!-- Message -->
+        <p class="text-sm text-gray-500 mt-1">
+          {{ transportLabel }} · {{ carbon.distanceKm.toFixed(1) }}km
+        </p>
         <div class="flex items-center gap-2">
-
-          <!-- Message -->
           <p class="text-sm font-medium"
              [class.text-green-700]="carbon.isZero"
              [class.text-blue-700]="carbon.savedVsCar > 0 && !carbon.isZero"
              [class.text-gray-600]="!carbon.isZero && carbon.savedVsCar <= 0">
-
             @if (carbon.isZero) {
               Zero emissions! You chose a green way to travel.
             } @else if (carbon.savedVsCar > 0) {
-              Great choice! You saved {{ carbon.savedVsCar }}g of CO₂ compared to driving.
+              Great choice! You saved {{ carbon.savedVsCar }}g CO₂ compared to driving solo.
             } @else {
-              This trip produces {{ carbon.gCO2 }}g of CO₂ over {{ carbon.distanceKm.toFixed(1) }} km.
+              This trip produces {{ carbon.gCO2 }}g CO₂ over {{ carbon.distanceKm.toFixed(1) }}km.
             }
-
           </p>
         </div>
-
       </div>
+
+      <button
+        type="button"
+        class="w-full py-3.5 rounded-xl bg-bcit-navy text-white font-semibold text-sm hover:opacity-90 transition-opacity"
+        (click)="closeCarbonModal()">
+        Continue
+      </button>
 
     </div>
   </div>
+
 }
 
 
@@ -455,6 +457,7 @@
           class="flex-1 py-3 rounded-xl bg-bcit-navy text-white font-semibold text-sm"
           (click)="confirmJoin()"
         >
+
           I Agree, Join Plan
         </button>
       </div>

@@ -264,23 +264,26 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
   }
 
   get transportIcon(): string {
+    const p = this.plan();
     const icons: Record<string, string> = {
       CAR: 'tablerCar',
       BIKE: 'tablerBike',
       WALK: 'tablerWalk',
       TRAIN: 'tablerBus',
     };
-    return icons[this.plan()?.transportMode ?? 'WALK'];
+    return icons[p?.transportMode ?? 'WALK'];
   }
 
   get transportLabel(): string {
+    const p = this.plan();
+    if (p?.transportMode === 'CAR' && p?.costSharingEnabled) return 'Carpooling';
     const labels: Record<string, string> = {
       CAR: 'Car',
       BIKE: 'Cycling',
       WALK: 'Walking',
       TRAIN: 'Bus / Train',
     };
-    return labels[this.plan()?.transportMode ?? 'WALK'];
+    return labels[p?.transportMode ?? 'WALK'];
   }
 
   openChat(): void {
@@ -419,28 +422,24 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
         this.plan.set(updated);
         this.actionLoading.set(false);
 
-        if (
-          p.departureLat != null &&
-          p.departureLng != null &&
-          p.activityLat != null &&
-          p.activityLng != null
-        ) {
-          const result = calculateCarbon(
-            p.transportMode,
-            p.departureLat,
-            p.departureLng,
-            p.activityLat,
-            p.activityLng,
-          );
-          this.carbonResult.set(result);
-          this.showCarbonModal.set(true);
-        }
+        const result = calculateCarbon(
+          p.transportMode,
+          p.costSharingEnabled,
+          updated.currentMemberCount,
+          p.departureLat ?? 50.85,
+          p.departureLng ?? 4.35,
+          p.activityLat ?? 50.86,
+          p.activityLng ?? 4.36,
+        );
+        this.carbonResult.set(result);
+        this.showCarbonModal.set(true);
       },
       error: () => {
         this.error.set('Could not join. Please try again.');
         this.actionLoading.set(false);
       },
     });
+
   }
 
   onLeave(): void {
