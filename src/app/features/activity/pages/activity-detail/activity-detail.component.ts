@@ -14,7 +14,7 @@ import { DatePipe } from '@angular/common';
 import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Router } from '@angular/router';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
@@ -98,13 +98,23 @@ export class ActivityDetailComponent implements OnDestroy {
     return this.isCompleted() ? plans : plans.filter((p) => p.status === 'OPEN');
   });
 
-  readonly editForm = this.fb.nonNullable.group({
-    title: ['', [Validators.required, Validators.minLength(2)]],
-    description: [''],
-    location: [''],
-    startDateTime: ['', Validators.required],
-    endDateTime: ['', Validators.required],
-  });
+  private endAfterStart(group: AbstractControl): ValidationErrors | null {
+    const start = group.get('startDateTime')?.value;
+    const end = group.get('endDateTime')?.value;
+    if (!start || !end) return null;
+    return new Date(end) > new Date(start) ? null : { endBeforeStart: true };
+  }
+
+  readonly editForm = this.fb.nonNullable.group(
+    {
+      title: ['', [Validators.required, Validators.minLength(2)]],
+      description: [''],
+      location: [''],
+      startDateTime: ['', Validators.required],
+      endDateTime: ['', Validators.required],
+    },
+    { validators: this.endAfterStart },
+  );
 
   get activityIdNumber(): number {
     return Number(this.id());
@@ -199,8 +209,8 @@ export class ActivityDetailComponent implements OnDestroy {
         location: location.trim() || null,
         locationLat: this.locationLat,
         locationLng: this.locationLng,
-        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
-        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19) + 'Z',
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19) + 'Z',
       })
       .subscribe({
         next: (updated) => {
@@ -208,8 +218,8 @@ export class ActivityDetailComponent implements OnDestroy {
           this.actionLoading.set(false);
           this.isReactivating.set(false);
         },
-        error: () => {
-          this.error.set('Could not reactivate. Please try again.');
+        error: (err) => {
+          this.error.set(err?.error?.message ?? 'Could not reactivate. Please try again.');
           this.actionLoading.set(false);
         },
       });
@@ -254,8 +264,8 @@ export class ActivityDetailComponent implements OnDestroy {
         location: location.trim() || null,
         locationLat: this.locationLat,
         locationLng: this.locationLng,
-        startDateTime: new Date(startDateTime).toISOString().slice(0, 19),
-        endDateTime: new Date(endDateTime).toISOString().slice(0, 19),
+        startDateTime: new Date(startDateTime).toISOString().slice(0, 19) + 'Z',
+        endDateTime: new Date(endDateTime).toISOString().slice(0, 19) + 'Z',
       })
       .subscribe({
         next: (updated) => {

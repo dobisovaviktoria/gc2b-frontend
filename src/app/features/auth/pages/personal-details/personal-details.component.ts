@@ -32,8 +32,8 @@ export class PersonalDetailsComponent {
 
   constructor() {
     this.personalForm = this.fb.group({
-      firstName: ['', [Validators.required, Validators.minLength(2)]],
-      lastName: ['', [Validators.required, Validators.minLength(2)]],
+      firstName: [{ value: '', disabled: true }],
+      lastName: [{ value: '', disabled: true }],
       email: [{ value: '', disabled: true }],
       phoneNumber: ['', [Validators.pattern('^[0-9+\\s-]+$')]],
       address: [''],

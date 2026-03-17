@@ -13,6 +13,8 @@ export interface ChatResponse {
   status: 'ACTIVE' | 'ARCHIVED';
   createdAt: string;
   memberIds: number[];
+  lastMessageContent: string | null;
+  lastMessageAt: string | null;
 }
 
 export interface ChatMessageResponse {
@@ -22,6 +24,7 @@ export interface ChatMessageResponse {
   senderName: string;
   content: string;
   sentAt: string;
+  deleted: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -53,6 +56,13 @@ export class ChatService {
     return this.http.get<ChatResponse>(`${environment.apiUrl}/api/chats/${chatId}`, {
       withCredentials: true,
     });
+  }
+
+  deleteMessage(chatId: number, messageId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${environment.apiUrl}/api/chats/${chatId}/messages/${messageId}`,
+      { withCredentials: true },
+    );
   }
 
   connect(chatId: number, onMessage: (msg: ChatMessageResponse) => void, onError?: (err: string) => void): void {

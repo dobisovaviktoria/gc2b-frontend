@@ -57,6 +57,26 @@
         </select>
       </div>
 
+      <!-- Custom type (OTHER only) -->
+      @if (isOtherType) {
+        <div class="space-y-1">
+          <label class="text-sm font-medium" for="customType">
+            What kind of activity? <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="customType"
+            type="text"
+            formControlName="customType"
+            placeholder="e.g. Birthday party, Hackathon, Volunteer work..."
+            class="navy-card w-full text-sm placeholder:text-white/40 outline-none"
+            autocomplete="off"
+          />
+          @if (form.hasError('customTypeRequired') && form.controls.customType.touched) {
+            <p class="text-red-400 text-xs">Please describe the activity type.</p>
+          }
+        </div>
+      }
+
       <!-- Location -->
       <div class="space-y-1">
         <label class="text-sm font-medium" for="location">Location</label>

@@ -38,6 +38,8 @@ import {
   tablerMap,
   tablerRefresh,
   tablerGasStation,
+  tablerMoodSmile,
+  tablerTrash,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -80,4 +82,6 @@ export const APP_ICONS = {
   tablerMap,
   tablerRefresh,
   tablerGasStation,
+  tablerMoodSmile,
+  tablerTrash,
 };
