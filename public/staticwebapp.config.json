@@ -1,26 +1,4 @@
 {
-  "routes": [
-    {
-      "route": "/api/*",
-      "rewrite": "https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/api/*"
-    },
-    {
-      "route": "/oauth2/*",
-      "rewrite": "https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/oauth2/*"
-    },
-    {
-      "route": "/login/oauth2/*",
-      "rewrite": "https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/login/oauth2/*"
-    },
-    {
-      "route": "/logout",
-      "rewrite": "https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/logout"
-    },
-    {
-      "route": "/ws/*",
-      "rewrite": "https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/ws/*"
-    }
-  ],
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": ["/assets/*", "/*.{css,js,ico,png,jpg,svg}"]
