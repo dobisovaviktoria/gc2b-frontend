@@ -154,11 +154,15 @@
             [routerLink]="['/activity', activity.id]"
             class="flex bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-200"
           >
-            <!-- Activity type icon -->
-            <div class="w-28 shrink-0 flex items-center justify-center rounded-none"
-                 [class]="activityTypeBg(activity.activityType)">
-              <ng-icon [name]="activityTypeIcon(activity.activityType)" size="32" class="text-white/90"/>
-            </div>
+            <!-- Cover image or activity type icon -->
+            @if (activity.imageUrl) {
+              <img [src]="activity.imageUrl" alt="" class="w-28 shrink-0 h-full object-cover object-center"/>
+            } @else {
+              <div class="w-28 shrink-0 flex items-center justify-center rounded-none"
+                   [class]="activityTypeBg(activity.activityType)">
+                <ng-icon [name]="activityTypeIcon(activity.activityType)" size="32" class="text-white/90"/>
+              </div>
+            }
 
             <!-- Info -->
             <div class="flex flex-col justify-center gap-1 px-4 py-3 flex-1 min-w-0">

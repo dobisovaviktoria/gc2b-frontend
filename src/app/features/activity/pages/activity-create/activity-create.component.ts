@@ -36,6 +36,8 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
   readonly isSubmitting = signal(false);
   readonly error = signal<string | null>(null);
   readonly createdActivityId = signal<number | null>(null);
+  readonly imagePreview = signal<string | null>(null);
+  private selectedImageFile: File | null = null;
 
   readonly activityTypes: { value: ActivityType; label: string }[] = [
     { value: 'CLASS', label: 'Class' },
@@ -95,8 +97,17 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  onImageSelected(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.selectedImageFile = file;
+    const reader = new FileReader();
+    reader.onload = (e) => this.imagePreview.set(e.target?.result as string);
+    reader.readAsDataURL(file);
+  }
+
   dismissModal(): void {
-    this.router.navigate(['/activity', this.createdActivityId()]);
+    this.router.navigate(['/activity', this.createdActivityId()], { replaceUrl: true });
   }
 
   onSubmit(): void {
@@ -127,11 +138,21 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
       })
       .subscribe({
         next: (activity) => {
-          this.isSubmitting.set(false);
-          if (activity.status === 'PENDING') {
-            this.createdActivityId.set(activity.id);
+          const navigate = () => {
+            this.isSubmitting.set(false);
+            if (activity.status === 'PENDING') {
+              this.createdActivityId.set(activity.id);
+            } else {
+              this.router.navigate(['/activity', activity.id], { replaceUrl: true });
+            }
+          };
+          if (this.selectedImageFile) {
+            this.activityService.uploadImage(activity.id, this.selectedImageFile).subscribe({
+              next: () => navigate(),
+              error: () => navigate(),
+            });
           } else {
-            this.router.navigate(['/activity', activity.id]);
+            navigate();
           }
         },
         error: () => {

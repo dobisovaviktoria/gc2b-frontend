@@ -98,6 +98,28 @@ export class AdminService {
     );
   }
 
+  deleteUser(userId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/api/admin/users/${userId}`, {
+      withCredentials: true,
+    });
+  }
+
+  banUser(userId: number): Observable<User> {
+    return this.http.post<User>(
+      `${this.apiUrl}/api/admin/users/${userId}/ban`,
+      {},
+      { withCredentials: true },
+    );
+  }
+
+  unbanUser(userId: number): Observable<User> {
+    return this.http.post<User>(
+      `${this.apiUrl}/api/admin/users/${userId}/unban`,
+      {},
+      { withCredentials: true },
+    );
+  }
+
   importUsers(file: File): Observable<CsvUploadResult> {
     const formData = new FormData();
     formData.append('file', file);
