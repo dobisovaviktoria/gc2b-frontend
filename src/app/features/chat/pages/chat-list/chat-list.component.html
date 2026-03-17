@@ -26,14 +26,13 @@
               }
             </div>
             @if (chat.lastMessageContent) {
-              <p class="text-sm text-white/70 truncate mt-0.5">
-                {{ chat.lastMessageContent }}
-              </p>
+              <p class="text-sm text-white/70 truncate mt-0.5">{{ chat.lastMessageContent }}</p>
             } @else {
-              <p class="text-sm text-white/50 italic truncate mt-0.5">
-                {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
-              </p>
+              <p class="text-sm text-white/40 italic truncate mt-0.5">No messages yet</p>
             }
+            <p class="text-xs text-white/40 mt-1">
+              {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
+            </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             @if (chat.status === 'ARCHIVED') {
