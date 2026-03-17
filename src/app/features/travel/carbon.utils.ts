@@ -30,13 +30,22 @@ function haversineKm(
 
 export function calculateCarbon(
   transportMode: string,
+  costSharingEnabled: boolean,
+  memberCount: number,
   departureLat: number,
   departureLng: number,
   destLat: number,
   destLng: number,
 ): CarbonResult {
   const distanceKm = haversineKm(departureLat, departureLng, destLat, destLng);
-  const factor = EMISSION_FACTORS[transportMode.toUpperCase()] ?? 171;
+
+  let factor: number;
+  if (transportMode === 'CAR' && costSharingEnabled) {
+    factor = 171 / Math.max(memberCount, 1);
+  } else {
+    factor = EMISSION_FACTORS[transportMode.toUpperCase()] ?? 171;
+  }
+
   const gCO2 = Math.round(distanceKm * factor);
   const carCO2 = Math.round(distanceKm * 171);
   const savedVsCar = carCO2 - gCO2;

@@ -61,19 +61,19 @@ export class ReportModalComponent implements OnInit {
             this.activities.set(items);
         }
 
-        if (cat === 'travelplan') {
-            this.loading.set(true);
-            this.travelPlanService.getMyJoined().subscribe({
-                next: (plans) => {
-                    this.travelPlans.set(plans.map(p => ({
-                        id: p.id,
-                        label: `${p.activityName ?? 'Activity'} · ${this.formatMode(p.transportMode)}`,
-                    })));
-                    this.loading.set(false);
-                },
-                error: () => this.loading.set(false),
-            });
-        }
+      if (cat === 'travelplan') {
+        this.loading.set(true);
+        this.travelPlanService.getMyJoined().subscribe({
+          next: (plans) => {
+            this.travelPlans.set(plans.map(p => ({
+              id: p.id,
+              label: `${p.activityName ?? 'Activity'} · ${p.costSharingEnabled && p.transportMode === 'CAR' ? 'Carpooling' : this.formatMode(p.transportMode)}`,
+            })));
+            this.loading.set(false);
+          },
+          error: () => this.loading.set(false),
+        });
+      }
 
         if (cat === 'chat') {
             this.loading.set(true);
@@ -90,12 +90,12 @@ export class ReportModalComponent implements OnInit {
         }
     }
 
-    private formatMode(mode: string | null): string {
-        const map: Record<string, string> = {
-            CAR: 'Car', BIKE: 'Cycling', WALK: 'Walking', TRAIN: 'Bus / Train',
-        };
-        return mode ? (map[mode] ?? mode) : '';
-    }
+  private formatMode(mode: string | null): string {
+    const map: Record<string, string> = {
+      CAR: 'Car', BIKE: 'Cycling', WALK: 'Walking', TRAIN: 'Bus / Train',
+    };
+    return mode ? (map[mode] ?? mode) : '';
+  }
 
     get currentItems(): { id: number; label: string }[] {
         const cat = this.category();
