@@ -1,4 +1,5 @@
 import {
+  tablerFlag,
   tablerQuestionMark,
   tablerArrowLeft,
   tablerAdjustments,
@@ -41,6 +42,7 @@ import {
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
+  tablerFlag,
   tablerQuestionMark,
   tablerArrowLeft,
   tablerAdjustments,

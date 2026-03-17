@@ -95,4 +95,10 @@ export class TravelPlanService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/${id}`, { withCredentials: true });
   }
+
+  getMyJoined(): Observable<TravelPlan[]> {
+    return this.http.get<TravelPlan[]>(`${this.base}/my-joined`, {
+      withCredentials: true,
+    });
+  }
 }

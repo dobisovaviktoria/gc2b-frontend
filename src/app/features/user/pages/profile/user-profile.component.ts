@@ -40,6 +40,7 @@ export interface UserProfile {
   imports: [HeaderComponent, FooterComponent, ReactiveFormsModule, RouterLink, NgIcon, DatePipe],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true
 })
 export class UserProfileComponent implements OnInit {
   private readonly http = inject(HttpClient);
