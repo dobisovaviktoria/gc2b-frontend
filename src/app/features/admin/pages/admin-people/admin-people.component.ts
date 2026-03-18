@@ -47,6 +47,7 @@ export class AdminPeopleComponent implements OnInit {
   readonly users = signal<AdminUser[]>([]);
   readonly activeFilter = signal<FilterType>('ALL');
   readonly apiUrl = environment.apiUrl;
+  readonly showImportModal = signal(false);
 
   readonly openMenuId = signal<number | null>(null);
   readonly uploading = signal(false);
@@ -220,6 +221,20 @@ export class AdminPeopleComponent implements OnInit {
           ),
         ),
       error: (err) => console.error(`Failed to reject user ${id}:`, err),
+    });
+  }
+
+  downloadTemplate(): void {
+    this.adminService.downloadTemplate().subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'students-template.csv';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: () => console.error('Failed to download template'),
     });
   }
 

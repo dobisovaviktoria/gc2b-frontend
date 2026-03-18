@@ -127,4 +127,11 @@ export class AdminService {
       withCredentials: true,
     });
   }
+
+  downloadTemplate(): Observable<Blob> {
+    return this.http.get(`${environment.apiUrl}/api/admin/users/import/template`, {
+      withCredentials: true,
+      responseType: 'blob',
+    });
+  }
 }
