@@ -31,7 +31,6 @@ export class HeaderComponent {
 
   readonly isAdmin = this.userService.isAdmin;
   readonly currentUser = this.userService.currentUser;
-  readonly canAccessApp = this.userService.canAccessApp;
   readonly notifications = this.notificationService.notifications;
   readonly unreadCount = this.notificationService.unreadCount;
 

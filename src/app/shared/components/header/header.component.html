@@ -87,7 +87,10 @@
               </div>
               <div class="overflow-y-auto flex-1">
                 @if (notifications().length === 0) {
-                  <p class="text-sm text-gray-400 text-center py-8">No notifications</p>
+                  <div class="text-center py-8 flex flex-col items-center gap-1">
+                    <ng-icon name="tablerConfetti" size="28" class="text-gray-300" />
+                    <p class="text-sm text-gray-400">You're all caught up!</p>
+                  </div>
                 }
                 @for (notif of notifications(); track notif.id) {
                   <div class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
@@ -160,7 +163,10 @@
             </div>
             <div class="overflow-y-auto flex-1">
               @if (notifications().length === 0) {
-                <p class="text-sm text-gray-400 text-center py-8">No notifications</p>
+                <div class="text-center py-8 flex flex-col items-center gap-1">
+                  <ng-icon name="tablerConfetti" size="28" class="text-gray-300" />
+                  <p class="text-sm text-gray-400">You're all caught up!</p>
+                </div>
               }
               @for (notif of notifications(); track notif.id) {
                 <div class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
