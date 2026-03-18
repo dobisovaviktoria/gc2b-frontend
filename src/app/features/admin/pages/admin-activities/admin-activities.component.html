@@ -2,8 +2,9 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
+  <div class="page-content">
     <!-- Header Row -->
-    <div class="flex items-center justify-between mb-4 max-w-3xl">
+    <div class="flex items-center justify-between mb-4">
       <h1 class="text-2xl font-bold text-bcit-navy">Activity Dashboard</h1>
       <a
         routerLink="/admin/activities/create"
@@ -14,7 +15,7 @@
     </div>
 
     <!-- Search + Bulk Actions -->
-    <div class="flex flex-col gap-2 mb-4 max-w-3xl">
+    <div class="flex flex-col gap-2 mb-4">
       <input
         type="text"
         placeholder="Search by title, location, or creator..."
@@ -40,34 +41,65 @@
     </div>
 
     <!-- Filters -->
-    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-4 max-w-3xl">
-      @for (f of filters; track f) {
-        <button
-          (click)="activeFilter.set(f)"
-          class="flex flex-col items-center justify-center px-2 py-2 rounded-full text-xs font-medium transition-all border text-center leading-tight"
-          [class.bg-bcit-navy-dark]="activeFilter() === f"
-          [class.text-white]="activeFilter() === f"
-          [class.border-bcit-navy-dark]="activeFilter() === f"
-          [class.bg-white]="activeFilter() !== f"
-          [class.text-gray-600]="activeFilter() !== f"
-          [class.border-gray-200]="activeFilter() !== f"
-        >
-          <span>{{ f }}</span>
-          <span class="opacity-70">({{ counts()[f] }})</span>
-        </button>
-      }
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-8">
+      <button
+        (click)="activeFilter.set('ALL')"
+        class="px-4 py-1.5 rounded-full text-sm font-medium transition-all border w-full sm:w-auto"
+        [class.bg-bcit-navy-dark]="activeFilter() === 'ALL'"
+        [class.text-white]="activeFilter() === 'ALL'"
+        [class.border-bcit-navy-dark]="activeFilter() === 'ALL'"
+        [class.bg-white]="activeFilter() !== 'ALL'"
+        [class.text-gray-600]="activeFilter() !== 'ALL'"
+        [class.border-gray-200]="activeFilter() !== 'ALL'"
+      >
+        ALL <span class="ml-1 opacity-70">({{ counts()['ALL'] }})</span>
+      </button>
+
+      <div class="flex gap-2 sm:contents">
+        @for (f of ['PENDING', 'APPROVED']; track f) {
+          <button
+            (click)="activeFilter.set($any(f))"
+            class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
+            [class.bg-bcit-navy-dark]="activeFilter() === f"
+            [class.text-white]="activeFilter() === f"
+            [class.border-bcit-navy-dark]="activeFilter() === f"
+            [class.bg-white]="activeFilter() !== f"
+            [class.text-gray-600]="activeFilter() !== f"
+            [class.border-gray-200]="activeFilter() !== f"
+          >
+            {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+          </button>
+        }
+      </div>
+
+      <div class="flex gap-2 sm:contents">
+        @for (f of ['REJECTED', 'COMPLETED']; track f) {
+          <button
+            (click)="activeFilter.set($any(f))"
+            class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
+            [class.bg-bcit-navy-dark]="activeFilter() === f"
+            [class.text-white]="activeFilter() === f"
+            [class.border-bcit-navy-dark]="activeFilter() === f"
+            [class.bg-white]="activeFilter() !== f"
+            [class.text-gray-600]="activeFilter() !== f"
+            [class.border-gray-200]="activeFilter() !== f"
+          >
+            {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+          </button>
+        }
+      </div>
     </div>
 
     <!-- Loading -->
     @if (loading()) {
       <div class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-bcit-navy"></div>
+        <div class="animate-spin rounded-xl h-10 w-10 border-b-2 border-bcit-navy"></div>
       </div>
     }
 
     <!-- List -->
     @if (!loading()) {
-      <div class="space-y-4 max-w-3xl">
+      <div class="space-y-4">
         @for (activity of sortedActivities(); track activity.id) {
           <div
             class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
@@ -86,7 +118,7 @@
                   <h2 class="text-lg font-semibold text-gray-900">{{ activity.title }}</h2>
                   <!-- Status Badge -->
                   <span
-                    class="text-xs px-2 py-0.5 rounded-full font-medium"
+                    class="text-xs px-2 py-0.5 rounded-xl font-medium"
                     [class.bg-yellow-100]="activity.status === 'PENDING'"
                     [class.text-yellow-700]="activity.status === 'PENDING'"
                     [class.bg-green-100]="activity.status === 'APPROVED'"
@@ -164,6 +196,7 @@
         }
       </div>
     }
+  </div>
   </main>
 
   <app-footer></app-footer>

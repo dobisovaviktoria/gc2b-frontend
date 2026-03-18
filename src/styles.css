@@ -24,6 +24,10 @@ html {
     @apply w-full max-w-7xl mx-auto px-4;
   }
 
+  .page-content {
+    @apply w-full max-w-3xl mx-auto;
+  }
+
   .btn-primary {
     @apply bg-bcit-navy hover:bg-bcit-navy-dark text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bcit-navy;
   }
@@ -40,10 +44,22 @@ html {
     background-color: white;
   }
 
+  @media (min-width: 768px) {
+    .app-container {
+      max-width: none;
+    }
+  }
+
   .sidebar {
     transform: translateX(100%);
     transition: transform 300ms ease-in-out;
     right: max(0px, calc((100vw - 430px) / 2));
+  }
+
+  @media (min-width: 768px) {
+    .sidebar {
+      right: 0;
+    }
   }
 
   .sidebar.is-open {
