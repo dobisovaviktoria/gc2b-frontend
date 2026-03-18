@@ -114,16 +114,10 @@
   <!-- Role Badge -->
   @if (currentUser(); as user) {
     <div class="px-5 py-4 border-b border-white/20">
-      <p class="text-white font-medium text-sm truncate">{{ user.name }}</p>
-      <span class="inline-block mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full"
-            [class.bg-green-400]="user.role === 'ADMIN'"
-            [class.text-green-900]="user.role === 'ADMIN'"
-            [class.bg-purple-400]="user.role === 'SUPERADMIN'"
-            [class.text-purple-900]="user.role === 'SUPERADMIN'"
-            [class.bg-gray-300]="user.role === 'STUDENT'"
-            [class.text-gray-800]="user.role === 'STUDENT'">
-        {{ user.role }}
-      </span>
+      <p class="text-white font-medium font-bold text-m truncate">{{ user.name }}</p>
+      <span class="inline-block mt-1 text-xs font-semibold px-1.5 py-px rounded-full bg-gray-100 text-gray-700">
+  {{ user.role }}
+</span>
     </div>
   }
 
