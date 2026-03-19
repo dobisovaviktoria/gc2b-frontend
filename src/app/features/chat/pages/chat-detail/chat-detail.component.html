@@ -1,6 +1,7 @@
 <div class="flex flex-col h-dvh" (click)="clearActiveMessage()">
   <app-header [showBack]="true"></app-header>
 
+  <div class="page-content flex-1 flex flex-col min-h-0">
   <!-- Message list -->
   <div #messageList class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-0.5 bg-gray-100">
     @if (error()) {
@@ -81,13 +82,18 @@
     }
 
     @if (messages().length === 0 && !error()) {
-      <p class="text-gray-400 text-sm text-center mt-8">No messages yet. Say hello!</p>
+      <div class="flex flex-col items-center gap-2 mt-12">
+        <ng-icon name="tablerMessage" size="36" class="text-gray-300" />
+        <p class="text-sm font-semibold text-gray-400">No messages yet.</p>
+        <p class="text-xs text-gray-400">Be the first to say something.</p>
+      </div>
     }
   </div>
 
   <!-- Archived banner / Input bar -->
   @if (isArchived()) {
-    <div class="border-t border-gray-200 bg-gray-50 px-4 py-3 text-center text-sm text-gray-400">
+    <div class="border-t border-amber-200 bg-amber-50 px-4 py-3 flex items-center justify-center gap-2 text-sm text-amber-700">
+      <ng-icon name="tablerArchive" size="16" />
       This chat is archived — the activity has ended.
     </div>
   } @else {
@@ -136,4 +142,5 @@
       </button>
     </div>
   }
+  </div>
 </div>

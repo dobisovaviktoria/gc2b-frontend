@@ -1,8 +1,8 @@
-<app-header />
+<app-header [showBack]="true" />
 
-<main class="max-w-2xl mx-auto px-4 py-8 pb-16">
+<main class="page-content px-4 pt-10 pb-16">
 
-    <h1 class="text-2xl font-medium text-gray-900 mb-1">Frequently asked questions</h1>
+    <h1 class="text-2xl font-medium text-gray-900 mb-1">Frequently Asked Questions</h1>
     <p class="text-sm text-gray-500 mb-8">Everything you need to know about using GC²B.</p>
 
     @for (section of sections; track section.title) {
@@ -18,12 +18,11 @@
                             class="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-gray-50 transition-colors"
                             (click)="toggle(getKey(section.title, i))">
                         <span class="text-sm font-medium text-gray-900">{{ item.question }}</span>
-                        <svg
-                                class="w-4 h-4 text-gray-400 transition-transform duration-200 flex-shrink-0"
-                                [class.rotate-180]="openIndex() === getKey(section.title, i)"
-                                viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 6l4 4 4-4"/>
-                        </svg>
+                        <ng-icon
+                                name="tablerChevronDown"
+                                size="16"
+                                class="text-gray-400 transition-transform duration-200 shrink-0"
+                                [class.rotate-180]="openIndex() === getKey(section.title, i)" />
                     </button>
 
                     @if (openIndex() === getKey(section.title, i)) {

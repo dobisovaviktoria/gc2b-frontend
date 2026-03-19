@@ -1,9 +1,9 @@
 <div class="flex flex-col min-h-screen">
   <app-header></app-header>
 
-  <main class="content-wrapper py-5 flex-1">
-    <h1 class="text-2xl font-bold text-bcit-navy mb-1 text-center">All Activities</h1>
-    <p class="text-sm text-gray-400 text-center mb-4">Every event is better with company.</p>
+  <main class="page-content px-4 pt-10 pb-5 flex-1">
+    <h1 class="text-2xl font-bold text-bcit-navy mb-1">All Activities</h1>
+    <p class="text-sm text-gray-400 mb-4">Every event is better with company.</p>
 
     @if (error()) {
       <p class="text-center text-sm text-red-500 mb-4">{{ error() }}</p>
@@ -56,8 +56,7 @@
           <ng-icon name="tablerAdjustments" size="16"/>
           Filter by
           @if (activeFilterCount() > 0) {
-            <span
-              class="ml-1 bg-yellow-300 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+            <span class="ml-1 bg-yellow-300 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
               {{ activeFilterCount() }}
             </span>
           }
@@ -72,11 +71,11 @@
 
       <!-- Filter panel -->
       @if (showFilters()) {
-        <div class="bg-white border border-gray-200 rounded-2xl p-4 mb-5 space-y-4 shadow-sm">
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 mb-5 space-y-4 shadow-sm animate-fade-in">
 
           <!-- Filter by activity type -->
           <div>
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by activity type</p>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Activity type</p>
             <div class="flex flex-wrap gap-2">
               @for (chip of typeChips; track chip.value) {
                 <button
@@ -100,7 +99,7 @@
 
           <!-- Filter by time -->
           <div>
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Filter by time</p>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Time</p>
             <div class="flex flex-wrap gap-2">
               @for (chip of dateChips; track chip.value) {
                 <button
@@ -229,9 +228,9 @@
       <p class="text-xs text-gray-400">Nothing catching your eye?</p>
       <a routerLink="/activity/new"
          class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
-                border border-gray-200 hover:shadow-lg
+                border border-gray-200 hover:shadow-lg hover:-translate-y-0.5
                 text-sm font-semibold text-gray-700 transition-all duration-200">
-        <span class="text-lg leading-none text-yellow-300">+</span>
+        <span class="text-lg leading-none text-yellow-400">+</span>
         Create an activity
       </a>
     </div>
