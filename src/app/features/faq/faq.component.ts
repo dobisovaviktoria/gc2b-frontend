@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import faqData from './faq.data.json';
+import { NgIcon } from '@ng-icons/core';
 
 interface FaqItem {
   question: string;
@@ -17,7 +18,7 @@ interface FaqSection {
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [HeaderComponent],
+  imports: [HeaderComponent, NgIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './faq.component.html',
 })

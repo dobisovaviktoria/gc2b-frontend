@@ -44,6 +44,7 @@ import {
   tablerTrash,
   tablerSortAscending,
   tablerSortDescending,
+  tablerArchive,
 } from '@ng-icons/tabler-icons';
 
 export const APP_ICONS = {
@@ -92,4 +93,5 @@ export const APP_ICONS = {
   tablerTrash,
   tablerSortAscending,
   tablerSortDescending,
+  tablerArchive,
 };
