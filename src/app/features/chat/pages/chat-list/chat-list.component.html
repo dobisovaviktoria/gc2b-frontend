@@ -1,11 +1,12 @@
 <div class="flex flex-col min-h-screen">
   <app-header [showBack]="true"></app-header>
 
-  <main class="page-content px-4 py-4 flex flex-col gap-3 flex-1">
+  <main class="page-content px-4 pt-10 pb-4 flex flex-col gap-3 flex-1">
     <h1 class="text-2xl font-bold text-bcit-navy animate-fade-in-up">My Chats</h1>
+    <p class="text-sm text-gray-400 -mt-1">Your group chats, all in one place.</p>
 
     <!-- Status filter + sort -->
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center justify-between gap-2 mb-3">
       @if (userService.isAdmin()) {
         <div class="flex gap-2">
           @for (f of ['ALL', 'ACTIVE', 'ARCHIVED']; track f) {
