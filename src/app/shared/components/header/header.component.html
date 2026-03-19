@@ -17,30 +17,39 @@
     <nav class="hidden md:flex justify-center items-center gap-1" aria-label="Main navigation">
       @if (isAdmin()) {
         <a routerLink="/admin"
+           routerLinkActive="bg-gray-100 text-bcit-navy"
+           [routerLinkActiveOptions]="{exact: true}"
            class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
           <ng-icon name="tablerShield" size="18" />
           Admin
         </a>
       }
       <a routerLink="/activity"
+         routerLinkActive="bg-gray-100 text-bcit-navy"
+         [routerLinkActiveOptions]="{exact: true}"
          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
         <ng-icon name="tablerCalendar" size="18" />
         Activities
       </a>
       @if (isAdmin()) {
         <a routerLink="/admin/people"
+           routerLinkActive="bg-gray-100 text-bcit-navy"
+           [routerLinkActiveOptions]="{exact: true}"
            class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
           <ng-icon name="tablerUsers" size="18" />
           People
         </a>
       }
       <a routerLink="/chat"
+         routerLinkActive="bg-gray-100 text-bcit-navy"
+         [routerLinkActiveOptions]="{exact: true}"
          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
         <ng-icon name="tablerMessage" size="18" />
         Chats
       </a>
       @if (currentUser(); as user) {
         <a [routerLink]="['/user/profile', user.id]"
+           routerLinkActive="bg-gray-100 text-bcit-navy"
            class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
           <ng-icon name="tablerUser" size="18" />
           Profile
@@ -226,7 +235,7 @@
   <!-- Role Badge -->
   @if (currentUser(); as user) {
     <div class="px-5 py-4 border-b border-white/20">
-      <p class="text-white font-medium font-bold text-m truncate">{{ user.name }}</p>
+      <p class="text-white font-bold truncate">{{ user.name }}</p>
       <span class="inline-block mt-1 text-xs font-semibold px-1.5 py-px rounded-full bg-gray-100 text-gray-700">
         {{ user.role }}
       </span>
@@ -239,6 +248,8 @@
     @if (isAdmin()) {
       <li>
         <a routerLink="/admin"
+           routerLinkActive="bg-white/15"
+           [routerLinkActiveOptions]="{exact: true}"
            class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
            (click)="isMenuOpen.set(false)">
           <ng-icon name="tablerShield" size="20" />
@@ -249,6 +260,8 @@
 
     <li>
       <a routerLink="/activity"
+         routerLinkActive="bg-white/15"
+         [routerLinkActiveOptions]="{exact: true}"
          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
          (click)="isMenuOpen.set(false)">
         <ng-icon name="tablerCalendar" size="20" />
@@ -258,6 +271,8 @@
 
     <li>
       <a routerLink="/chat"
+         routerLinkActive="bg-white/15"
+         [routerLinkActiveOptions]="{exact: true}"
          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
          (click)="isMenuOpen.set(false)">
         <ng-icon name="tablerMessage" size="20" />
@@ -268,6 +283,8 @@
     @if (isAdmin()) {
       <li>
         <a routerLink="/admin/people"
+           routerLinkActive="bg-white/15"
+           [routerLinkActiveOptions]="{exact: true}"
            class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
            (click)="isMenuOpen.set(false)">
           <ng-icon name="tablerUsers" size="20" />
@@ -279,6 +296,7 @@
     <li>
       @if (currentUser(); as user) {
         <a [routerLink]="['/user/profile', user.id]"
+           routerLinkActive="bg-white/15"
            class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
            (click)="isMenuOpen.set(false)">
           <ng-icon name="tablerUser" size="20" />
@@ -289,6 +307,8 @@
 
     <li class="pt-2 mt-2 border-t border-white/20">
       <a routerLink="/faq"
+         routerLinkActive="bg-white/15"
+         [routerLinkActiveOptions]="{exact: true}"
          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
          (click)="isMenuOpen.set(false)">
         <ng-icon name="tablerQuestionMark" size="20" />
