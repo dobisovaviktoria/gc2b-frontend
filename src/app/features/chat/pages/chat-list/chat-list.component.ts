@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ChatService, ChatResponse } from '../../chat.service';
 import { UserService } from '../../../../core/user.service';
+
+type SortOrder = 'recent' | 'oldest';
+type StatusFilter = 'ALL' | 'ACTIVE' | 'ARCHIVED';
 
 @Component({
   selector: 'app-chat-list',
@@ -19,6 +22,25 @@ export class ChatListComponent implements OnInit {
   readonly chats = signal<ChatResponse[]>([]);
   readonly error = signal<string | null>(null);
   readonly loading = signal(true);
+  readonly sortOrder = signal<SortOrder>('recent');
+  readonly statusFilter = signal<StatusFilter>('ALL');
+
+  readonly displayedChats = computed(() => {
+    let result = this.chats();
+
+    if (!this.userService.isAdmin()) {
+      result = result.filter(c => c.status !== 'ARCHIVED');
+    } else if (this.statusFilter() !== 'ALL') {
+      result = result.filter(c => c.status === this.statusFilter());
+    }
+
+    return [...result].sort((a, b) => {
+      const aTime = a.lastMessageAt ?? a.createdAt;
+      const bTime = b.lastMessageAt ?? b.createdAt;
+      const diff = new Date(bTime).getTime() - new Date(aTime).getTime();
+      return this.sortOrder() === 'recent' ? diff : -diff;
+    });
+  });
 
   transportLabel(mode: string | null): string {
     const labels: Record<string, string> = {

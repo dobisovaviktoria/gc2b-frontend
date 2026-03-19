@@ -2,19 +2,21 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
+  <div class="page-content">
     <!-- Header Row -->
-    <div class="flex items-center justify-between mb-6 max-w-3xl">
+    <div class="flex items-center justify-between mb-1">
       <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
       <button type="button"
               (click)="showImportModal.set(true)"
-              class="flex items-center gap-2 bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors">
+              class="flex items-center gap-1.5 bg-bcit-navy-dark text-white px-3 py-1.5 rounded-lg font-medium text-xs hover:bg-bcit-navy transition-colors">
         ↑ Import CSV
       </button>
     </div>
+    <p class="text-sm text-gray-400 mb-6">Approve, monitor, and manage members.</p>
 
     <!-- Bulk Action Buttons -->
     @if (selectedCount() > 0) {
-      <div class="flex gap-2 mb-6 max-w-3xl">
+      <div class="flex gap-2 mb-6">
         <button
           (click)="approveSelected()"
           [disabled]="loading()"
@@ -33,7 +35,7 @@
     }
 
     <!-- Search -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-6 max-w-3xl">
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
       <input
         type="text"
         placeholder="Search by name, email, or institution..."
@@ -43,7 +45,7 @@
     </div>
 
     <!-- Filter Tabs -->
-    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-8 max-w-3xl">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-8">
       <button
         (click)="activeFilter.set('ALL')"
         class="px-4 py-1.5 rounded-full text-sm font-medium transition-all border w-full sm:w-auto"
@@ -95,13 +97,13 @@
     <!-- Loading -->
     @if (loading()) {
       <div class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-bcit-navy"></div>
+        <div class="animate-spin rounded-xl h-10 w-10 border-b-2 border-bcit-navy"></div>
       </div>
     }
 
     <!-- Users List -->
     @if (!loading()) {
-      <div class="space-y-4 max-w-3xl">
+      <div class="space-y-4">
         @for (user of filteredUsers(); track user.id) {
           <div
             class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
@@ -119,7 +121,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="text-lg font-semibold text-gray-900">{{ user.name }}</h2>
                   <span
-                    class="text-xs px-2 py-0.5 rounded-full font-medium"
+                    class="text-xs px-2 py-0.5 rounded-xl font-medium"
                     [class.bg-yellow-100]="user.status === 'PENDING'"
                     [class.text-yellow-700]="user.status === 'PENDING'"
                     [class.bg-green-100]="user.status === 'APPROVED'"
@@ -217,6 +219,7 @@
         }
       </div>
     }
+  </div>
   </main>
 
   <app-footer></app-footer>
@@ -259,7 +262,7 @@
               [class.opacity-50]="uploading()"
               [class.pointer-events-none]="uploading()">
           @if (uploading()) {
-            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-bcit-navy"></div>
+            <div class="animate-spin rounded-xl h-4 w-4 border-b-2 border-bcit-navy"></div>
             Uploading...
           } @else {
             ↑ Choose CSV file
@@ -301,7 +304,7 @@
         @for (f of ['ALL', 'CREATED', 'SKIPPED', 'INVALID']; track f) {
           <button
             (click)="detailFilter.set($any(f))"
-            class="px-3 py-1 rounded-full text-xs font-medium transition-all border"
+            class="px-3 py-1 rounded-xl text-xs font-medium transition-all border"
             [class.bg-bcit-navy-dark]="detailFilter() === f"
             [class.text-white]="detailFilter() === f"
             [class.border-bcit-navy-dark]="detailFilter() === f"
@@ -338,7 +341,7 @@
                 <span class="text-xs text-gray-500 max-w-32 text-right">{{ row.reason }}</span>
               }
               <span
-                class="text-xs px-2 py-0.5 rounded-full font-medium shrink-0"
+                class="text-xs px-2 py-0.5 rounded-xl font-medium shrink-0"
                 [class.bg-green-100]="row.status === 'CREATED'"
                 [class.text-green-700]="row.status === 'CREATED'"
                 [class.bg-yellow-100]="row.status === 'SKIPPED'"
