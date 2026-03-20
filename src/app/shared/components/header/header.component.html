@@ -1,13 +1,14 @@
 <header class="bg-white border-b border-gray-200 shadow-sm">
   <div class="content-wrapper flex justify-between items-center py-3 md:grid md:grid-cols-3">
-
     <!-- Back button -->
     <div>
       @if (showBack()) {
-        <button type="button"
-                class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
-                aria-label="Go back"
-                (click)="goBack()">
+        <button
+          type="button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
+          aria-label="Go back"
+          (click)="goBack()"
+        >
           <ng-icon name="tablerArrowLeft" size="20" />
         </button>
       }
@@ -16,32 +17,40 @@
     <!-- Center: nav links (desktop only) -->
     <nav class="hidden md:flex justify-center items-center gap-1" aria-label="Main navigation">
       @if (isAdmin()) {
-        <a routerLink="/admin"
-           routerLinkActive="bg-gray-100 text-bcit-navy"
-           [routerLinkActiveOptions]="{exact: true}"
-           class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-gray-100 text-bcit-navy"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+        >
           <ng-icon name="tablerShield" size="18" />
           Admin
         </a>
       }
-      <a routerLink="/activity"
-         routerLinkActive="bg-gray-100 text-bcit-navy"
-         [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+      <a
+        routerLink="/activity"
+        routerLinkActive="bg-gray-100 text-bcit-navy"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+      >
         <ng-icon name="tablerCalendar" size="18" />
         Activities
       </a>
-      <a routerLink="/chat"
-         routerLinkActive="bg-gray-100 text-bcit-navy"
-         [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+      <a
+        routerLink="/chat"
+        routerLinkActive="bg-gray-100 text-bcit-navy"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+      >
         <ng-icon name="tablerMessage" size="18" />
         Chats
       </a>
       @if (currentUser(); as user) {
-        <a [routerLink]="['/user/profile', user.id]"
-           routerLinkActive="bg-gray-100 text-bcit-navy"
-           class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+        <a
+          [routerLink]="['/user/profile', user.id]"
+          routerLinkActive="bg-gray-100 text-bcit-navy"
+          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+        >
           <ng-icon name="tablerUser" size="18" />
           Profile
         </a>
@@ -50,23 +59,28 @@
 
     <!-- Right: icon group + user/sign-out (desktop) | bell + hamburger (mobile) -->
     <div class="flex justify-end items-center gap-1">
-
       <!-- Desktop: FAQ + bell + flag -->
       <div class="hidden md:flex items-center">
-        <a routerLink="/faq"
-           class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
-           aria-label="FAQ">
+        <a
+          routerLink="/faq"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors inline-flex"
+          aria-label="FAQ"
+        >
           <ng-icon name="tablerQuestionMark" size="20" />
         </a>
 
         <!-- Notification bell -->
         <div class="relative">
-          <button type="button"
-                  class="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
-                  (click)="toggleNotifications()">
+          <button
+            type="button"
+            class="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
+            (click)="toggleNotifications()"
+          >
             <ng-icon name="tablerBell" size="20" />
             @if (unreadCount() > 0) {
-              <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
+              <span
+                class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold"
+              >
                 {{ unreadCount() > 9 ? '9+' : unreadCount() }}
               </span>
             }
@@ -74,13 +88,19 @@
 
           @if (showNotifications()) {
             <div class="fixed inset-0 z-40" (click)="showNotifications.set(false)"></div>
-            <div class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]">
-              <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0">
+            <div
+              class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]"
+            >
+              <div
+                class="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0"
+              >
                 <span class="text-sm font-semibold text-gray-900">Notifications</span>
                 @if (unreadCount() > 0) {
-                  <button type="button"
-                          class="text-xs text-bcit-navy font-medium hover:underline"
-                          (click)="markAllAsRead()">
+                  <button
+                    type="button"
+                    class="text-xs text-bcit-navy font-medium hover:underline"
+                    (click)="markAllAsRead()"
+                  >
                     Mark all as read
                   </button>
                 }
@@ -93,16 +113,21 @@
                   </div>
                 }
                 @for (notif of notifications(); track notif.id) {
-                  <div class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
-                       [class.bg-blue-50]="!notif.read"
-                       (click)="markAsRead(notif.id)">
-                    <div class="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                         [class.bg-bcit-navy]="!notif.read"
-                         [class.bg-transparent]="notif.read">
-                    </div>
+                  <div
+                    class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
+                    [class.bg-blue-50]="!notif.read"
+                    (click)="markAsRead(notif.id)"
+                  >
+                    <div
+                      class="w-2 h-2 rounded-full mt-1.5 shrink-0"
+                      [class.bg-bcit-navy]="!notif.read"
+                      [class.bg-transparent]="notif.read"
+                    ></div>
                     <div class="flex-1 min-w-0">
                       <p class="text-sm text-gray-800 leading-snug">{{ notif.message }}</p>
-                      <p class="text-xs text-gray-400 mt-0.5">{{ notif.createdAt | date:'MMM d, HH:mm' }}</p>
+                      <p class="text-xs text-gray-400 mt-0.5">
+                        {{ notif.createdAt | date: 'MMM d, HH:mm' }}
+                      </p>
                     </div>
                   </div>
                 }
@@ -111,10 +136,12 @@
           }
         </div>
 
-        <button type="button"
-                class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                aria-label="Report an issue"
-                (click)="showReportModal.set(true)">
+        <button
+          type="button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          aria-label="Report an issue"
+          (click)="showReportModal.set(true)"
+        >
           <ng-icon name="tablerFlag" size="20" />
         </button>
       </div>
@@ -127,22 +154,28 @@
         @if (currentUser(); as user) {
           <span class="text-sm font-medium px-1 text-gray-600">{{ user.name }}</span>
         }
-        <button type="button"
-                class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                aria-label="Sign out"
-                (click)="onSignOut()">
+        <button
+          type="button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          aria-label="Sign out"
+          (click)="onSignOut()"
+        >
           <ng-icon name="tablerLogout" size="20" />
         </button>
       </div>
 
       <!-- Mobile: bell -->
       <div class="md:hidden relative">
-        <button type="button"
-                class="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
-                (click)="toggleNotifications()">
+        <button
+          type="button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
+          (click)="toggleNotifications()"
+        >
           <ng-icon name="tablerBell" size="20" />
           @if (unreadCount() > 0) {
-            <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
+            <span
+              class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold"
+            >
               {{ unreadCount() > 9 ? '9+' : unreadCount() }}
             </span>
           }
@@ -150,13 +183,19 @@
 
         @if (showNotifications()) {
           <div class="fixed inset-0 z-40" (click)="showNotifications.set(false)"></div>
-          <div class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0">
+          <div
+            class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]"
+          >
+            <div
+              class="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0"
+            >
               <span class="text-sm font-semibold text-gray-900">Notifications</span>
               @if (unreadCount() > 0) {
-                <button type="button"
-                        class="text-xs text-bcit-navy font-medium hover:underline"
-                        (click)="markAllAsRead()">
+                <button
+                  type="button"
+                  class="text-xs text-bcit-navy font-medium hover:underline"
+                  (click)="markAllAsRead()"
+                >
                   Mark all as read
                 </button>
               }
@@ -169,16 +208,21 @@
                 </div>
               }
               @for (notif of notifications(); track notif.id) {
-                <div class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
-                     [class.bg-blue-50]="!notif.read"
-                     (click)="markAsRead(notif.id)">
-                  <div class="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                       [class.bg-bcit-navy]="!notif.read"
-                       [class.bg-transparent]="notif.read">
-                  </div>
+                <div
+                  class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
+                  [class.bg-blue-50]="!notif.read"
+                  (click)="markAsRead(notif.id)"
+                >
+                  <div
+                    class="w-2 h-2 rounded-full mt-1.5 shrink-0"
+                    [class.bg-bcit-navy]="!notif.read"
+                    [class.bg-transparent]="notif.read"
+                  ></div>
                   <div class="flex-1 min-w-0">
                     <p class="text-sm text-gray-800 leading-snug">{{ notif.message }}</p>
-                    <p class="text-xs text-gray-400 mt-0.5">{{ notif.createdAt | date:'MMM d, HH:mm' }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">
+                      {{ notif.createdAt | date: 'MMM d, HH:mm' }}
+                    </p>
                   </div>
                 </div>
               }
@@ -188,37 +232,42 @@
       </div>
 
       <!-- Mobile: hamburger -->
-      <button type="button"
-              class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Open menu"
-              (click)="isMenuOpen.set(true)">
+      <button
+        type="button"
+        class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+        aria-label="Open menu"
+        (click)="isMenuOpen.set(true)"
+      >
         <ng-icon name="tablerMenu2" size="24" />
       </button>
-
     </div>
   </div>
 </header>
 
 <!-- Backdrop -->
 @if (isMenuOpen()) {
-  <div class="fixed inset-0 bg-black/40 z-40"
-       aria-hidden="true"
-       (click)="isMenuOpen.set(false)">
-  </div>
+  <div
+    class="fixed inset-0 bg-black/40 z-40"
+    aria-hidden="true"
+    (click)="isMenuOpen.set(false)"
+  ></div>
 }
 
 <!-- Sidebar -->
-<nav class="fixed top-0 right-0 h-full w-72 bg-bcit-navy z-50 flex flex-col sidebar"
-     [class.is-open]="isMenuOpen()"
-     aria-label="Main navigation">
-
+<nav
+  class="fixed top-0 right-0 h-full w-72 bg-bcit-navy z-50 flex flex-col sidebar"
+  [class.is-open]="isMenuOpen()"
+  aria-label="Main navigation"
+>
   <!-- Top: close button -->
   <div class="flex items-center justify-between px-5 py-4 border-b border-white/20">
     <span class="text-white text-lg font-semibold">Menu</span>
-    <button type="button"
-            class="p-1 rounded-lg hover:bg-white/10 transition-colors text-white"
-            aria-label="Close menu"
-            (click)="isMenuOpen.set(false)">
+    <button
+      type="button"
+      class="p-1 rounded-lg hover:bg-white/10 transition-colors text-white"
+      aria-label="Close menu"
+      (click)="isMenuOpen.set(false)"
+    >
       <ng-icon name="tablerX" size="24" />
     </button>
   </div>
@@ -227,7 +276,9 @@
   @if (currentUser(); as user) {
     <div class="px-5 py-4 border-b border-white/20">
       <p class="text-white font-bold truncate">{{ user.name }}</p>
-      <span class="inline-block mt-1 text-xs font-semibold px-1.5 py-px rounded-full bg-gray-100 text-gray-700">
+      <span
+        class="inline-block mt-1 text-xs font-semibold px-1.5 py-px rounded-full bg-gray-100 text-gray-700"
+      >
         {{ user.role }}
       </span>
     </div>
@@ -235,13 +286,14 @@
 
   <!-- Nav Links -->
   <ul class="flex-1 overflow-y-auto px-3 py-4 space-y-1" role="list">
-
     <li>
       @if (currentUser(); as user) {
-        <a [routerLink]="['/user/profile', user.id]"
-           routerLinkActive="bg-white/15"
-           class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-           (click)="isMenuOpen.set(false)">
+        <a
+          [routerLink]="['/user/profile', user.id]"
+          routerLinkActive="bg-white/15"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+          (click)="isMenuOpen.set(false)"
+        >
           <ng-icon name="tablerUser" size="20" />
           Profile
         </a>
@@ -249,22 +301,26 @@
     </li>
 
     <li>
-      <a routerLink="/activity"
-         routerLinkActive="bg-white/15"
-         [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-         (click)="isMenuOpen.set(false)">
+      <a
+        routerLink="/activity"
+        routerLinkActive="bg-white/15"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+        (click)="isMenuOpen.set(false)"
+      >
         <ng-icon name="tablerCalendar" size="20" />
         Activities
       </a>
     </li>
 
     <li>
-      <a routerLink="/chat"
-         routerLinkActive="bg-white/15"
-         [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-         (click)="isMenuOpen.set(false)">
+      <a
+        routerLink="/chat"
+        routerLinkActive="bg-white/15"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+        (click)="isMenuOpen.set(false)"
+      >
         <ng-icon name="tablerMessage" size="20" />
         Chats
       </a>
@@ -272,11 +328,13 @@
 
     <li class="border-t border-white/20 mt-2 pt-2">
       @if (isAdmin()) {
-        <a routerLink="/admin"
-           routerLinkActive="bg-white/15"
-           [routerLinkActiveOptions]="{exact: true}"
-           class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-           (click)="isMenuOpen.set(false)">
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-white/15"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+          (click)="isMenuOpen.set(false)"
+        >
           <ng-icon name="tablerShield" size="20" />
           Management Portal
         </a>
@@ -284,37 +342,41 @@
     </li>
 
     <li>
-      <button type="button"
-              class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors w-full"
-              (click)="isMenuOpen.set(false); showReportModal.set(true)">
+      <button
+        type="button"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors w-full"
+        (click)="isMenuOpen.set(false); showReportModal.set(true)"
+      >
         <ng-icon name="tablerFlag" size="20" />
         Report an issue
       </button>
     </li>
 
     <li>
-      <a routerLink="/faq"
-         routerLinkActive="bg-white/15"
-         [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
-         (click)="isMenuOpen.set(false)">
+      <a
+        routerLink="/faq"
+        routerLinkActive="bg-white/15"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors"
+        (click)="isMenuOpen.set(false)"
+      >
         <ng-icon name="tablerQuestionMark" size="20" />
         FAQ
       </a>
     </li>
-
   </ul>
 
   <!-- Sign Out -->
   <div class="px-3 pb-6">
-    <button type="button"
-            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
-            (click)="onSignOut()">
+    <button
+      type="button"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-colors border border-white/20"
+      (click)="onSignOut()"
+    >
       <ng-icon name="tablerLogout" size="20" />
       Sign Out
     </button>
   </div>
-
 </nav>
 
 @if (showReportModal()) {

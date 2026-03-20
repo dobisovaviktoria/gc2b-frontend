@@ -60,7 +60,15 @@
         "question": "What transport options are available?",
         "isList": true,
         "answer": "",
-        "items": ["Walking", "Bicycle", "Car (carpooling)", "Bus", "Train", "Tram", "Other — propose your own method"]
+        "items": [
+          "Walking",
+          "Bicycle",
+          "Car (carpooling)",
+          "Bus",
+          "Train",
+          "Tram",
+          "Other — propose your own method"
+        ]
       },
       {
         "question": "How does carpooling work?",

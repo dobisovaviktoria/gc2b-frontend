@@ -3,7 +3,8 @@
     <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl text-center space-y-4">
       <h2 class="text-lg font-bold text-bcit-navy">Activity Submitted!</h2>
       <p class="text-sm text-gray-500">
-        Your activity has been sent for admin approval. It will appear in the activity list once approved.
+        Your activity has been sent for admin approval. It will appear in the activity list once
+        approved.
       </p>
       <button
         type="button"
@@ -137,12 +138,25 @@
 
       <!-- Cover Image (optional) -->
       <div class="space-y-1">
-        <label class="text-sm font-medium">Upload Image <span class="text-gray-500 font-normal">(optional)</span></label>
+        <label class="text-sm font-medium"
+          >Upload Image <span class="text-gray-500 font-normal">(optional)</span></label
+        >
         @if (imagePreview()) {
-          <img [src]="imagePreview()" alt="Preview" class="w-full h-40 object-cover object-center rounded-xl mb-2"/>
+          <img
+            [src]="imagePreview()"
+            alt="Preview"
+            class="w-full h-40 object-cover object-center rounded-xl mb-2"
+          />
         }
-        <label class="flex items-center justify-center gap-2 navy-card w-full text-sm text-white/70 cursor-pointer hover:text-white transition-colors">
-          <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden" (change)="onImageSelected($event)"/>
+        <label
+          class="flex items-center justify-center gap-2 navy-card w-full text-sm text-white/70 cursor-pointer hover:text-white transition-colors"
+        >
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="hidden"
+            (change)="onImageSelected($event)"
+          />
           {{ imagePreview() ? 'Change image' : 'Upload image' }}
         </label>
         <p class="text-xs text-gray-500">Max 5 MB · JPEG, PNG or WebP</p>

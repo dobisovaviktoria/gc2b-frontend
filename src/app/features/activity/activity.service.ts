@@ -84,9 +84,13 @@ export class ActivityService {
   }
 
   reactivate(id: number, request: UpdateActivityRequest): Observable<Activity> {
-    return this.http.post<Activity>(`${environment.apiUrl}/api/activities/${id}/reactivate`, request, {
-      withCredentials: true,
-    });
+    return this.http.post<Activity>(
+      `${environment.apiUrl}/api/activities/${id}/reactivate`,
+      request,
+      {
+        withCredentials: true,
+      },
+    );
   }
 
   getMyParticipated(): Observable<Activity[]> {

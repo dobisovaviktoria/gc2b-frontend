@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewChild,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
@@ -17,7 +25,18 @@ type SortOrder = 'UPCOMING' | 'LATEST' | 'NEWEST';
 
 @Component({
   selector: 'app-activity-page',
-  imports: [RouterLink, DatePipe, NgIcon, GoogleMap, MapMarker, MapInfoWindow, HeaderComponent, FooterComponent, ActivityTypeLabelPipe, CompactNumberPipe],
+  imports: [
+    RouterLink,
+    DatePipe,
+    NgIcon,
+    GoogleMap,
+    MapMarker,
+    MapInfoWindow,
+    HeaderComponent,
+    FooterComponent,
+    ActivityTypeLabelPipe,
+    CompactNumberPipe,
+  ],
   templateUrl: './activity-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -108,8 +127,10 @@ export class ActivityPageComponent implements OnInit {
 
     const sort = this.sortOrder();
     list = [...list].sort((a, b) => {
-      if (sort === 'UPCOMING') return new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime();
-      if (sort === 'LATEST') return new Date(b.startDateTime).getTime() - new Date(a.startDateTime).getTime();
+      if (sort === 'UPCOMING')
+        return new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime();
+      if (sort === 'LATEST')
+        return new Date(b.startDateTime).getTime() - new Date(a.startDateTime).getTime();
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
 
@@ -154,7 +175,8 @@ export class ActivityPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.activityService.load();
-    this.stompService.watch('/topic/activities')
+    this.stompService
+      .watch('/topic/activities')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.activityService.load());
   }

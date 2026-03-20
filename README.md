@@ -31,6 +31,7 @@ Frontend Angular application for the GC²B platform — a proof-of-concept web a
 **All `@angular/*` packages must be on the same minor version.**
 
 A mismatch (e.g. `@angular/core@21.1.x` with `@angular/google-maps@21.2.x`) can causes Angular DI error:
+
 - `NG0203: inject() called outside injection context`
 
 If you run `ng update`, always update all Angular packages together:
@@ -95,13 +96,13 @@ Open **http://localhost:4200**
 
 ## Key Packages
 
-| Package | Version | Purpose                                                             |
-| ------- | ------- |---------------------------------------------------------------------|
-| `@angular/google-maps` | 21.2.1 | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
-| `@stomp/stompjs` | 7.3.0 | STOMP client for WebSocket real-time chat                           |
-| `sockjs-client` | 1.6.1 | SockJS fallback transport                                           |
-| `@types/sockjs-client` | — | TypeScript types for sockjs-client                                  |
-| `@ng-icons/core` + `@ng-icons/tabler-icons` | 33.1.0 | Icon components                                                     |
+| Package                                     | Version | Purpose                                                             |
+| ------------------------------------------- | ------- | ------------------------------------------------------------------- |
+| `@angular/google-maps`                      | 21.2.1  | `<google-map>`, `<map-directions-renderer>`, `MapDirectionsService` |
+| `@stomp/stompjs`                            | 7.3.0   | STOMP client for WebSocket real-time chat                           |
+| `sockjs-client`                             | 1.6.1   | SockJS fallback transport                                           |
+| `@types/sockjs-client`                      | —       | TypeScript types for sockjs-client                                  |
+| `@ng-icons/core` + `@ng-icons/tabler-icons` | 33.1.0  | Icon components                                                     |
 
 ### Adding a new icon
 
@@ -160,6 +161,7 @@ src/app/
 ## Configuration
 
 ### Map Center
+
 The default map center is set in `src/app/features/activity/pages/activity-main/activity-page.component.ts`:
 
 ```ts
@@ -173,6 +175,7 @@ To change the default location, replace `lat` and `lng` with the coordinates of 
 You can find coordinates by searching your city on [Google Maps](https://maps.google.com) and copying them from the URL.
 
 ### Address Search Restrictions
+
 All location inputs restrict autocomplete suggestions to Belgium via `componentRestrictions: { country: 'be' }`. To change the country, replace `'be'` with the desired [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (e.g. `'nl'` for Netherlands, `'de'` for Germany, `'ca'` for Canada) in all four Autocomplete instances:
 
 - `features/activity/pages/activity-create/activity-create.component.ts`

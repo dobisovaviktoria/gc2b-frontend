@@ -117,7 +117,6 @@ export const routes: Routes = [
   {
     path: 'faq',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/faq/faq.component').then((m) => m.FaqComponent),
+    loadComponent: () => import('./features/faq/faq.component').then((m) => m.FaqComponent),
   },
 ];

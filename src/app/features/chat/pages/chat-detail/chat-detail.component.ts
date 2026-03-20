@@ -55,23 +55,59 @@ export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked 
   readonly activeMessageId = signal<number | null>(null);
 
   readonly COMMON_EMOJIS = [
-    '😀', '😂', '🥹', '😍', '🥰', '😊', '😎', '🤩', '😏', '😜',
-    '😅', '😢', '😭', '😤', '😱', '🤔', '🤗', '🙄', '😶', '🤫',
-    '👍', '👎', '👋', '🙌', '👏', '🤝', '🙏', '💪', '❤️', '🔥',
-    '✨', '🎉', '💯', '💀', '🥳', '🤑', '😴', '🫡', '🫠', '🤣',
+    '😀',
+    '😂',
+    '🥹',
+    '😍',
+    '🥰',
+    '😊',
+    '😎',
+    '🤩',
+    '😏',
+    '😜',
+    '😅',
+    '😢',
+    '😭',
+    '😤',
+    '😱',
+    '🤔',
+    '🤗',
+    '🙄',
+    '😶',
+    '🤫',
+    '👍',
+    '👎',
+    '👋',
+    '🙌',
+    '👏',
+    '🤝',
+    '🙏',
+    '💪',
+    '❤️',
+    '🔥',
+    '✨',
+    '🎉',
+    '💯',
+    '💀',
+    '🥳',
+    '🤑',
+    '😴',
+    '🫡',
+    '🫠',
+    '🤣',
   ];
 
   private shouldScrollToBottom = false;
   private longPressTimer: ReturnType<typeof setTimeout> | null = null;
 
   private readonly senderNameColors = [
-    '#0ea5e9',  // sky
-    '#8b5cf6',  // violet
-    '#ec4899',  // pink
-    '#f97316',  // orange
-    '#22c55e',  // green
-    '#ef4444',  // red
-    '#a855f7',  // purple
+    '#0ea5e9', // sky
+    '#8b5cf6', // violet
+    '#ec4899', // pink
+    '#f97316', // orange
+    '#22c55e', // green
+    '#ef4444', // red
+    '#a855f7', // purple
   ];
 
   readonly renderItems = computed<ChatRenderItem[]>(() => {

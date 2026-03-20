@@ -10,7 +10,13 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
 import { ActivityService, ActivityType } from '../../activity.service';
@@ -128,7 +134,7 @@ export class ActivityCreateComponent implements AfterViewInit, OnDestroy {
       .create({
         title,
         activityType,
-        customType: activityType === 'OTHER' ? (customType.trim() || null) : null,
+        customType: activityType === 'OTHER' ? customType.trim() || null : null,
         description: description || null,
         location: location || null,
         locationLat: this.locationLat(),

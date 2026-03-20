@@ -20,9 +20,9 @@ import {
   TravelPlanService,
   TransportMode,
 } from '../../travel-plan.service';
-import {Router} from '@angular/router';
-import {toObservable} from '@angular/core/rxjs-interop';
-import {take} from 'rxjs';
+import { Router } from '@angular/router';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { take } from 'rxjs';
 
 interface TransportOption {
   value: TransportMode;
@@ -76,22 +76,21 @@ export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestr
     notes: [''],
   });
 
-  readonly showCostSharing = computed(
-    () => this.form.controls.transportMode.value === 'CAR'
-  );
+  readonly showCostSharing = computed(() => this.form.controls.transportMode.value === 'CAR');
 
   constructor() {
-    toObservable(this.defaultTransportMode).pipe(take(1)).subscribe(mode => {
-      this.form.controls.transportMode.setValue(mode);
-    });
+    toObservable(this.defaultTransportMode)
+      .pipe(take(1))
+      .subscribe((mode) => {
+        this.form.controls.transportMode.setValue(mode);
+      });
 
-    this.form.controls.transportMode.valueChanges.subscribe(mode => {
+    this.form.controls.transportMode.valueChanges.subscribe((mode) => {
       if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
     });
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   ngAfterViewInit(): void {
     if (typeof google === 'undefined' || !google.maps?.places) return;

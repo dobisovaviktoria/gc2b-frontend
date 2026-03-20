@@ -1,45 +1,43 @@
 <app-header [showBack]="true" />
 
 <main class="page-content px-4 pt-10 pb-16">
+  <h1 class="text-2xl font-medium text-gray-900 mb-1">Frequently Asked Questions</h1>
+  <p class="text-sm text-gray-500 mb-8">Everything you need to know about using GC²B.</p>
 
-    <h1 class="text-2xl font-medium text-gray-900 mb-1">Frequently Asked Questions</h1>
-    <p class="text-sm text-gray-500 mb-8">Everything you need to know about using GC²B.</p>
+  @for (section of sections; track section.title) {
+    <p class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-2 mt-8">
+      {{ section.title }}
+    </p>
 
-    @for (section of sections; track section.title) {
-        <p class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-2 mt-8">
-            {{ section.title }}
-        </p>
+    <div class="space-y-1.5">
+      @for (item of section.questions; track item.question; let i = $index) {
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button
+            class="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-gray-50 transition-colors"
+            (click)="toggle(getKey(section.title, i))"
+          >
+            <span class="text-sm font-medium text-gray-900">{{ item.question }}</span>
+            <ng-icon
+              name="tablerChevronDown"
+              size="16"
+              class="text-gray-400 transition-transform duration-200 shrink-0"
+              [class.rotate-180]="openIndex() === getKey(section.title, i)"
+            />
+          </button>
 
-        <div class="space-y-1.5">
-            @for (item of section.questions; track item.question; let i = $index) {
-                <div class="border border-gray-200 rounded-lg overflow-hidden">
-
-                    <button
-                            class="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-gray-50 transition-colors"
-                            (click)="toggle(getKey(section.title, i))">
-                        <span class="text-sm font-medium text-gray-900">{{ item.question }}</span>
-                        <ng-icon
-                                name="tablerChevronDown"
-                                size="16"
-                                class="text-gray-400 transition-transform duration-200 shrink-0"
-                                [class.rotate-180]="openIndex() === getKey(section.title, i)" />
-                    </button>
-
-                    @if (openIndex() === getKey(section.title, i)) {
-                        @if (item.isList && item.items) {
-                            <ul class="px-4 pb-4 text-sm text-gray-500 list-disc list-inside space-y-1">
-                                @for (li of item.items; track li) {
-                                    <li>{{ li }}</li>
-                                }
-                            </ul>
-                        } @else {
-                            <p class="px-4 pb-4 text-sm text-gray-500 leading-relaxed">{{ item.answer }}</p>
-                        }
-                    }
-
-                </div>
+          @if (openIndex() === getKey(section.title, i)) {
+            @if (item.isList && item.items) {
+              <ul class="px-4 pb-4 text-sm text-gray-500 list-disc list-inside space-y-1">
+                @for (li of item.items; track li) {
+                  <li>{{ li }}</li>
+                }
+              </ul>
+            } @else {
+              <p class="px-4 pb-4 text-sm text-gray-500 leading-relaxed">{{ item.answer }}</p>
             }
+          }
         </div>
-    }
-
+      }
+    </div>
+  }
 </main>

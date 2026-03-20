@@ -10,13 +10,23 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { ReactiveFormsModule, FormBuilder, FormGroup, AbstractControl, ValidationErrors } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
 import { finalize, switchMap } from 'rxjs';
 import { UserService } from '../../../../core/user.service';
-import { Activity, ActivityService, UpdateActivityRequest } from '../../../activity/activity.service';
+import {
+  Activity,
+  ActivityService,
+  UpdateActivityRequest,
+} from '../../../activity/activity.service';
 import { NgIcon } from '@ng-icons/core';
 import { DatePipe } from '@angular/common';
 
@@ -40,7 +50,7 @@ export interface UserProfile {
   imports: [HeaderComponent, FooterComponent, ReactiveFormsModule, RouterLink, NgIcon, DatePipe],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
+  standalone: true,
 })
 export class UserProfileComponent implements OnInit {
   private readonly http = inject(HttpClient);
@@ -81,7 +91,16 @@ export class UserProfileComponent implements OnInit {
   readonly profileCompletion = computed(() => {
     const p = this.profile();
     if (!p) return 0;
-    const fields = [p.firstName, p.lastName, p.email, p.phoneNumber, p.address, p.major, p.year, p.profilePictureUrl];
+    const fields = [
+      p.firstName,
+      p.lastName,
+      p.email,
+      p.phoneNumber,
+      p.address,
+      p.major,
+      p.year,
+      p.profilePictureUrl,
+    ];
     const filled = fields.filter((f) => f !== null && f !== undefined && f !== '').length;
     return Math.round((filled / fields.length) * 100);
   });
@@ -169,9 +188,9 @@ export class UserProfileComponent implements OnInit {
     const url = this.isOwnProfile()
       ? `${this.apiUrl}/api/users/profile`
       : `${this.apiUrl}/api/users/profile/${id}`;
-    return this.http.get<UserProfile>(url, { withCredentials: true }).pipe(
-      finalize(() => this.loading.set(false)),
-    );
+    return this.http
+      .get<UserProfile>(url, { withCredentials: true })
+      .pipe(finalize(() => this.loading.set(false)));
   }
 
   private loadActivities(): void {

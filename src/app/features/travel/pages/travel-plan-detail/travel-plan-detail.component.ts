@@ -122,9 +122,8 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     const p = this.plan();
     if (!p?.departureLat || !p?.departureLng || !p?.activityLat || !p?.activityLng) return null;
     const mode =
-      { CAR: 'driving', BIKE: 'bicycling', WALK: 'walking', TRAIN: 'transit' }[
-        p.transportMode
-        ] ?? 'driving';
+      { CAR: 'driving', BIKE: 'bicycling', WALK: 'walking', TRAIN: 'transit' }[p.transportMode] ??
+      'driving';
     return `https://www.google.com/maps/dir/?api=1&origin=${p.departureLat},${p.departureLng}&destination=${p.activityLat},${p.activityLng}&travelmode=${mode}`;
   });
 
@@ -258,8 +257,16 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     if (!p) return '';
 
     const d = new Date(p.departureTime);
-    const date = d.toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' });
-    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const date = d.toLocaleDateString('en-GB', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    const time = d.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
     return `${date} · ${time}`;
   }
 
@@ -344,8 +351,7 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
     const p = this.plan();
     if (!p) return;
 
-    const { departureLocation, departureTime, maxGroupSize, notes } =
-      this.editForm.getRawValue();
+    const { departureLocation, departureTime, maxGroupSize, notes } = this.editForm.getRawValue();
 
     if (new Date(departureTime) <= new Date()) {
       this.error.set('Departure time must be in the future.');
@@ -439,7 +445,6 @@ export class TravelPlanDetailComponent implements AfterViewInit, OnDestroy {
         this.actionLoading.set(false);
       },
     });
-
   }
 
   onLeave(): void {

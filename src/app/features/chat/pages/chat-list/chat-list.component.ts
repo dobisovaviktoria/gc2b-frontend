@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
@@ -29,9 +36,9 @@ export class ChatListComponent implements OnInit {
     let result = this.chats();
 
     if (!this.userService.isAdmin()) {
-      result = result.filter(c => c.status !== 'ARCHIVED');
+      result = result.filter((c) => c.status !== 'ARCHIVED');
     } else if (this.statusFilter() !== 'ALL') {
-      result = result.filter(c => c.status === this.statusFilter());
+      result = result.filter((c) => c.status === this.statusFilter());
     }
 
     return [...result].sort((a, b) => {
@@ -59,7 +66,11 @@ export class ChatListComponent implements OnInit {
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     if (date.toDateString() === today.toDateString()) {
-      return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+      return date.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
     }
     if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
     return date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
@@ -67,13 +78,19 @@ export class ChatListComponent implements OnInit {
 
   formatDeletionDate(iso: string | null): string {
     if (!iso) return '';
-    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return new Date(iso).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
   }
 
   extendChat(chatId: number): void {
     this.chatService.extendChat(chatId).subscribe({
       next: (updated) =>
-        this.chats.update((list) => list.map((c) => (c.id === chatId ? { ...c, deletionDate: updated.deletionDate } : c))),
+        this.chats.update((list) =>
+          list.map((c) => (c.id === chatId ? { ...c, deletionDate: updated.deletionDate } : c)),
+        ),
       error: () => console.error('Failed to extend chat'),
     });
   }
