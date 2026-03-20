@@ -200,7 +200,7 @@ export class UserProfileComponent implements OnInit {
       .pipe(finalize(() => this.activitiesLoading.set(false)))
       .subscribe({
         next: (activities) => this.myActivities.set(activities),
-        error: () => {},
+        error: () => this.error.set('Failed to load activities.'),
       });
   }
 

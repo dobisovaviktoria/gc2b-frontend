@@ -111,16 +111,18 @@
               Reactivating activity
             </p>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Title</label>
+              <label for="reactivate-title" class="text-xs font-medium text-gray-500">Title</label>
               <input
+                id="reactivate-title"
                 type="text"
                 formControlName="title"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
               />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Location</label>
+              <label for="reactivate-location" class="text-xs font-medium text-gray-500">Location</label>
               <input
+                id="reactivate-location"
                 #locationInput
                 type="text"
                 formControlName="location"
@@ -130,16 +132,18 @@
               />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Start date & time</label>
+              <label for="reactivate-start" class="text-xs font-medium text-gray-500">Start date & time</label>
               <input
+                id="reactivate-start"
                 type="datetime-local"
                 formControlName="startDateTime"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
               />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">End date & time</label>
+              <label for="reactivate-end" class="text-xs font-medium text-gray-500">End date & time</label>
               <input
+                id="reactivate-end"
                 type="datetime-local"
                 formControlName="endDateTime"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
@@ -149,8 +153,9 @@
               }
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Description (optional)</label>
+              <label for="reactivate-description" class="text-xs font-medium text-gray-500">Description (optional)</label>
               <textarea
+                id="reactivate-description"
                 formControlName="description"
                 rows="3"
                 placeholder="Any details..."

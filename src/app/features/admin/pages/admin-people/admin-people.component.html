@@ -166,7 +166,9 @@
                       @if (openMenuId() === user.id) {
                         <div
                           class="absolute right-0 top-9 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden"
+                          role="presentation"
                           (click)="$event.stopPropagation()"
+                          (keydown)="$event.stopPropagation()"
                         >
                           @if (user.status === 'BANNED') {
                             <button

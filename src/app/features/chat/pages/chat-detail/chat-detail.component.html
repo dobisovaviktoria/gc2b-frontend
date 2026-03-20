@@ -1,4 +1,4 @@
-<div class="flex flex-col h-dvh" (click)="clearActiveMessage()">
+<div class="flex flex-col h-dvh" role="presentation" (click)="clearActiveMessage()" (keydown)="clearActiveMessage()">
   <app-header [showBack]="true"></app-header>
 
   <div class="page-content flex-1 flex flex-col min-h-0">
@@ -25,7 +25,9 @@
             [class.self-start]="!isOwnMessage(item.msg)"
             [class.items-start]="!isOwnMessage(item.msg)"
             [class.mt-2]="item.isFirstInGroup"
+            role="presentation"
             (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
             (contextmenu)="
               isOwnMessage(item.msg) && !item.msg.deleted
                 ? onContextMenu(item.msg.id, $event)
@@ -110,7 +112,9 @@
     } @else {
       <div
         class="relative border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2"
+        role="presentation"
         (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
       >
         <!-- Emoji picker panel -->
         @if (showEmojiPicker()) {

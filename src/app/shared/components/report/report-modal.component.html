@@ -1,5 +1,5 @@
 <!-- Backdrop -->
-<div class="fixed inset-0 bg-black/40 z-50" (click)="close()"></div>
+<div class="fixed inset-0 bg-black/40 z-50" role="button" tabindex="-1" aria-label="Close modal" (click)="close()" (keydown.escape)="close()"></div>
 
 <!-- Sheet -->
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4">

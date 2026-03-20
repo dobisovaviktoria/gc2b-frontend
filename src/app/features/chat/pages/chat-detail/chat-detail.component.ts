@@ -149,7 +149,7 @@ export class ChatDetailComponent implements OnInit, OnDestroy, AfterViewChecked 
           this.cdr.markForCheck();
         }
       },
-      error: () => {},
+      error: () => this.error.set('Failed to load chat.'),
     });
 
     this.chatService.getMessages(chatId).subscribe({

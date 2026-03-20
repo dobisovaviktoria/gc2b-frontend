@@ -24,7 +24,7 @@ import {
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { Activity, ActivityService, ActivityType } from '../../activity.service';
+import { Activity, ActivityService } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/travel-plan.service';
 import { TravelPlanCardComponent } from '../../../travel/pages/travel-plan-card/travel-plan-card.component';

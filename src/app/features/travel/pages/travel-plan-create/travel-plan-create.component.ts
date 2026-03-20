@@ -5,7 +5,6 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
-  OnInit,
   ViewChild,
   computed,
   inject,
@@ -36,7 +35,7 @@ interface TransportOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
 })
-export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestroy {
+export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly fb = inject(FormBuilder);
   private readonly zone = inject(NgZone);
@@ -89,8 +88,6 @@ export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestr
       if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
     });
   }
-
-  ngOnInit(): void {}
 
   ngAfterViewInit(): void {
     if (typeof google === 'undefined' || !google.maps?.places) return;

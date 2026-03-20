@@ -87,7 +87,7 @@
           </button>
 
           @if (showNotifications()) {
-            <div class="fixed inset-0 z-40" (click)="showNotifications.set(false)"></div>
+            <div class="fixed inset-0 z-40" role="button" tabindex="-1" aria-label="Close notifications" (click)="showNotifications.set(false)" (keydown.escape)="showNotifications.set(false)"></div>
             <div
               class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]"
             >
@@ -116,7 +116,10 @@
                   <div
                     class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
                     [class.bg-blue-50]="!notif.read"
+                    role="button"
+                    tabindex="0"
                     (click)="markAsRead(notif.id)"
+                    (keydown.enter)="markAsRead(notif.id)"
                   >
                     <div
                       class="w-2 h-2 rounded-full mt-1.5 shrink-0"
@@ -182,7 +185,7 @@
         </button>
 
         @if (showNotifications()) {
-          <div class="fixed inset-0 z-40" (click)="showNotifications.set(false)"></div>
+          <div class="fixed inset-0 z-40" role="button" tabindex="0" (click)="showNotifications.set(false)" (keydown.escape)="showNotifications.set(false)"></div>
           <div
             class="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 flex flex-col max-h-[70vh]"
           >
@@ -210,8 +213,11 @@
               @for (notif of notifications(); track notif.id) {
                 <div
                   class="flex items-start gap-3 px-4 py-3 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors"
+                  role="button"
+                  tabindex="0"
                   [class.bg-blue-50]="!notif.read"
                   (click)="markAsRead(notif.id)"
+                  (keydown.enter)="markAsRead(notif.id)"
                 >
                   <div
                     class="w-2 h-2 rounded-full mt-1.5 shrink-0"
