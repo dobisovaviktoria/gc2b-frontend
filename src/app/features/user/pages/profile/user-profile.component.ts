@@ -81,7 +81,7 @@ export class UserProfileComponent implements OnInit {
   readonly profileCompletion = computed(() => {
     const p = this.profile();
     if (!p) return 0;
-    const fields = [p.firstName, p.lastName, p.email, p.phoneNumber, p.address, p.major, p.year, p.institutionId, p.profilePictureUrl];
+    const fields = [p.firstName, p.lastName, p.email, p.phoneNumber, p.address, p.major, p.year, p.profilePictureUrl];
     const filled = fields.filter((f) => f !== null && f !== undefined && f !== '').length;
     return Math.round((filled / fields.length) * 100);
   });
@@ -128,7 +128,6 @@ export class UserProfileComponent implements OnInit {
   readonly profileForm: FormGroup = this.fb.group({
     phoneNumber: [''],
     address: [''],
-    institutionId: [''],
     major: [''],
     year: [''],
   });
@@ -154,7 +153,6 @@ export class UserProfileComponent implements OnInit {
           this.profileForm.patchValue({
             phoneNumber: data.phoneNumber ?? '',
             address: data.address ?? '',
-            institutionId: data.institutionId ?? null,
             major: data.major ?? '',
             year: data.year ?? null,
           });
@@ -201,7 +199,6 @@ export class UserProfileComponent implements OnInit {
         this.profileForm.patchValue({
           phoneNumber: p.phoneNumber ?? '',
           address: p.address ?? '',
-          institutionId: p.institutionId ?? null,
           major: p.major ?? '',
           year: p.year ?? null,
         });
