@@ -1,4 +1,10 @@
-<input #imageInput type="file" accept="image/jpeg,image/png,image/webp" class="hidden" (change)="onImageSelected($event)"/>
+<input
+  #imageInput
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  class="hidden"
+  (change)="onImageSelected($event)"
+/>
 
 <div class="flex flex-col min-h-screen">
   <app-header [showBack]="true"></app-header>
@@ -10,7 +16,7 @@
         @if (!isEditing() && !isReactivating()) {
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-              {{ a.activityType | activityTypeLabel:a.customType }}
+              {{ a.activityType | activityTypeLabel: a.customType }}
             </span>
             @if (canEdit()) {
               <div class="relative shrink-0">
@@ -64,7 +70,11 @@
           </div>
           <h1 class="text-2xl font-bold text-bcit-navy">{{ a.title }}</h1>
           @if (a.imageUrl) {
-            <img [src]="a.imageUrl" alt="" class="w-full h-48 object-cover object-center rounded-xl mt-2 mb-1"/>
+            <img
+              [src]="a.imageUrl"
+              alt=""
+              class="w-full h-48 object-cover object-center rounded-xl mt-2 mb-1"
+            />
           }
 
           <div class="mt-2 space-y-1.5 text-sm">
@@ -79,7 +89,9 @@
               <span>
                 {{ a.startDateTime | date: 'EEE, MMM d' }} &middot;
                 {{ a.startDateTime | date: 'HH:mm' }} – {{ a.endDateTime | date: 'HH:mm' }}
-                <span class="text-gray-400">({{ durationLabel(a.startDateTime, a.endDateTime) }})</span>
+                <span class="text-gray-400"
+                  >({{ durationLabel(a.startDateTime, a.endDateTime) }})</span
+                >
               </span>
             </div>
             <div class="flex items-center gap-2">
@@ -95,45 +107,77 @@
         <!-- Reactivate form -->
         @if (isReactivating()) {
           <form [formGroup]="editForm" (ngSubmit)="onSaveReactivate()" class="space-y-3">
-            <p class="text-xs font-semibold text-green-600 uppercase tracking-wide">Reactivating activity</p>
+            <p class="text-xs font-semibold text-green-600 uppercase tracking-wide">
+              Reactivating activity
+            </p>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Title</label>
-              <input type="text" formControlName="title"
-                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              <label for="reactivate-title" class="text-xs font-medium text-gray-500">Title</label>
+              <input
+                id="reactivate-title"
+                type="text"
+                formControlName="title"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Location</label>
-              <input #locationInput type="text" formControlName="location" placeholder="e.g. Room A101" autocomplete="off"
-                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              <label for="reactivate-location" class="text-xs font-medium text-gray-500">Location</label>
+              <input
+                id="reactivate-location"
+                #locationInput
+                type="text"
+                formControlName="location"
+                placeholder="e.g. Room A101"
+                autocomplete="off"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Start date & time</label>
-              <input type="datetime-local" formControlName="startDateTime"
-                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              <label for="reactivate-start" class="text-xs font-medium text-gray-500">Start date & time</label>
+              <input
+                id="reactivate-start"
+                type="datetime-local"
+                formControlName="startDateTime"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">End date & time</label>
-              <input type="datetime-local" formControlName="endDateTime"
-                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors" />
+              <label for="reactivate-end" class="text-xs font-medium text-gray-500">End date & time</label>
+              <input
+                id="reactivate-end"
+                type="datetime-local"
+                formControlName="endDateTime"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
+              />
               @if (editForm.hasError('endBeforeStart') && editForm.controls.endDateTime.dirty) {
                 <p class="text-red-500 text-xs mt-1">End date must be after start date.</p>
               }
             </div>
             <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-500">Description (optional)</label>
-              <textarea formControlName="description" rows="3" placeholder="Any details..."
-                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors resize-none"></textarea>
+              <label for="reactivate-description" class="text-xs font-medium text-gray-500">Description (optional)</label>
+              <textarea
+                id="reactivate-description"
+                formControlName="description"
+                rows="3"
+                placeholder="Any details..."
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors resize-none"
+              ></textarea>
             </div>
             @if (error()) {
               <p class="text-red-500 text-xs">{{ error() }}</p>
             }
             <div class="flex gap-3">
-              <button type="button"
+              <button
+                type="button"
                 class="flex-1 py-3 rounded-xl border-2 border-gray-300 text-gray-600 font-semibold text-sm hover:bg-gray-50 transition-colors"
-                (click)="onCancelReactivate()">Cancel</button>
-              <button type="submit"
+                (click)="onCancelReactivate()"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
                 class="flex-1 py-3 rounded-xl bg-green-600 text-white font-semibold text-sm transition-opacity disabled:opacity-50"
-                [disabled]="editForm.invalid || actionLoading()">
+                [disabled]="editForm.invalid || actionLoading()"
+              >
                 {{ actionLoading() ? 'Saving...' : 'Reactivate' }}
               </button>
             </div>
@@ -157,9 +201,7 @@
             </div>
 
             <div class="space-y-1">
-              <label for="edit-location" class="text-xs font-medium text-gray-500"
-                >Location</label
-              >
+              <label for="edit-location" class="text-xs font-medium text-gray-500">Location</label>
               <input
                 id="edit-location"
                 #locationInput
@@ -172,20 +214,26 @@
             </div>
 
             <div class="space-y-1">
-              <label for="edit-start" class="text-xs font-medium text-gray-500">Start date & time</label>
+              <label for="edit-start" class="text-xs font-medium text-gray-500"
+                >Start date & time</label
+              >
               <input
                 id="edit-start"
                 type="datetime-local"
                 formControlName="startDateTime"
                 class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-bcit-navy transition-colors"
               />
-              @if (editForm.controls.startDateTime.invalid && editForm.controls.startDateTime.touched) {
+              @if (
+                editForm.controls.startDateTime.invalid && editForm.controls.startDateTime.touched
+              ) {
                 <p class="text-red-500 text-xs">Start date is required.</p>
               }
             </div>
 
             <div class="space-y-1">
-              <label for="edit-end" class="text-xs font-medium text-gray-500">End date & time</label>
+              <label for="edit-end" class="text-xs font-medium text-gray-500"
+                >End date & time</label
+              >
               <input
                 id="edit-end"
                 type="datetime-local"
@@ -238,7 +286,9 @@
     </div>
 
     @if (!isEditing() && !isApproved() && !isCompleted()) {
-      <p class="text-center text-sm text-gray-400 py-6">Travel plans are available once this activity is approved.</p>
+      <p class="text-center text-sm text-gray-400 py-6">
+        Travel plans are available once this activity is approved.
+      </p>
     }
 
     @if (!isEditing() && (isApproved() || isCompleted())) {
@@ -284,9 +334,7 @@
             <p class="text-xs text-gray-400">None of these work for you?</p>
             <button
               type="button"
-              class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white
-                     border border-gray-200 hover:shadow-lg
-                     text-sm font-semibold text-gray-700 transition-all duration-200"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-gray-200 hover:shadow-lg text-sm font-semibold text-gray-700 transition-all duration-200"
               (click)="showCreateForm.set(true)"
             >
               <span class="text-lg leading-none text-yellow-300">+</span>

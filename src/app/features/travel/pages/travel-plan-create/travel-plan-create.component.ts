@@ -5,7 +5,6 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
-  OnInit,
   ViewChild,
   computed,
   inject,
@@ -20,9 +19,9 @@ import {
   TravelPlanService,
   TransportMode,
 } from '../../travel-plan.service';
-import {Router} from '@angular/router';
-import {toObservable} from '@angular/core/rxjs-interop';
-import {take} from 'rxjs';
+import { Router } from '@angular/router';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { take } from 'rxjs';
 
 interface TransportOption {
   value: TransportMode;
@@ -36,7 +35,7 @@ interface TransportOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
 })
-export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestroy {
+export class TravelPlanCreateComponent implements AfterViewInit, OnDestroy {
   private readonly travelPlanService = inject(TravelPlanService);
   private readonly fb = inject(FormBuilder);
   private readonly zone = inject(NgZone);
@@ -76,21 +75,18 @@ export class TravelPlanCreateComponent implements OnInit, AfterViewInit, OnDestr
     notes: [''],
   });
 
-  readonly showCostSharing = computed(
-    () => this.form.controls.transportMode.value === 'CAR'
-  );
+  readonly showCostSharing = computed(() => this.form.controls.transportMode.value === 'CAR');
 
   constructor() {
-    toObservable(this.defaultTransportMode).pipe(take(1)).subscribe(mode => {
-      this.form.controls.transportMode.setValue(mode);
-    });
+    toObservable(this.defaultTransportMode)
+      .pipe(take(1))
+      .subscribe((mode) => {
+        this.form.controls.transportMode.setValue(mode);
+      });
 
-    this.form.controls.transportMode.valueChanges.subscribe(mode => {
+    this.form.controls.transportMode.valueChanges.subscribe((mode) => {
       if (mode !== 'CAR') this.isCostSharingEnabled.set(false);
     });
-  }
-
-  ngOnInit(): void {
   }
 
   ngAfterViewInit(): void {

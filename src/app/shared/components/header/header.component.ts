@@ -40,7 +40,7 @@ export class HeaderComponent {
     this.stompService
       .watchUser('/queue/notifications')
       .pipe(takeUntilDestroyed())
-      .subscribe(msg => {
+      .subscribe((msg) => {
         const data = JSON.parse(msg.body);
         this.notificationService.addNew(data);
       });
@@ -51,16 +51,22 @@ export class HeaderComponent {
   }
 
   onSignOut(): void {
-    this.http.post<{ logoutUrl: string }>(`${environment.apiUrl}/logout`, {}, {
-      withCredentials: true,
-    }).subscribe({
-      next: (res) => window.location.href = res.logoutUrl,
-      error: () => window.location.href = '/login',
-    });
+    this.http
+      .post<{ logoutUrl: string }>(
+        `${environment.apiUrl}/logout`,
+        {},
+        {
+          withCredentials: true,
+        },
+      )
+      .subscribe({
+        next: (res) => (window.location.href = res.logoutUrl),
+        error: () => (window.location.href = '/login'),
+      });
   }
 
   toggleNotifications(): void {
-    this.showNotifications.update(v => !v);
+    this.showNotifications.update((v) => !v);
   }
 
   markAsRead(id: number): void {

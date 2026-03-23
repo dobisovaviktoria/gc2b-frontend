@@ -14,11 +14,17 @@ import { DatePipe } from '@angular/common';
 import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Router } from '@angular/router';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../../shared/components/footer/footer.component';
-import { Activity, ActivityService, ActivityType } from '../../activity.service';
+import { Activity, ActivityService } from '../../activity.service';
 import { ActivityTypeLabelPipe } from '../../pipes/activity-type-label.pipe';
 import { TravelPlan, TravelPlanService, TransportMode } from '../../../travel/travel-plan.service';
 import { TravelPlanCardComponent } from '../../../travel/pages/travel-plan-card/travel-plan-card.component';
@@ -124,7 +130,10 @@ export class ActivityDetailComponent implements OnDestroy {
 
   constructor() {
     toObservable(this.id)
-      .pipe(takeUntilDestroyed(), switchMap((id) => this.activityService.findById(Number(id))))
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.activityService.findById(Number(id))),
+      )
       .subscribe((a) => this.activity.set(a));
 
     const loadPlans = (id: number) =>
@@ -155,9 +164,7 @@ export class ActivityDetailComponent implements OnDestroy {
         switchMap((id) => this.stompService.watch(`/topic/activity/${id}`)),
       )
       .subscribe(() => {
-        this.activityService
-          .findById(Number(this.id()))
-          .subscribe((a) => this.activity.set(a));
+        this.activityService.findById(Number(this.id())).subscribe((a) => this.activity.set(a));
       });
 
     toObservable(this.id)
@@ -337,9 +344,7 @@ export class ActivityDetailComponent implements OnDestroy {
   }
 
   durationLabel(start: string, end: string): string {
-    const mins = Math.round(
-      (new Date(end).getTime() - new Date(start).getTime()) / 60000,
-    );
+    const mins = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000);
     if (mins < 60) return `${mins}min`;
     const h = Math.floor(mins / 60);
     const m = mins % 60;

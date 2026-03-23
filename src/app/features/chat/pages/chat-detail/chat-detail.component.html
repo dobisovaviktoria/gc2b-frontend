@@ -1,146 +1,168 @@
-<div class="flex flex-col h-dvh" (click)="clearActiveMessage()">
+<div class="flex flex-col h-dvh" role="presentation" (click)="clearActiveMessage()" (keydown)="clearActiveMessage()">
   <app-header [showBack]="true"></app-header>
 
   <div class="page-content flex-1 flex flex-col min-h-0">
-  <!-- Message list -->
-  <div #messageList class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-0.5 bg-gray-100">
-    @if (error()) {
-      <p class="text-red-500 text-sm text-center">{{ error() }}</p>
-    }
+    <!-- Message list -->
+    <div #messageList class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-0.5 bg-gray-100">
+      @if (error()) {
+        <p class="text-red-500 text-sm text-center">{{ error() }}</p>
+      }
 
-    @for (item of renderItems(); track $index) {
-      @if (item.type === 'separator') {
-        <!-- Date separator -->
-        <div class="flex items-center gap-3 my-3">
-          <div class="flex-1 h-px bg-gray-200"></div>
-          <span class="text-xs text-gray-400 font-medium">{{ item.label }}</span>
-          <div class="flex-1 h-px bg-gray-200"></div>
-        </div>
-      } @else {
-        <!-- Message bubble -->
-        <div
-          class="flex flex-col max-w-[75%]"
-          [class.self-end]="isOwnMessage(item.msg)"
-          [class.items-end]="isOwnMessage(item.msg)"
-          [class.self-start]="!isOwnMessage(item.msg)"
-          [class.items-start]="!isOwnMessage(item.msg)"
-          [class.mt-2]="item.isFirstInGroup"
-          (click)="$event.stopPropagation()"
-          (contextmenu)="isOwnMessage(item.msg) && !item.msg.deleted ? onContextMenu(item.msg.id, $event) : $event.preventDefault()"
-          (touchstart)="isOwnMessage(item.msg) && !item.msg.deleted ? onTouchStart(item.msg.id) : null"
-          (touchend)="onTouchEnd()"
-          (touchcancel)="onTouchEnd()"
-        >
-          @if (item.isFirstInGroup && !isOwnMessage(item.msg)) {
-            <span
-              class="text-xs font-semibold mb-0.5 px-1"
-              [style.color]="senderNameColor(item.msg.senderId)"
-            >{{ item.msg.senderName }}</span>
-          }
-
-          <div class="flex items-end gap-1.5" [class.flex-row-reverse]="isOwnMessage(item.msg)">
-            <!-- Delete button (own messages only, shown on long-press/right-click) -->
-            @if (isOwnMessage(item.msg) && !item.msg.deleted && activeMessageId() === item.msg.id) {
-              <button
-                type="button"
-                class="p-1.5 rounded-full bg-red-100 text-red-500 hover:bg-red-200 transition-colors shrink-0"
-                (click)="deleteMessage(item.msg.id)"
-                aria-label="Delete message"
+      @for (item of renderItems(); track $index) {
+        @if (item.type === 'separator') {
+          <!-- Date separator -->
+          <div class="flex items-center gap-3 my-3">
+            <div class="flex-1 h-px bg-gray-200"></div>
+            <span class="text-xs text-gray-400 font-medium">{{ item.label }}</span>
+            <div class="flex-1 h-px bg-gray-200"></div>
+          </div>
+        } @else {
+          <!-- Message bubble -->
+          <div
+            class="flex flex-col max-w-[75%]"
+            [class.self-end]="isOwnMessage(item.msg)"
+            [class.items-end]="isOwnMessage(item.msg)"
+            [class.self-start]="!isOwnMessage(item.msg)"
+            [class.items-start]="!isOwnMessage(item.msg)"
+            [class.mt-2]="item.isFirstInGroup"
+            role="presentation"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+            (contextmenu)="
+              isOwnMessage(item.msg) && !item.msg.deleted
+                ? onContextMenu(item.msg.id, $event)
+                : $event.preventDefault()
+            "
+            (touchstart)="
+              isOwnMessage(item.msg) && !item.msg.deleted ? onTouchStart(item.msg.id) : null
+            "
+            (touchend)="onTouchEnd()"
+            (touchcancel)="onTouchEnd()"
+          >
+            @if (item.isFirstInGroup && !isOwnMessage(item.msg)) {
+              <span
+                class="text-xs font-semibold mb-0.5 px-1"
+                [style.color]="senderNameColor(item.msg.senderId)"
+                >{{ item.msg.senderName }}</span
               >
-                <ng-icon name="tablerTrash" size="14" />
-              </button>
             }
 
-            <div
-              class="rounded-2xl px-4 py-2 text-sm break-words"
-              [class.bg-bcit-navy]="isOwnMessage(item.msg) && !item.msg.deleted"
-              [class.text-white]="isOwnMessage(item.msg) && !item.msg.deleted"
-              [class.rounded-br-sm]="isOwnMessage(item.msg) && item.isLastInGroup"
-              [class.rounded-bl-sm]="!isOwnMessage(item.msg) && item.isLastInGroup"
-              [class.bg-white]="!isOwnMessage(item.msg) && !item.msg.deleted"
-              [class.text-gray-900]="!isOwnMessage(item.msg) && !item.msg.deleted"
-              [class.shadow-sm]="!isOwnMessage(item.msg) && !item.msg.deleted"
-              [class.bg-gray-200]="item.msg.deleted"
-              [class.text-gray-400]="item.msg.deleted"
-              [class.italic]="item.msg.deleted"
-            >
-              @if (item.msg.deleted) {
-                This message was deleted
-              } @else {
-                {{ item.msg.content }}
+            <div class="flex items-end gap-1.5" [class.flex-row-reverse]="isOwnMessage(item.msg)">
+              <!-- Delete button (own messages only, shown on long-press/right-click) -->
+              @if (
+                isOwnMessage(item.msg) && !item.msg.deleted && activeMessageId() === item.msg.id
+              ) {
+                <button
+                  type="button"
+                  class="p-1.5 rounded-full bg-red-100 text-red-500 hover:bg-red-200 transition-colors shrink-0"
+                  (click)="deleteMessage(item.msg.id)"
+                  aria-label="Delete message"
+                >
+                  <ng-icon name="tablerTrash" size="14" />
+                </button>
+              }
+
+              <div
+                class="rounded-2xl px-4 py-2 text-sm break-words"
+                [class.bg-bcit-navy]="isOwnMessage(item.msg) && !item.msg.deleted"
+                [class.text-white]="isOwnMessage(item.msg) && !item.msg.deleted"
+                [class.rounded-br-sm]="isOwnMessage(item.msg) && item.isLastInGroup"
+                [class.rounded-bl-sm]="!isOwnMessage(item.msg) && item.isLastInGroup"
+                [class.bg-white]="!isOwnMessage(item.msg) && !item.msg.deleted"
+                [class.text-gray-900]="!isOwnMessage(item.msg) && !item.msg.deleted"
+                [class.shadow-sm]="!isOwnMessage(item.msg) && !item.msg.deleted"
+                [class.bg-gray-200]="item.msg.deleted"
+                [class.text-gray-400]="item.msg.deleted"
+                [class.italic]="item.msg.deleted"
+              >
+                @if (item.msg.deleted) {
+                  This message was deleted
+                } @else {
+                  {{ item.msg.content }}
+                }
+              </div>
+            </div>
+
+            @if (item.isLastInGroup) {
+              <span class="text-xs text-gray-400 mt-0.5 px-1">
+                {{ formatTime(item.msg.sentAt) }}
+              </span>
+            }
+          </div>
+        }
+      }
+
+      @if (messages().length === 0 && !error()) {
+        <div class="flex flex-col items-center gap-2 mt-12">
+          <ng-icon name="tablerMessage" size="36" class="text-gray-300" />
+          <p class="text-sm font-semibold text-gray-400">No messages yet.</p>
+          <p class="text-xs text-gray-400">Be the first to say something.</p>
+        </div>
+      }
+    </div>
+
+    <!-- Archived banner / Input bar -->
+    @if (isArchived()) {
+      <div
+        class="border-t border-amber-200 bg-amber-50 px-4 py-3 flex items-center justify-center gap-2 text-sm text-amber-700"
+      >
+        <ng-icon name="tablerArchive" size="16" />
+        This chat is archived — the activity has ended.
+      </div>
+    } @else {
+      <div
+        class="relative border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2"
+        role="presentation"
+        (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+      >
+        <!-- Emoji picker panel -->
+        @if (showEmojiPicker()) {
+          <div
+            class="absolute bottom-full left-4 mb-2 bg-white border border-gray-200 rounded-2xl shadow-lg p-3 z-10 w-72"
+          >
+            <div class="grid grid-cols-8 gap-1">
+              @for (emoji of COMMON_EMOJIS; track emoji) {
+                <button
+                  type="button"
+                  class="text-xl hover:bg-gray-100 rounded-lg p-1 transition-colors leading-none"
+                  (click)="insertEmoji(emoji)"
+                >
+                  {{ emoji }}
+                </button>
               }
             </div>
           </div>
+        }
 
-          @if (item.isLastInGroup) {
-            <span class="text-xs text-gray-400 mt-0.5 px-1">
-              {{ formatTime(item.msg.sentAt) }}
-            </span>
-          }
-        </div>
-      }
-    }
+        <!-- Emoji toggle button -->
+        <button
+          type="button"
+          class="p-2 text-gray-400 hover:text-bcit-navy transition-colors shrink-0"
+          (click)="toggleEmojiPicker($event)"
+          aria-label="Emoji picker"
+        >
+          <ng-icon name="tablerMoodSmile" size="22" />
+        </button>
 
-    @if (messages().length === 0 && !error()) {
-      <div class="flex flex-col items-center gap-2 mt-12">
-        <ng-icon name="tablerMessage" size="36" class="text-gray-300" />
-        <p class="text-sm font-semibold text-gray-400">No messages yet.</p>
-        <p class="text-xs text-gray-400">Be the first to say something.</p>
+        <textarea
+          class="flex-1 resize-none border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bcit-navy/40 max-h-28"
+          rows="1"
+          placeholder="Type a message…"
+          [value]="inputText()"
+          (input)="onInput($event)"
+          (keydown)="onKeyDown($event)"
+        ></textarea>
+        <button
+          type="button"
+          class="p-2 bg-bcit-navy text-white rounded-xl hover:bg-bcit-navy/90 transition-colors disabled:opacity-40 shrink-0"
+          [disabled]="!inputText().trim()"
+          (click)="send()"
+          aria-label="Send message"
+        >
+          <ng-icon name="tablerSend" size="20" />
+        </button>
       </div>
     }
-  </div>
-
-  <!-- Archived banner / Input bar -->
-  @if (isArchived()) {
-    <div class="border-t border-amber-200 bg-amber-50 px-4 py-3 flex items-center justify-center gap-2 text-sm text-amber-700">
-      <ng-icon name="tablerArchive" size="16" />
-      This chat is archived — the activity has ended.
-    </div>
-  } @else {
-    <div class="relative border-t border-gray-200 bg-white px-4 py-3 flex items-end gap-2" (click)="$event.stopPropagation()">
-      <!-- Emoji picker panel -->
-      @if (showEmojiPicker()) {
-        <div class="absolute bottom-full left-4 mb-2 bg-white border border-gray-200 rounded-2xl shadow-lg p-3 z-10 w-72">
-          <div class="grid grid-cols-8 gap-1">
-            @for (emoji of COMMON_EMOJIS; track emoji) {
-              <button
-                type="button"
-                class="text-xl hover:bg-gray-100 rounded-lg p-1 transition-colors leading-none"
-                (click)="insertEmoji(emoji)"
-              >{{ emoji }}</button>
-            }
-          </div>
-        </div>
-      }
-
-      <!-- Emoji toggle button -->
-      <button
-        type="button"
-        class="p-2 text-gray-400 hover:text-bcit-navy transition-colors shrink-0"
-        (click)="toggleEmojiPicker($event)"
-        aria-label="Emoji picker"
-      >
-        <ng-icon name="tablerMoodSmile" size="22" />
-      </button>
-
-      <textarea
-        class="flex-1 resize-none border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bcit-navy/40 max-h-28"
-        rows="1"
-        placeholder="Type a message…"
-        [value]="inputText()"
-        (input)="onInput($event)"
-        (keydown)="onKeyDown($event)"
-      ></textarea>
-      <button
-        type="button"
-        class="p-2 bg-bcit-navy text-white rounded-xl hover:bg-bcit-navy/90 transition-colors disabled:opacity-40 shrink-0"
-        [disabled]="!inputText().trim()"
-        (click)="send()"
-        aria-label="Send message"
-      >
-        <ng-icon name="tablerSend" size="20" />
-      </button>
-    </div>
-  }
   </div>
 </div>

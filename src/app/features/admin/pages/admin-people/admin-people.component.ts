@@ -157,7 +157,9 @@ export class AdminPeopleComponent implements OnInit {
   }
 
   approveSelected() {
-    const selectedIds = this.users().filter((u) => u.selected).map((u) => u.id);
+    const selectedIds = this.users()
+      .filter((u) => u.selected)
+      .map((u) => u.id);
     if (!selectedIds.length) return;
     this.loading.set(true);
     selectedIds.forEach((id) => {
@@ -177,7 +179,9 @@ export class AdminPeopleComponent implements OnInit {
   rejectSelected() {
     const reason = prompt('Reason for rejection:');
     if (!reason) return;
-    const selectedIds = this.users().filter((u) => u.selected).map((u) => u.id);
+    const selectedIds = this.users()
+      .filter((u) => u.selected)
+      .map((u) => u.id);
     if (!selectedIds.length) return;
     selectedIds.forEach((id) => {
       this.adminService.rejectUser(id, reason).subscribe({
@@ -239,7 +243,8 @@ export class AdminPeopleComponent implements OnInit {
   }
 
   banSingle(id: number) {
-    if (!confirm('Ban this user? They will be deactivated but their data will be preserved.')) return;
+    if (!confirm('Ban this user? They will be deactivated but their data will be preserved.'))
+      return;
     this.adminService.banUser(id).subscribe({
       next: () =>
         this.users.update((list) =>
