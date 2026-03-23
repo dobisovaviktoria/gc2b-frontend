@@ -1,17 +1,11 @@
 <div class="flex flex-col min-h-screen bg-gray-50">
   <app-header [showBack]="true"></app-header>
 
-  <main class="flex-1 px-6 py-10">
+  <main class="flex-1 px-6 pt-10 pb-4">
     <div class="page-content">
       <!-- Header Row -->
       <div class="flex items-center justify-between mb-1">
         <h1 class="text-2xl font-bold text-bcit-navy">Activity Dashboard</h1>
-        <a
-          routerLink="/admin/activities/create"
-          class="bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors whitespace-nowrap"
-        >
-          + Create Activity
-        </a>
       </div>
       <p class="text-sm text-gray-400 mb-4">Manage what's happening on campus.</p>
 
@@ -197,6 +191,15 @@
           }
         </div>
       }
+    </div>
+    <div class="sticky bottom-4 flex justify-center mt-6 z-30 pointer-events-none">
+      <a
+        routerLink="/admin/activities/create"
+        class="pointer-events-auto flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-gray-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-sm font-semibold text-gray-700 transition-all duration-200"
+      >
+        <span class="text-lg leading-none text-yellow-400">+</span>
+        Create Activity
+      </a>
     </div>
   </main>
 
