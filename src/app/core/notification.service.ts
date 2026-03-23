@@ -22,28 +22,28 @@ export class NotificationService {
     this.http.get<AppNotification[]>(this.base, { withCredentials: true }).subscribe({
       next: (list) => {
         this.notifications.set(list);
-        this.unreadCount.set(list.filter(n => !n.read).length);
-      }
+        this.unreadCount.set(list.filter((n) => !n.read).length);
+      },
     });
   }
 
   markAsRead(id: number): void {
     this.http.put(`${this.base}/${id}/read`, {}, { withCredentials: true }).subscribe({
       next: () => {
-        this.notifications.update(list =>
-          list.map(n => n.id === id ? { ...n, read: true } : n)
+        this.notifications.update((list) =>
+          list.map((n) => (n.id === id ? { ...n, read: true } : n)),
         );
-        this.unreadCount.update(c => Math.max(0, c - 1));
-      }
+        this.unreadCount.update((c) => Math.max(0, c - 1));
+      },
     });
   }
 
   markAllAsRead(): void {
     this.http.put(`${this.base}/read-all`, {}, { withCredentials: true }).subscribe({
       next: () => {
-        this.notifications.update(list => list.map(n => ({ ...n, read: true })));
+        this.notifications.update((list) => list.map((n) => ({ ...n, read: true })));
         this.unreadCount.set(0);
-      }
+      },
     });
   }
 
@@ -55,7 +55,7 @@ export class NotificationService {
       read: false,
       createdAt: new Date().toISOString(),
     };
-    this.notifications.update(list => [newNotif, ...list]);
-    this.unreadCount.update(c => c + 1);
+    this.notifications.update((list) => [newNotif, ...list]);
+    this.unreadCount.update((c) => c + 1);
   }
 }

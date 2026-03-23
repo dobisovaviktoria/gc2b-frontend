@@ -10,15 +10,17 @@
       @if (userService.isAdmin()) {
         <div class="flex gap-2">
           @for (f of ['ALL', 'ACTIVE', 'ARCHIVED']; track f) {
-            <button type="button"
-                    (click)="statusFilter.set($any(f))"
-                    class="px-3 py-1.5 rounded-full text-xs font-medium border transition-all"
-                    [class.bg-bcit-navy]="statusFilter() === f"
-                    [class.text-white]="statusFilter() === f"
-                    [class.border-bcit-navy]="statusFilter() === f"
-                    [class.bg-white]="statusFilter() !== f"
-                    [class.text-gray-600]="statusFilter() !== f"
-                    [class.border-gray-200]="statusFilter() !== f">
+            <button
+              type="button"
+              (click)="statusFilter.set($any(f))"
+              class="px-3 py-1.5 rounded-full text-xs font-medium border transition-all"
+              [class.bg-bcit-navy]="statusFilter() === f"
+              [class.text-white]="statusFilter() === f"
+              [class.border-bcit-navy]="statusFilter() === f"
+              [class.bg-white]="statusFilter() !== f"
+              [class.text-gray-600]="statusFilter() !== f"
+              [class.border-gray-200]="statusFilter() !== f"
+            >
               {{ f }}
             </button>
           }
@@ -26,10 +28,15 @@
       } @else {
         <div></div>
       }
-      <button type="button"
-              (click)="sortOrder.set(sortOrder() === 'recent' ? 'oldest' : 'recent')"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 bg-white text-gray-600 hover:border-gray-300 transition-all">
-        <ng-icon [name]="sortOrder() === 'recent' ? 'tablerSortDescending' : 'tablerSortAscending'" size="14" />
+      <button
+        type="button"
+        (click)="sortOrder.set(sortOrder() === 'recent' ? 'oldest' : 'recent')"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 bg-white text-gray-600 hover:border-gray-300 transition-all"
+      >
+        <ng-icon
+          [name]="sortOrder() === 'recent' ? 'tablerSortDescending' : 'tablerSortAscending'"
+          size="14"
+        />
         {{ sortOrder() === 'recent' ? 'Recent first' : 'Oldest first' }}
       </button>
     </div>
@@ -57,21 +64,30 @@
                   {{ chat.activityTitle ?? 'Travel Plan #' + chat.travelPlanId }}
                 </p>
                 @if (chat.lastMessageAt) {
-                  <span class="text-xs text-white/60 whitespace-nowrap shrink-0">{{ formatLastMessageTime(chat.lastMessageAt) }}</span>
+                  <span class="text-xs text-white/60 whitespace-nowrap shrink-0">{{
+                    formatLastMessageTime(chat.lastMessageAt)
+                  }}</span>
                 }
               </div>
               <div class="flex items-center gap-2 mt-0.5">
                 @if (chat.lastMessageContent) {
-                  <p class="text-sm text-white/70 truncate flex-1 min-w-0">{{ chat.lastMessageContent }}</p>
+                  <p class="text-sm text-white/70 truncate flex-1 min-w-0">
+                    {{ chat.lastMessageContent }}
+                  </p>
                 } @else {
-                  <p class="text-sm text-white/40 italic truncate flex-1 min-w-0">Your inbox is lonelier than a 8am lecture.</p>
+                  <p class="text-sm text-white/40 italic truncate flex-1 min-w-0">
+                    Your inbox is lonelier than a 8am lecture.
+                  </p>
                 }
                 @if (chat.status === 'ARCHIVED') {
-                  <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full shrink-0">Archived</span>
+                  <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full shrink-0"
+                    >Archived</span
+                  >
                 }
               </div>
               <p class="text-xs text-white/40 mt-1">
-                {{ transportLabel(chat.transportMode) }} &middot; {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
+                {{ transportLabel(chat.transportMode) }} &middot;
+                {{ chat.memberIds.length }} member{{ chat.memberIds.length !== 1 ? 's' : '' }}
               </p>
             </div>
             <div class="shrink-0">
@@ -80,7 +96,9 @@
           </a>
 
           @if (chat.status === 'ARCHIVED' && userService.isAdmin()) {
-            <div class="flex items-center justify-between px-4 py-2 border-t border-white/10 text-xs text-white/50">
+            <div
+              class="flex items-center justify-between px-4 py-2 border-t border-white/10 text-xs text-white/50"
+            >
               <span>Deletes {{ formatDeletionDate(chat.deletionDate) }}</span>
               <button
                 type="button"

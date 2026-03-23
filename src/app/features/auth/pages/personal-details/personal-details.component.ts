@@ -42,24 +42,26 @@ export class PersonalDetailsComponent {
       year: [null],
     });
 
-    toObservable(this.userService.initialized).pipe(
-      filter(done => done),
-      take(1),
-    ).subscribe(() => {
-      const currentUser = this.userService.currentUser();
-      if (currentUser) {
-        this.userEmail = currentUser.email;
-        this.userName = currentUser.name || '';
-        const nameParts = this.userName.split(' ');
-        this.personalForm.patchValue({
-          firstName: nameParts[0] || '',
-          lastName: nameParts.slice(1).join(' ') || '',
-          email: this.userEmail,
-        });
-      } else {
-        this.router.navigate(['/login']);
-      }
-    });
+    toObservable(this.userService.initialized)
+      .pipe(
+        filter((done) => done),
+        take(1),
+      )
+      .subscribe(() => {
+        const currentUser = this.userService.currentUser();
+        if (currentUser) {
+          this.userEmail = currentUser.email;
+          this.userName = currentUser.name || '';
+          const nameParts = this.userName.split(' ');
+          this.personalForm.patchValue({
+            firstName: nameParts[0] || '',
+            lastName: nameParts.slice(1).join(' ') || '',
+            email: this.userEmail,
+          });
+        } else {
+          this.router.navigate(['/login']);
+        }
+      });
   }
 
   submitForm() {

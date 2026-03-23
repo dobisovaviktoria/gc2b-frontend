@@ -66,7 +66,11 @@ export class ChatService {
     );
   }
 
-  connect(chatId: number, onMessage: (msg: ChatMessageResponse) => void, onError?: (err: string) => void): void {
+  connect(
+    chatId: number,
+    onMessage: (msg: ChatMessageResponse) => void,
+    onError?: (err: string) => void,
+  ): void {
     this.stompClient = new Client({
       webSocketFactory: () => new SockJS(`${environment.apiUrl}/ws`),
       onConnect: () => {

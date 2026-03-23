@@ -2,224 +2,231 @@
   <app-header [showBack]="true"></app-header>
 
   <main class="flex-1 px-6 py-10">
-  <div class="page-content">
-    <!-- Header Row -->
-    <div class="flex items-center justify-between mb-1">
-      <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
-      <button type="button"
-              (click)="showImportModal.set(true)"
-              class="flex items-center gap-1.5 bg-bcit-navy-dark text-white px-3 py-1.5 rounded-lg font-medium text-xs hover:bg-bcit-navy transition-colors">
-        ↑ Import CSV
-      </button>
-    </div>
-    <p class="text-sm text-gray-400 mb-6">Approve, monitor, and manage members.</p>
-
-    <!-- Bulk Action Buttons -->
-    @if (selectedCount() > 0) {
-      <div class="flex gap-2 mb-6">
+    <div class="page-content">
+      <!-- Header Row -->
+      <div class="flex items-center justify-between mb-1">
+        <h1 class="text-2xl font-bold text-bcit-navy">People</h1>
         <button
-          (click)="approveSelected()"
-          [disabled]="loading()"
-          class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50"
+          type="button"
+          (click)="showImportModal.set(true)"
+          class="flex items-center gap-1.5 bg-bcit-navy-dark text-white px-3 py-1.5 rounded-lg font-medium text-xs hover:bg-bcit-navy transition-colors"
         >
-          Approve ({{ selectedCount() }})
-        </button>
-        <button
-          (click)="rejectSelected()"
-          [disabled]="loading()"
-          class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors disabled:opacity-50"
-        >
-          Reject ({{ selectedCount() }})
+          ↑ Import CSV
         </button>
       </div>
-    }
+      <p class="text-sm text-gray-400 mb-6">Approve, monitor, and manage members.</p>
 
-    <!-- Search -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input
-        type="text"
-        placeholder="Search by name, email, or institution..."
-        class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-bcit-navy"
-        (input)="searchTerm.set($any($event.target).value)"
-      />
-    </div>
-
-    <!-- Filter Tabs -->
-    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-8">
-      <button
-        (click)="activeFilter.set('ALL')"
-        class="px-4 py-1.5 rounded-full text-sm font-medium transition-all border w-full sm:w-auto"
-        [class.bg-bcit-navy-dark]="activeFilter() === 'ALL'"
-        [class.text-white]="activeFilter() === 'ALL'"
-        [class.border-bcit-navy-dark]="activeFilter() === 'ALL'"
-        [class.bg-white]="activeFilter() !== 'ALL'"
-        [class.text-gray-600]="activeFilter() !== 'ALL'"
-        [class.border-gray-200]="activeFilter() !== 'ALL'"
-      >
-        ALL <span class="ml-1 opacity-70">({{ counts()['ALL'] }})</span>
-      </button>
-
-      <div class="flex gap-2 sm:contents">
-        @for (f of ['APPROVED', 'PENDING']; track f) {
+      <!-- Bulk Action Buttons -->
+      @if (selectedCount() > 0) {
+        <div class="flex gap-2 mb-6">
           <button
-            (click)="activeFilter.set($any(f))"
-            class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
-            [class.bg-bcit-navy-dark]="activeFilter() === f"
-            [class.text-white]="activeFilter() === f"
-            [class.border-bcit-navy-dark]="activeFilter() === f"
-            [class.bg-white]="activeFilter() !== f"
-            [class.text-gray-600]="activeFilter() !== f"
-            [class.border-gray-200]="activeFilter() !== f"
+            (click)="approveSelected()"
+            [disabled]="loading()"
+            class="flex-1 sm:flex-none bg-bcit-navy-dark text-white px-4 py-2 rounded-xl font-medium text-sm hover:bg-bcit-navy transition-colors disabled:opacity-50"
           >
-            {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+            Approve ({{ selectedCount() }})
           </button>
-        }
-      </div>
-
-      <div class="flex gap-2 sm:contents">
-        @for (f of ['REJECTED', 'BANNED']; track f) {
           <button
-            (click)="activeFilter.set($any(f))"
-            class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
-            [class.bg-bcit-navy-dark]="activeFilter() === f"
-            [class.text-white]="activeFilter() === f"
-            [class.border-bcit-navy-dark]="activeFilter() === f"
-            [class.bg-white]="activeFilter() !== f"
-            [class.text-gray-600]="activeFilter() !== f"
-            [class.border-gray-200]="activeFilter() !== f"
+            (click)="rejectSelected()"
+            [disabled]="loading()"
+            class="flex-1 sm:flex-none border border-red-600 text-red-600 px-4 py-2 rounded-xl font-medium text-sm hover:bg-red-50 transition-colors disabled:opacity-50"
           >
-            {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+            Reject ({{ selectedCount() }})
           </button>
-        }
+        </div>
+      }
+
+      <!-- Search -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          type="text"
+          placeholder="Search by name, email, or institution..."
+          class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-bcit-navy"
+          (input)="searchTerm.set($any($event.target).value)"
+        />
       </div>
-    </div>
 
-    <!-- Loading -->
-    @if (loading()) {
-      <div class="flex justify-center py-12">
-        <div class="animate-spin rounded-xl h-10 w-10 border-b-2 border-bcit-navy"></div>
+      <!-- Filter Tabs -->
+      <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-8">
+        <button
+          (click)="activeFilter.set('ALL')"
+          class="px-4 py-1.5 rounded-full text-sm font-medium transition-all border w-full sm:w-auto"
+          [class.bg-bcit-navy-dark]="activeFilter() === 'ALL'"
+          [class.text-white]="activeFilter() === 'ALL'"
+          [class.border-bcit-navy-dark]="activeFilter() === 'ALL'"
+          [class.bg-white]="activeFilter() !== 'ALL'"
+          [class.text-gray-600]="activeFilter() !== 'ALL'"
+          [class.border-gray-200]="activeFilter() !== 'ALL'"
+        >
+          ALL <span class="ml-1 opacity-70">({{ counts()['ALL'] }})</span>
+        </button>
+
+        <div class="flex gap-2 sm:contents">
+          @for (f of ['APPROVED', 'PENDING']; track f) {
+            <button
+              (click)="activeFilter.set($any(f))"
+              class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
+              [class.bg-bcit-navy-dark]="activeFilter() === f"
+              [class.text-white]="activeFilter() === f"
+              [class.border-bcit-navy-dark]="activeFilter() === f"
+              [class.bg-white]="activeFilter() !== f"
+              [class.text-gray-600]="activeFilter() !== f"
+              [class.border-gray-200]="activeFilter() !== f"
+            >
+              {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+            </button>
+          }
+        </div>
+
+        <div class="flex gap-2 sm:contents">
+          @for (f of ['REJECTED', 'BANNED']; track f) {
+            <button
+              (click)="activeFilter.set($any(f))"
+              class="flex-1 sm:flex-none px-4 py-1.5 rounded-full text-sm font-medium transition-all border"
+              [class.bg-bcit-navy-dark]="activeFilter() === f"
+              [class.text-white]="activeFilter() === f"
+              [class.border-bcit-navy-dark]="activeFilter() === f"
+              [class.bg-white]="activeFilter() !== f"
+              [class.text-gray-600]="activeFilter() !== f"
+              [class.border-gray-200]="activeFilter() !== f"
+            >
+              {{ f }} <span class="ml-1 opacity-70">({{ $any(counts())[f] }})</span>
+            </button>
+          }
+        </div>
       </div>
-    }
 
-    <!-- Users List -->
-    @if (!loading()) {
-      <div class="space-y-4">
-        @for (user of filteredUsers(); track user.id) {
-          <div
-            class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
-            [class.border-bcit-navy-dark]="user.status === 'PENDING'"
-            [class.border-green-400]="user.status === 'APPROVED'"
-            [class.bg-green-50]="user.status === 'APPROVED'"
-            [class.border-red-300]="user.status === 'REJECTED'"
-            [class.bg-red-50]="user.status === 'REJECTED'"
-            [class.border-orange-400]="user.status === 'BANNED'"
-            [class.bg-orange-50]="user.status === 'BANNED'"
-            [routerLink]="['/user/profile', user.id]"
-          >
-            <div class="flex justify-between items-start gap-4">
-              <div class="space-y-1 flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="text-lg font-semibold text-gray-900">{{ user.name }}</h2>
-                  <span
-                    class="text-xs px-2 py-0.5 rounded-xl font-medium"
-                    [class.bg-yellow-100]="user.status === 'PENDING'"
-                    [class.text-yellow-700]="user.status === 'PENDING'"
-                    [class.bg-green-100]="user.status === 'APPROVED'"
-                    [class.text-green-700]="user.status === 'APPROVED'"
-                    [class.bg-red-100]="user.status === 'REJECTED'"
-                    [class.text-red-700]="user.status === 'REJECTED'"
-                    [class.bg-orange-100]="user.status === 'BANNED'"
-                    [class.text-orange-700]="user.status === 'BANNED'"
-                  >
-                    {{ user.status }}
-                  </span>
-                </div>
-                <p class="text-sm text-gray-500">{{ user.email }}</p>
-                <p class="text-sm text-gray-600">{{ user.institution }}</p>
-              </div>
+      <!-- Loading -->
+      @if (loading()) {
+        <div class="flex justify-center py-12">
+          <div class="animate-spin rounded-xl h-10 w-10 border-b-2 border-bcit-navy"></div>
+        </div>
+      }
 
-              <div class="flex items-center gap-2 shrink-0">
-                @if (user.status === 'PENDING') {
-                  <input
-                    type="checkbox"
-                    class="w-5 h-5 accent-bcit-navy-dark cursor-pointer mt-1"
-                    [checked]="user.selected"
-                    (click)="$event.stopPropagation(); toggleSelection(user.id)"
-                  />
-                }
-
-                @if (userService.currentUser()?.id !== user.id && user.role !== 'SUPERADMIN') {
-                  <div class="relative">
-                    <button
-                      type="button"
-                      class="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
-                      (click)="$event.stopPropagation(); openMenuId.set(openMenuId() === user.id ? null : user.id)"
+      <!-- Users List -->
+      @if (!loading()) {
+        <div class="space-y-4">
+          @for (user of filteredUsers(); track user.id) {
+            <div
+              class="bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md"
+              [class.border-bcit-navy-dark]="user.status === 'PENDING'"
+              [class.border-green-400]="user.status === 'APPROVED'"
+              [class.bg-green-50]="user.status === 'APPROVED'"
+              [class.border-red-300]="user.status === 'REJECTED'"
+              [class.bg-red-50]="user.status === 'REJECTED'"
+              [class.border-orange-400]="user.status === 'BANNED'"
+              [class.bg-orange-50]="user.status === 'BANNED'"
+              [routerLink]="['/user/profile', user.id]"
+            >
+              <div class="flex justify-between items-start gap-4">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-lg font-semibold text-gray-900">{{ user.name }}</h2>
+                    <span
+                      class="text-xs px-2 py-0.5 rounded-xl font-medium"
+                      [class.bg-yellow-100]="user.status === 'PENDING'"
+                      [class.text-yellow-700]="user.status === 'PENDING'"
+                      [class.bg-green-100]="user.status === 'APPROVED'"
+                      [class.text-green-700]="user.status === 'APPROVED'"
+                      [class.bg-red-100]="user.status === 'REJECTED'"
+                      [class.text-red-700]="user.status === 'REJECTED'"
+                      [class.bg-orange-100]="user.status === 'BANNED'"
+                      [class.text-orange-700]="user.status === 'BANNED'"
                     >
-                      <ng-icon name="tablerDotsVertical" size="20" class="text-gray-500" />
-                    </button>
-
-                    @if (openMenuId() === user.id) {
-                      <div
-                        class="absolute right-0 top-9 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden"
-                        (click)="$event.stopPropagation()"
-                      >
-                        @if (user.status === 'BANNED') {
-                          <button
-                            type="button"
-                            class="w-full text-left px-4 py-3 text-sm text-green-600 hover:bg-green-50 transition-colors"
-                            (click)="openMenuId.set(null); unbanSingle(user.id)"
-                          >
-                            Unban
-                          </button>
-                        } @else {
-                          <button
-                            type="button"
-                            class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-                            (click)="openMenuId.set(null); banSingle(user.id)"
-                          >
-                            Ban
-                          </button>
-                        }
-                        <button
-                          type="button"
-                          class="w-full text-left px-4 py-3 text-sm text-red-500 hover:bg-red-50 transition-colors"
-                          (click)="openMenuId.set(null); deleteSingle(user.id)"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    }
+                      {{ user.status }}
+                    </span>
                   </div>
-                }
-              </div>
-            </div>
+                  <p class="text-sm text-gray-500">{{ user.email }}</p>
+                  <p class="text-sm text-gray-600">{{ user.institution }}</p>
+                </div>
 
-            @if (user.status === 'PENDING') {
-              <div class="mt-4 flex justify-end gap-2">
-                <button
-                  (click)="$event.stopPropagation(); approveSingle(user.id)"
-                  class="px-4 py-1.5 text-sm font-medium text-green-700 border border-green-600 rounded-lg hover:bg-green-50 transition-colors"
-                >
-                  Approve
-                </button>
-                <button
-                  (click)="$event.stopPropagation(); rejectSingle(user.id)"
-                  class="px-4 py-1.5 text-sm font-medium text-red-700 border border-red-600 rounded-lg hover:bg-red-50 transition-colors"
-                >
-                  Reject
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                  @if (user.status === 'PENDING') {
+                    <input
+                      type="checkbox"
+                      class="w-5 h-5 accent-bcit-navy-dark cursor-pointer mt-1"
+                      [checked]="user.selected"
+                      (click)="$event.stopPropagation(); toggleSelection(user.id)"
+                    />
+                  }
+
+                  @if (userService.currentUser()?.id !== user.id && user.role !== 'SUPERADMIN') {
+                    <div class="relative">
+                      <button
+                        type="button"
+                        class="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                        (click)="
+                          $event.stopPropagation();
+                          openMenuId.set(openMenuId() === user.id ? null : user.id)
+                        "
+                      >
+                        <ng-icon name="tablerDotsVertical" size="20" class="text-gray-500" />
+                      </button>
+
+                      @if (openMenuId() === user.id) {
+                        <div
+                          class="absolute right-0 top-9 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden"
+                          role="presentation"
+                          (click)="$event.stopPropagation()"
+                          (keydown)="$event.stopPropagation()"
+                        >
+                          @if (user.status === 'BANNED') {
+                            <button
+                              type="button"
+                              class="w-full text-left px-4 py-3 text-sm text-green-600 hover:bg-green-50 transition-colors"
+                              (click)="openMenuId.set(null); unbanSingle(user.id)"
+                            >
+                              Unban
+                            </button>
+                          } @else {
+                            <button
+                              type="button"
+                              class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                              (click)="openMenuId.set(null); banSingle(user.id)"
+                            >
+                              Ban
+                            </button>
+                          }
+                          <button
+                            type="button"
+                            class="w-full text-left px-4 py-3 text-sm text-red-500 hover:bg-red-50 transition-colors"
+                            (click)="openMenuId.set(null); deleteSingle(user.id)"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
               </div>
-            }
-          </div>
-        } @empty {
-          <div class="text-center py-16 text-gray-400">
-            <p class="text-lg font-medium">No users found</p>
-            <p class="text-sm mt-1">Try adjusting your search or filter</p>
-          </div>
-        }
-      </div>
-    }
-  </div>
+
+              @if (user.status === 'PENDING') {
+                <div class="mt-4 flex justify-end gap-2">
+                  <button
+                    (click)="$event.stopPropagation(); approveSingle(user.id)"
+                    class="px-4 py-1.5 text-sm font-medium text-green-700 border border-green-600 rounded-lg hover:bg-green-50 transition-colors"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    (click)="$event.stopPropagation(); rejectSingle(user.id)"
+                    class="px-4 py-1.5 text-sm font-medium text-red-700 border border-red-600 rounded-lg hover:bg-red-50 transition-colors"
+                  >
+                    Reject
+                  </button>
+                </div>
+              }
+            </div>
+          } @empty {
+            <div class="text-center py-16 text-gray-400">
+              <p class="text-lg font-medium">No users found</p>
+              <p class="text-sm mt-1">Try adjusting your search or filter</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
   </main>
 
   <app-footer></app-footer>
@@ -229,38 +236,47 @@
 @if (showImportModal()) {
   <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-md p-6">
-
       <div class="flex items-center justify-between mb-5">
         <h2 class="text-lg font-bold text-gray-900">Import Students</h2>
-        <button type="button"
-                class="text-gray-400 hover:text-gray-600"
-                (click)="showImportModal.set(false)">
+        <button
+          type="button"
+          class="text-gray-400 hover:text-gray-600"
+          (click)="showImportModal.set(false)"
+        >
           ✕
         </button>
       </div>
 
       <!-- Template hint -->
-      <div class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-5 flex items-center justify-between">
+      <div
+        class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-5 flex items-center justify-between"
+      >
         <div>
           <p class="text-sm font-medium text-gray-700">Not sure about the format?</p>
           <p class="text-xs text-gray-400 mt-0.5">Download and fill in the CSV template</p>
         </div>
-        <button type="button"
-                (click)="downloadTemplate()"
-                class="text-sm font-medium text-bcit-navy underline underline-offset-2 shrink-0 ml-4">
-           Template
+        <button
+          type="button"
+          (click)="downloadTemplate()"
+          class="text-sm font-medium text-bcit-navy underline underline-offset-2 shrink-0 ml-4"
+        >
+          Template
         </button>
       </div>
 
       <!-- File input -->
       <label class="cursor-pointer block">
-        <input type="file"
-               accept=".csv"
-               class="hidden"
-               (change)="onFileSelected($event); showImportModal.set(false)" />
-        <span class="flex items-center justify-center gap-2 w-full border-2 border-dashed border-gray-300 rounded-xl py-6 text-sm text-gray-500 hover:border-bcit-navy hover:text-bcit-navy transition-colors"
-              [class.opacity-50]="uploading()"
-              [class.pointer-events-none]="uploading()">
+        <input
+          type="file"
+          accept=".csv"
+          class="hidden"
+          (change)="onFileSelected($event); showImportModal.set(false)"
+        />
+        <span
+          class="flex items-center justify-center gap-2 w-full border-2 border-dashed border-gray-300 rounded-xl py-6 text-sm text-gray-500 hover:border-bcit-navy hover:text-bcit-navy transition-colors"
+          [class.opacity-50]="uploading()"
+          [class.pointer-events-none]="uploading()"
+        >
           @if (uploading()) {
             <div class="animate-spin rounded-xl h-4 w-4 border-b-2 border-bcit-navy"></div>
             Uploading...
@@ -269,7 +285,6 @@
           }
         </span>
       </label>
-
     </div>
   </div>
 }
